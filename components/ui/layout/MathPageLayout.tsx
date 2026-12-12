@@ -7,6 +7,7 @@ import rehypeKatex from 'rehype-katex';
 import Header from '@/components/ui/header/Header';
 import SidebarWrapper from '@/components/ui/sidebar/SidebarWrapper';
 import { useMDXComponents } from '@/mdx-components';
+import remarkInlineLimitSubscripts from '@/lib/remarkInlineLimitSubscripts';
 import remarkPreserveNumericMdxAttributes from '@/lib/remarkPreserveNumericMdxAttributes';
 import Comments from '@/components/posts/Comments';
 import ClientLayout from './ClientLayout';
@@ -58,6 +59,7 @@ export default function MathPageLayout({
                   remarkMdxFrontmatter,
                   [remarkGfm, { singleTilde: false }],
                   remarkMath,
+                  remarkInlineLimitSubscripts,
                   remarkPreserveNumericMdxAttributes,
                 ],
                 rehypePlugins: [
