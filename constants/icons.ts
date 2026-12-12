@@ -1,11 +1,11 @@
-import basic from '@/asset/icons/basic.png';
-import calculus from '@/asset/icons/calculus.png';
-import discrete from '@/asset/icons/discrete.png';
-import probability from '@/asset/icons/probability.png';
-import matrix from '@/asset/icons/matrix.png';
-import topology from '@/asset/icons/topology.png';
-import blackLogo from '@/asset/icons/Logo_black.png';
-import whiteLogo from '@/asset/icons/Logo_white.png';
+import basic from '@/public/images/ui/basic.png';
+import calculus from '@/public/images/ui/calculus.png';
+import discrete from '@/public/images/ui/discrete.png';
+import probability from '@/public/images/ui/probability.png';
+import matrix from '@/public/images/ui/matrix.png';
+import topology from '@/public/images/ui/topology.png';
+import blackLogo from '@/public/images/ui/Logo_black.png';
+import whiteLogo from '@/public/images/ui/Logo_white.png';
 
 export {
   basic,
