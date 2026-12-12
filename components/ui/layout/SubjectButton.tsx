@@ -9,20 +9,20 @@ const SubjectBtn = () => {
   const locale = useLocale();
 
   return (
-    <div className="w-full max-w-[850px] mt-6 mb-40 flex flex-wrap gap-10 justify-center items-center">
+    <div className="grid w-full max-w-[440px] grid-cols-2 gap-3 mt-6 mb-40 sm:max-w-[540px] sm:gap-10 min-[54.375rem]:max-w-[830px] min-[54.375rem]:grid-cols-3">
       {subjects.map((subject) => (
         <button
           key={subject.path}
           onClick={() => router.push(subject.path)}
-          className="flex flex-col justify-center text-black items-center p-3 w-[200px] sm:w-[250px] h-[300px] gap-3 bg-none border-2 border-gray-400 text-xl rounded-lg shadow-lg font-pretendard hover:border-indigo-500 dark:hover:border-blue-400 transition dark:text-white dark:border-white dark:border"
+          className="flex min-w-0 min-h-52 flex-col items-center justify-center gap-2 rounded-lg border-2 border-[#d7e1d5] bg-[#fffefa] p-2 text-center text-base text-[#233c30] shadow-[0_6px_20px_-12px_#455f4d55] transition hover:border-[#8eac95] hover:bg-[#f9fcf7] not-dark:focus-visible:outline-2 not-dark:focus-visible:outline-offset-2 not-dark:focus-visible:outline-[#4c735e] sm:min-h-[300px] sm:gap-3 sm:p-3 sm:text-xl dark:border dark:border-white dark:bg-transparent dark:text-white dark:shadow-lg dark:hover:border-blue-400 dark:hover:bg-transparent"
         >
           <img
             src={subject.icon.src}
             alt={subject.name}
-            className="size-16 mb-2"
+            className="size-12 shrink-0 sm:mb-2 sm:size-16"
           />
           <p>{locale === 'en' ? subject.eng : subject.name}</p>
-          <span className="text-gray-500 text-base dark:text-gray-400">
+          <span className="text-sm text-[#54655b] sm:text-base dark:text-gray-400">
             {locale === 'en' ? subject.descriptionEng : subject.descriptionKo}
           </span>
         </button>

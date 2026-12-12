@@ -1,6 +1,7 @@
 import remarkParse from 'remark-parse';
 import { unified } from 'unified';
 import { visit } from 'unist-util-visit';
+import getHeadingId from './getHeadingId';
 
 export type Heading = {
   depth: number; // heading의 깊이 (1 = h1, 2 = h2)
@@ -33,19 +34,11 @@ export default async function getHeadingsFromContent(
       // TOC에 필요한 h1, h2만 추출
       if (node.depth !== 1 && node.depth !== 2) return;
 
-      // heading 내부의 텍스트 노드만 필터링하여 텍스트 추출
-      const text = node.children
-        .filter((child) => child.type === 'text')
-        .map((child) => child.value)
-        .join('');
-
-      if (!text) return;
-
-      // 텍스트를 ID 형태로 변환 (소문자, 공백 → 하이픈, 특수문자 제거)
-      const id = text
-        .toLowerCase()
-        .replace(/\s+/g, '-') // 공백 -> 하이픈
-        .replace(/[?!]/g, ''); // 특수문자 제거
+      const [heading] = node.children;
+      if (node.children.length !== 1 || heading.type !== 'text') return;
+      const text = heading.value;
+      const id = getHeadingId(text);
+      if (!id) return;
 
       // 추출한 heading 정보를 배열에 추가
       headings.push({

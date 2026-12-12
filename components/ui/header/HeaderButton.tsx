@@ -2,16 +2,25 @@ import React from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useLocale } from 'next-intl';
 import { Github, Languages, Moon, Sun } from 'lucide-react'; // lucide-react 아이콘 사용
+import clsx from 'clsx';
 
 interface HeaderButtonProps {
+  isHome?: boolean;
   theme: 'light' | 'dark';
   setTheme: (theme: 'light' | 'dark') => void;
 }
 
-const HeaderButton = ({ theme, setTheme }: HeaderButtonProps) => {
+const HeaderButton = ({ isHome, theme, setTheme }: HeaderButtonProps) => {
   const router = useRouter();
   const pathname = usePathname();
   const locale = useLocale();
+  const themeLabel =
+    theme === 'light'
+      ? (locale === 'en' ? 'Dark Mode' : '다크 모드')
+      : (locale === 'en' ? 'Light Mode' : '라이트 모드');
+  const homeButtonClass =
+    isHome &&
+    'not-dark:grid not-dark:size-10 not-dark:place-items-center not-dark:rounded-lg not-dark:hover:bg-[#e9f0e6] not-dark:focus-visible:outline-2 not-dark:focus-visible:outline-offset-2 not-dark:focus-visible:outline-[#4c735e]';
 
   const toggleTheme = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
@@ -41,11 +50,16 @@ const HeaderButton = ({ theme, setTheme }: HeaderButtonProps) => {
   return (
     <div>
       {/* 홈 버튼 */}
-      <div className="flex font-pretendard text-lg gap-4 sm:gap-7 ">
+      <div
+        className={clsx(
+          'flex gap-4 text-lg sm:gap-7',
+          isHome && 'not-dark:gap-1.5 not-dark:sm:gap-2',
+        )}
+      >
         {/* 번역 버튼 */}
         <div className="relative group">
           <button
-            className="cursor-pointer w-full"
+            className={clsx('w-full cursor-pointer', homeButtonClass)}
             onClick={toggleLanguage}
             aria-label={locale === 'en' ? '한국어로 전환' : 'Switch to English'}
           >
@@ -60,25 +74,23 @@ const HeaderButton = ({ theme, setTheme }: HeaderButtonProps) => {
         <div className="relative group">
           <button
             onClick={toggleTheme}
-            className="text-xl w-full rounded-full cursor-pointer dark:bg-gray-800 transition"
+            className={clsx(
+              'w-full cursor-pointer rounded-full text-xl transition dark:bg-gray-800',
+              homeButtonClass,
+            )}
+            aria-label={themeLabel}
           >
             {theme === 'light' ? <Moon /> : <Sun />}
           </button>
           <span className="absolute w-auto min-w-max left-1/2 -translate-x-1/2 top-full mt-2 hidden group-hover:block rounded bg-gray-800 text-white text-xs px-2 py-1 z-20">
-            {locale === 'en'
-              ? theme === 'light'
-                ? 'Dark Mode'
-                : 'Light Mode'
-              : theme === 'light'
-              ? '다크 모드'
-              : '라이트 모드'}
+            {themeLabel}
           </span>
         </div>
 
         {/* Github 버튼 */}
         <div className="relative hidden sm:block group">
           <button
-            className="w-full cursor-pointer"
+            className={clsx('w-full cursor-pointer', homeButtonClass)}
             onClick={visitGithub}
             aria-label="Github"
           >

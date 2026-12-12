@@ -79,7 +79,7 @@ export default function ClientSidebar({
         }`}
       >
         <Link href={`/${category}`}>
-          <div className="flex flex-col justify-center items-center gap-2 font-pretendard-bold border-b-2 py-8 mt-2 hover:text-indigo-300">
+          <div className="flex flex-col justify-center items-center gap-2 font-bold border-b-2 py-8 mt-2 hover:text-indigo-300">
             <h2 className={`${locale === 'en' ? 'text-2xl' : 'text-3xl'}`}>
               {locale === 'en' ? currentSubject?.eng : currentSubject?.name}
             </h2>
@@ -94,14 +94,14 @@ export default function ClientSidebar({
         <ul>
           {filteredCategories.map(([categoryKey, pages]) => (
             <li key={categoryKey}>
-              <h3 className="font-pretendard-medium text-xl my-5 pl-2 pt-3 dark:text-slate-300">
+              <h3 className="font-medium text-xl my-5 pl-2 pt-3 dark:text-slate-300">
                 {getTranslatedCategoryName(categoryKey)}
               </h3>
               <ul>
                 {pages.map(({ slug, title }) => (
                   <li
                     key={slug}
-                    className="flex justify-between font-pretendard-light py-2 pl-6 border-l-2 my-0.5 hover:text-indigo-400 hover:border-indigo-400"
+                    className="flex justify-between font-light py-2 pl-6 border-l-2 my-0.5 hover:text-indigo-400 hover:border-indigo-400"
                   >
                     <Link href={`/${slug}`}>{title}</Link>
                     <span className="mr-6">&gt;</span>

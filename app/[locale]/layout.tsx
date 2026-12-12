@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { ReactNode } from 'react';
 import '../globals.css';
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import 'katex/dist/katex.min.css';
 
 export const metadata: Metadata = {

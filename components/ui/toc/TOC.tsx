@@ -47,16 +47,7 @@ export default function TOC({ headings }: TOCProps) {
     e.preventDefault();
     const element = document.getElementById(id);
     if (element) {
-      // 요소의 위치 계산
-      const yOffset = -80; // 헤더 높이 + 여유 공간에 따라 조정
-      const y =
-        element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-
-      // 스크롤 적용
-      window.scrollTo({
-        top: y,
-        behavior: 'smooth',
-      });
+      element.scrollIntoView({ behavior: 'smooth' });
 
       // URL 해시 업데이트
       window.history.pushState(null, '', `#${id}`);
@@ -69,7 +60,7 @@ export default function TOC({ headings }: TOCProps) {
   return (
     <div className="flex flex-col relative mt-10">
       <nav className="sticky top-16 p-4 border-l-2 dark:border-l dark:border-slate-800">
-        <p className="text-lg font-pretendard-bold mb-4">On this page</p>
+        <p className="text-lg font-bold mb-4">On this page</p>
         <ul className="space-y-2">
           {headings.map((heading) => (
             <li
@@ -82,10 +73,10 @@ export default function TOC({ headings }: TOCProps) {
                 href={`#${heading.id}`}
                 onClick={(e) => handleLinkClick(e, heading.id)}
                 aria-current={activeId === heading.id ? 'true' : undefined}
-                className={`text-sm font-pretendard-light hover:text-indigo-400 cursor-pointer ${
+                className={`text-sm hover:text-indigo-400 cursor-pointer ${
                   activeId === heading.id
                     ? 'text-indigo-400 font-bold'
-                    : 'text-slate-700 dark:text-slate-300'
+                    : 'font-light text-slate-700 dark:text-slate-300'
                 }`}
               >
                 {heading.text}

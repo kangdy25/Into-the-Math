@@ -18,7 +18,7 @@ const Toggle = ({
   return (
     <details className="group my-7 ">
       <summary
-        className={`w-auto inline-flex items-center gap-2 font-pretendard-bold cursor-pointer select-none list-none ${titleClass} `}
+        className={`w-auto inline-flex items-center gap-2 font-bold cursor-pointer select-none list-none ${titleClass} `}
       >
         <span
           className={`${
@@ -29,7 +29,7 @@ const Toggle = ({
         </span>
         {title}
       </summary>
-      <div className="font-pretendard mt-4">{children}</div>
+      <div className="mt-4">{children}</div>
     </details>
   );
 };

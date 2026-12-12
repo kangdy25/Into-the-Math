@@ -39,16 +39,24 @@ export default function MathPageLayout({
     <ClientLayout>
       <Header />
       <SidebarWrapper locale={locale} category={category} />
-      <main className="flex flex-1 relative top-[81px] xl:ml-[350px] justify-center">
-        <section className="max-w-[1000px] w-full px-6 md:px-16 py-10">
-          <h1 className="font-pretendard-extrabold mt-8 mb-16 text-center text-5xl sm:text-6xl">
+      <main className="flex min-w-0 flex-1 relative top-[81px] xl:ml-[350px] justify-center">
+        <section
+          className={`mdx-content min-w-0 max-w-[1000px] w-full px-6 md:px-16 py-10 ${
+            category === 'calculus' ? '[&_p+p]:mt-4' : ''
+          }`}
+        >
+          <h1 className="mt-8 mb-16 text-center text-[2.625rem] leading-tight font-extrabold sm:text-[3.25rem]">
             {pageData.title ?? '제목 없음'}
           </h1>
           <MDXRemote
             source={pageData.content}
             options={{
               mdxOptions: {
-                remarkPlugins: [remarkMdxFrontmatter, remarkGfm, remarkMath],
+                remarkPlugins: [
+                  remarkMdxFrontmatter,
+                  [remarkGfm, { singleTilde: false }],
+                  remarkMath,
+                ],
                 rehypePlugins: [
                   rehypeKatex,
                   [
@@ -67,7 +75,7 @@ export default function MathPageLayout({
             <Comments />
           </div>
         </section>
-        <aside className="hidden lg:block w-[350px] sticky top-[100px] h-screen overflow-auto">
+        <aside className="hidden lg:block w-[310px] sticky top-[100px] h-screen overflow-auto">
           <TOC headings={headings} />
         </aside>
       </main>

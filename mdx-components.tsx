@@ -4,28 +4,7 @@ import BlockMath from './components/posts/BlockMath';
 import Toggle from './components/posts/Toggle';
 import Callout from './components/posts/Callout';
 import { JSX, ReactNode } from 'react';
-
-// TOC를 위한 ID 생성을 위한 함수
-const createHeadingId = (children: React.ReactNode): string => {
-  if (typeof children === 'string') {
-    return children
-      .toLowerCase()
-      .replace(/\s+/g, '-') // 공백을 하이픈으로 변환
-      .replace(/[?!.,]/g, ''); // 특수문자 제거
-  }
-
-  // children이 복잡한 React 노드인 경우 (예: 강조, 링크 등이 포함된 경우)
-  // toString을 시도하고 실패하면 빈 문자열 반환
-  try {
-    return (children as string)
-      .toLowerCase()
-      .replace(/\s+/g, '-')
-      .replace(/[?!.,]/g, '');
-  } catch (e) {
-    console.warn('Could not generate ID for heading:', children);
-    return '';
-  }
-};
+import getHeadingId from './lib/getHeadingId';
 
 /**
   공통 heading 렌더링 함수 (h1~h5 대응)
@@ -42,13 +21,13 @@ const renderHeading = (
   marginBottom = '10px',
 ) => {
   return ({ children }: { children: ReactNode }) => {
-    const id = createHeadingId(children);
+    const id = typeof children === 'string' ? getHeadingId(children) : undefined;
     const HeadingTag = tag;
     return (
       <HeadingTag
         id={id}
+        className="scroll-mt-24"
         style={{
-          fontFamily: 'PRETENDARD',
           fontSize,
           fontWeight,
           marginTop,
@@ -64,16 +43,15 @@ const renderHeading = (
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     // Heading
-    h1: renderHeading('h1', 'h2', '40px', '700', '20px', '20px'),
-    h2: renderHeading('h2', 'h3', '28px', '600', '15px', '15px'),
-    h3: renderHeading('h3', 'h4', '24px', '500'),
-    h4: renderHeading('h4', 'h5', '20px', '400'),
-    h5: renderHeading('h5', 'h6', '18px', '400'),
+    h1: renderHeading('h1', 'h2', '36px', '700', '20px', '20px'),
+    h2: renderHeading('h2', 'h3', '26px', '600', '15px', '15px'),
+    h3: renderHeading('h3', 'h4', '22px', '500'),
+    h4: renderHeading('h4', 'h5', '18px', '400'),
+    h5: renderHeading('h5', 'h6', '17px', '400'),
 
     p: ({ children }) => (
       <p
         style={{
-          fontFamily: 'PRETENDARD',
           fontSize: '16px',
           lineHeight: '1.75',
         }}
@@ -108,7 +86,6 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     li: ({ children }) => (
       <li
         style={{
-          fontFamily: 'PRETENDARD',
           fontSize: '16px',
           marginBottom: '0.5rem',
         }}
@@ -196,14 +173,16 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     ),
     // 테이블 스타일 추가
     table: ({ children }) => (
-      <table
-        style={{
-          width: '100%',
-          padding: '2rem',
-        }}
-      >
-        {children}
-      </table>
+      <div className="max-w-full overflow-x-auto">
+        <table
+          style={{
+            width: '100%',
+            padding: '2rem',
+          }}
+        >
+          {children}
+        </table>
+      </div>
     ),
     th: ({ children }) => (
       <th

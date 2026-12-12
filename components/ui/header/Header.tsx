@@ -4,15 +4,22 @@ import { useState, useEffect } from 'react';
 import { blackLogo, whiteLogo } from '@/constants/icons';
 import { useRouter } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
+import clsx from 'clsx';
 import HeaderButton from './HeaderButton';
 
 interface HeaderProps {
+  isHome?: boolean;
   isMobile?: boolean;
   isSidebarOpen?: boolean;
   toggleSidebar?: () => void;
 }
 
-const Header = ({ isMobile, isSidebarOpen, toggleSidebar }: HeaderProps) => {
+const Header = ({
+  isHome,
+  isMobile,
+  isSidebarOpen,
+  toggleSidebar,
+}: HeaderProps) => {
   const router = useRouter();
 
   // 헤더에서 사용할 다크모드 구현
@@ -26,7 +33,14 @@ const Header = ({ isMobile, isSidebarOpen, toggleSidebar }: HeaderProps) => {
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 bg-white dark:bg-black z-10 w-full h-16 border-b border-gray-700 px-7 py-10 flex items-center justify-between text-black dark:text-white dark:border-gray-400">
+    <div
+      className={clsx(
+        'fixed top-0 left-0 z-10 flex h-16 w-full items-center justify-between border-b px-7 py-10 dark:border-gray-400 dark:bg-black dark:text-white',
+        isHome
+          ? 'border-[#d7e1d5] bg-[#f9f9f3] text-[#365448]'
+          : 'border-gray-700 bg-white text-black',
+      )}
+    >
       <div className="flex gap-1 sm:gap-4 items-center">
         {/* 햄버거 버튼 - 모바일에서만 표시 */}
         {isMobile && toggleSidebar && (
@@ -50,14 +64,17 @@ const Header = ({ isMobile, isSidebarOpen, toggleSidebar }: HeaderProps) => {
             alt="logo"
           />
           <h3
-            className="text-xl sm:text-2xl text-gray-700 font-pretendard-bold cursor-pointer dark:text-white"
+            className={clsx(
+              'cursor-pointer text-xl font-bold sm:text-2xl dark:text-white',
+              isHome ? 'text-[#233c30]' : 'text-gray-700',
+            )}
             onClick={() => router.push('/')}
           >
             Into the Math
           </h3>
         </div>
       </div>
-      <HeaderButton theme={theme} setTheme={setTheme} />
+      <HeaderButton theme={theme} setTheme={setTheme} isHome={isHome} />
     </div>
   );
 };
