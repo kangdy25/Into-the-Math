@@ -1,0 +1,88 @@
+---
+title: 'Product and Quotient Rules'
+date: 2026-12-11
+category: '03. Derivatives'
+order: 6
+---
+
+# When both factors change
+
+If a rectangle has side lengths $u,v$ that change by $\Delta u,\Delta v$, its area increment is
+
+$$
+\Delta(uv)=v\Delta u+u\Delta v+\Delta u\Delta v.
+$$
+
+The first two terms are strips arising from the separate changes, and the last is the cross term produced by both changes together. For differentiable functions, dividing this final term by the input increment makes it vanish in the limit.
+
+<img src="/images/calculus/03_Derivatives/product-rule.svg" alt="Original rectangular area, two strips, and the cross-term area" width={800} height={480} />
+
+# The product rule and its proof
+
+Assume $f,g$ are differentiable at $x$.
+
+<Callout title="Product rule" type="default">
+
+$$
+(fg)'(x)=f'(x)g(x)+f(x)g'(x).
+$$
+
+</Callout>
+
+Adding and subtracting $f(x+h)g(x)$ in the numerator of the difference quotient gives
+
+$$
+\begin{aligned}
+&\frac{f(x+h)g(x+h)-f(x)g(x)}h\\
+&=f(x+h)\frac{g(x+h)-g(x)}h\\
+&\quad+g(x)\frac{f(x+h)-f(x)}h.
+\end{aligned}
+$$
+
+Since differentiable $f$ is continuous, $f(x+h)\to f(x)$, and the two difference quotients tend to $g'(x),f'(x)$ respectively. The limit laws prove the formula. Products of three factors can be handled by grouping them as $(fg)k$ and applying the rule twice.
+
+# The quotient rule and its proof
+
+Assume $g(x)$ is nonzero and $f,g$ are differentiable at $x$. By continuity of $g$, $g(x+h)$ remains nonzero for sufficiently small $h$. The reciprocal has difference quotient
+
+$$
+\frac{1/g(x+h)-1/g(x)}h
+=-\frac{g(x+h)-g(x)}{h\,g(x+h)g(x)}.
+$$
+
+Taking limits gives $(1/g)'=-g'/g^2$. Applying the product rule to this result yields
+
+<Callout title="Quotient rule" type="default">
+
+$$
+\left(\frac fg\right)'=\frac{f'g-fg'}{g^2},\qquad g\ne0.
+$$
+
+</Callout>
+
+In particular, for a positive integer $n$ and $x\ne0$, $D(x^{-n})=-nx^{-n-1}$, extending the power rule to negative integers.
+
+# Example: a polynomial written as a product
+
+$$
+\begin{aligned}
+D[(x^2+1)(x^3-2)]
+&=2x(x^3-2)+3x^2(x^2+1)\\
+&=5x^4+3x^2-4x.
+\end{aligned}
+$$
+
+Expanding first gives $x^5+x^3-2x^2-2$, whose derivative is the same. The product rule becomes especially useful when expansion is difficult or impossible.
+
+# Example: cancellation and domain
+
+The domain of $f(x)=(x^2-1)/(x-1)$ is $x\ne1$. The quotient rule gives
+
+$$
+\begin{aligned}
+f'(x)&=\frac{2x(x-1)-(x^2-1)}{(x-1)^2}\\
+&=\frac{(x-1)^2}{(x-1)^2}=1,\qquad x\ne1.
+\end{aligned}
+$$
+
+Cancellation gives $f(x)=x+1$, but the original function is undefined at 1. Its $f'(1)$ therefore does not exist. Do not confuse the derivative of the new continuous extension that fills the hole with the derivative of the original function.

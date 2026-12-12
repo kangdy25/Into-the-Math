@@ -1,0 +1,62 @@
+---
+title: "Graphs of Polar Curves"
+date: 2026-12-12
+category: '10. Parametric_and_Polar'
+order: 6
+---
+
+# Curves determined by an angular radius
+
+A polar equation $r=f(\theta)$ assigns a signed radial coordinate to each angle. Its graph is not a function graph in the $(\theta,r)$ plane but the trace of the parametric curve
+
+$$
+P(\theta)=(f(\theta)\cos\theta,f(\theta)\sin\theta).
+$$
+
+Thus zeros of $f$ indicate passages through the pole, and negative values place the point opposite the specified angle. When comparing extrema of $f$, remember that distance from the pole is $|f|$.
+
+# Symmetry and traversal intervals
+
+Before drawing, examine domain, zeros, sign, period, and symmetry. Each condition below is sufficient for the indicated symmetry, assuming the angular domain is invariant under the corresponding transformation.
+
+$$
+\begin{array}{ll}
+f(-\theta)=f(\theta)&x\text{-axis},\\
+f(\pi-\theta)=f(\theta)&y\text{-axis},\\
+f(\theta+\pi)=f(\theta)&\text{origin}.
+\end{array}
+$$
+
+For instance, the first condition gives $P(-\theta)=(x,-y)$, proving reflection symmetry across the horizontal axis. The other conditions follow from the corresponding reflection and half-turn identities. Failure of a condition need not rule out symmetry because alternative negative-radius representations may exist; these are not necessary conditions.
+
+A period $T$ of $f$ need not be a period of $P$. If $f(\theta+\pi)=-f(\theta)$, then $P(\theta+\pi)=P(\theta)$, so the trace repeats after $\pi$. If $f(\theta+\pi)=f(\theta)$, the point usually moves to the opposite side of the origin instead.
+
+# Circles and cardioids
+
+The equation $r=2a\cos\theta$ ($a>0$) represents the circle $x^2+y^2=2ax$. On $[-\pi/2,\pi/2]$ the radius is nonnegative; the trace starts at the pole, passes through the rightmost point $(2a,0)$, and returns to the pole. An angular interval of length $2\pi$ traces the circle twice.
+
+The cardioid $r=a(1+\cos\theta)$ has nonnegative radius for $0\le\theta\le2\pi$. It passes through its farthest point $(2a,0)$ at $\theta=0$ and has a cusp at the pole at $\theta=\pi$. For $a>0$ the curve is symmetric about the horizontal axis. The generalization $r=a+b\cos\theta$ ($a,b>0$) is a limaçon. If $a<b$, a negative-radius interval creates an inner loop. If $a=b$ the curve is a cardioid; if $a>b$ it does not pass through the pole.
+
+<img src="/images/calculus/10_Parametric_and_Polar/circle-cardioid-limacon.svg" alt="Circle, cardioid, and limaçon with an inner loop" width={800} height={480} />
+
+Solid curves show nonnegative radii, and dashed curves show negative radii. For the circle, the two traces coincide.
+
+# Counting petals of rose curves
+
+Consider the rose curve $r=a\cos(n\theta)$ with $a>0$ and positive integer $n$. Adjacent zeros are separated by $\pi/n$. Between them the curve starts at the pole, reaches radial magnitude $a$, and returns to the pole, forming one petal. Negative-radius intervals place petals in the direction obtained by adding $\pi$ to the angle.
+
+For odd $n$, $\cos(n(\theta+\pi))=-\cos(n\theta)$, so $P$ has period $\pi$. Positive-radius petal centers $2k\pi/n$ give $n$ distinct directions, and negative-radius petals coincide with those directions. There are thus $n$ petals. For even $n$, the actual center angles of positive- and negative-radius petals do not overlap, giving $2n$ petals. To see this, compare the positive centers $2k\pi/n$ with the negative centers $(2k+1)\pi/n+\pi$. For even $n$, their coefficients in multiples of $\pi/n$ are even and odd, respectively.
+
+For example, $r=\cos3\theta$ has three petals and $r=\cos2\theta$ has four. In both cases $[-\pi/(2n),\pi/(2n)]$ traces one petal pointing along the positive horizontal axis.
+
+<img src="/images/calculus/10_Parametric_and_Polar/roses.svg" alt="Three-petal odd-order rose and four-petal even-order rose" width={800} height={480} />
+
+# Spirals and nonperiodic motion
+
+For the Archimedean spiral $r=a\theta$, $a>0$, $\theta\ge0$, the radius increases by $2\pi a$ each full turn. The separation of consecutive branches along any ray is constant. For the logarithmic spiral $r=ae^{b\theta}$, $a,b>0$, each full turn multiplies the radius by $e^{2\pi b}$, producing constant-ratio expansion. Although the trigonometric coordinate factors are periodic, neither spiral repeats because its radius changes.
+
+<img src="/images/calculus/10_Parametric_and_Polar/spirals.svg" alt="Comparison of Archimedean and logarithmic spirals" width={800} height={480} />
+
+# Using a graph to plan an integral
+
+Before computing area or length, identify passages through the pole, intersections, and repeated traversals. An integral over a repeated trace may exceed the geometric area or length. In numerical plotting, sample sufficiently near zeros and sharply bending portions, and avoid connecting points across a discontinuity of $f$.

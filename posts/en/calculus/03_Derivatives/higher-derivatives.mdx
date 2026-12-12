@@ -1,0 +1,59 @@
+---
+title: 'Higher Derivatives'
+date: 2026-12-11
+category: '03. Derivatives'
+order: 13
+---
+
+# Rates of rates
+
+A derivative is itself a function, so if it is differentiable we may differentiate again. The first derivative gives the rate of change of the original function; the second derivative gives the rate of change of that rate. Higher derivatives generalize this repetition.
+
+$$
+f^{(0)}=f,\qquad f^{(n)}=(f^{(n-1)})',\quad n\ge1.
+$$
+
+Here $n$ is a nonnegative integer, and $f^{(n-1)}$ must be defined around the point and differentiable there. The second and third derivatives are denoted $f''$ and $f^{(3)}$, and the general order by $f^{(n)}$. Leibniz notation is $d^ny/dx^n$. The symbol $f^{(n)}$ is distinct from the power $[f(x)]^n$. If $f$ has continuous derivatives through order $n$ on an open interval, write $f\in C^n$. If continuous derivatives of every order exist, write $C^\infty$.
+
+# Example: repeated differentiation of a polynomial
+
+$$
+\begin{aligned}
+f(x)&=2x^4-3x^2+x,\\
+f'(x)&=8x^3-6x+1,\\
+f''(x)&=24x^2-6,\\
+f^{(3)}(x)&=48x,\\
+f^{(4)}(x)&=48,\\
+f^{(5)}(x)&=0.
+\end{aligned}
+$$
+
+For this degree-four polynomial, the fifth and all subsequent derivatives are zero. In general, the $m$th derivative of a degree-$m$ polynomial is the leading coefficient multiplied by $m!$, and all subsequent derivatives are zero. This follows directly by repeated application of the power rule.
+
+# Derivatives that repeat periodically
+
+Trigonometric functions do not become zero under repeated differentiation. Successive derivatives of $\sin x$ cycle through $\cos x$, $-\sin x$, $-\cos x$, and $\sin x$. The addition identity and chain rule give
+
+$$
+\frac{d^n}{dx^n}\sin(ax+b)=a^n\sin(ax+b+n\pi/2).
+$$
+
+Here $a,b$ are real constants and $n\ge1$. It holds for $n=1$, and differentiating the order-$n$ formula produces the order-$(n+1)$ formula, proving the result by induction. Similarly, exponential functions satisfy $D^n(e^{ax})=a^ne^{ax}$.
+
+# Velocity and acceleration in motion
+
+Suppose the position along a line is $s(t)=2+6t-t^2$ m with $t$ in seconds. On $0\le t\le6$,
+
+$$
+v(t)=6-2t,\qquad a(t)=-2.
+$$
+
+Velocity has units m/s and acceleration m/s². At $t=3$ s, instantaneous velocity is zero, but acceleration remains -2 m/s². The position is $s(3)=11$ m. Velocity is positive before $t=3$ and negative afterward, and $s(t)=11-(t-3)^2$ confirms that the position attains its maximum then. Speed and acceleration are different: negative acceleration can increase speed when velocity is already negative.
+
+<img src="/images/calculus/03_Derivatives/higher-derivatives.svg" alt="Three time graphs of position, velocity, and acceleration, with reversal at t=3" width={800} height={480} />
+
+# Higher differentiability is an additional condition
+
+The function $f(x)=x|x|$ equals $x^2$ for $x>0$ and $-x^2$ for $x<0$. At the origin its difference quotient is $|h|$, so $f'(0)=0$. Combining the two derivative formulas gives $f'(x)=2|x|$, continuous on the real line. However, the difference quotient $2|h|/h$ of $f'$ has unequal one-sided limits at the origin, so $f''(0)$ does not exist. Being $C^1$ does not imply being $C^2$.
+
+The second derivative is used in the next chapter to study concavity and tests for extrema. Higher derivatives are also used in Chapter 09 to approximate local function behavior order by order through Taylor polynomials. When applying those theorems, check differentiability through the required order.

@@ -1,0 +1,84 @@
+---
+title: "선적분의 기본정리"
+date: 2026-12-12
+category: '15. Vector_Calculus'
+order: 4
+---
+
+# 경로가 끝점으로 압축되는 원리
+
+일변수 미적분학의 기본정리는 도함수의 적분을 원래 함수의 끝점 차이로 바꿉니다. 벡터 미적분학에서는 도함수를 그래디언트로, 구간을 방향이 있는 곡선으로 바꾸면 유사한 정리를 얻습니다. 열린 영역 $U$에서 $\phi$가 $C^1$이고 $C$가 $U$ 안의 조각별 $C^1$ 경로라고 가정합니다. $\mathbf a=\mathbf r(a)$, $\mathbf b=\mathbf r(b)$를 각각 시작점과 끝점이라 합니다.
+
+<Callout title="선적분의 기본정리" type="important">
+
+그래디언트장의 선적분은 경로 양 끝점에서의 퍼텐셜 차이와 같습니다.
+
+</Callout>
+
+
+$$
+\int_C\nabla\phi\cdot d\mathbf r=\phi(\mathbf b)-\phi(\mathbf a).
+$$
+
+
+각 매끄러운 조각에서 다변수 연쇄법칙을 적용하면 합성함수의 미분이 장과 속도의 내적임을 얻습니다.
+
+
+$$
+\begin{aligned}\frac{d}{dt}\phi(\mathbf r(t))&=\nabla\phi(\mathbf r(t))\cdot\mathbf r\,\!\prime(t),\\\int_a^b\nabla\phi(\mathbf r(t))\cdot\mathbf r\,\!\prime(t)\,dt&=\phi(\mathbf r(b))-\phi(\mathbf r(a)).\end{aligned}
+$$
+
+
+조각이 여러 개이면 중간 끝점의 값은 인접한 조각에서 반대 부호로 등장해 모두 상쇄됩니다. 이 증명은 직선 경로를 가정하지 않으며 자기교차가 있어도 성립합니다.
+
+# 세 가지 동치 조건
+
+열린 연결 영역의 연속 벡터장에 대해 다음 조건은 동치입니다.
+
+- 장이 어떤 $C^1$ 퍼텐셜의 그래디언트입니다.
+- 두 끝점이 같으면 모든 조각별 매끄러운 경로의 선적분이 같습니다(경로 독립성).
+- 모든 조각별 매끄러운 닫힌 경로의 선적분이 0입니다.
+
+첫째 조건에서 둘째 조건은 위 정리로 따릅니다. 둘째 조건이 성립하면 닫힌 경로와 동일한 점에 머무르는 경로의 적분이 같으므로 셋째 조건을 얻습니다. 정지 경로를 사용하지 않아도 임의의 짧은 선분을 왕복하는 적분이 0이라는 사실로 같은 결론을 얻습니다. 셋째 조건에서 둘째 조건을 얻으려면 두 경로 $C_1,C_2$를 연결하여 $C_1$ 뒤에 $-C_2$를 따라가는 닫힌 경로를 만들면 됩니다.
+
+
+$$
+0=\oint_{C_1+(-C_2)}\mathbf F\cdot d\mathbf r=\int_{C_1}\mathbf F\cdot d\mathbf r-\int_{C_2}\mathbf F\cdot d\mathbf r.
+$$
+
+
+마지막으로 경로 독립성에서 퍼텐셜을 구성합니다. 기준점 $\mathbf a$를 정하고 각 $\mathbf x$로 가는 경로의 적분을 $\phi(\mathbf x)$로 정의합니다. 경로 독립성 덕분에 경로 선택과 무관하게 함수가 정의됩니다. 영역이 열려 있으므로 충분히 작은 $h$에 대해 $\mathbf x$에서 $\mathbf x+h\mathbf e_j$로 가는 선분이 영역에 포함됩니다.
+
+
+$$
+\begin{aligned}\phi(\mathbf x+h\mathbf e_j)-\phi(\mathbf x)&=\int_0^h F_j(\mathbf x+s\mathbf e_j)\,ds,\\\partial_j\phi(\mathbf x)&=\lim_{h\to0}\frac1h\int_0^h F_j(\mathbf x+s\mathbf e_j)\,ds=F_j(\mathbf x).\end{aligned}
+$$
+
+
+연속성으로 마지막 극한이 성립합니다. 모든 편도함수가 연속이므로 Chapter 12의 충분조건에 따라 $\phi$는 $C^1$입니다. 이로써 동치가 모두 증명됩니다. 이 동치 자체에는 단순연결성이 필요하지 않습니다. 단순연결성은 교차 미분이 같다는 국소 조건에서 이 동치 조건들로 넘어갈 때 중요합니다.
+
+# 예제: 두 경로에서 직접 확인하기
+
+$\mathbf F=(2xy,x^2)$, 시작점 $(0,0)$, 끝점 $(1,2)$를 고려합니다. 퍼텐셜은 $\phi=x^2y$이므로 일은 2입니다. 직선 $C_1$은 $(t,2t)$, $0\le t\le1$이고, $C_2$는 $(0,0)$에서 $(1,0)$을 거쳐 $(1,2)$로 가는 꺾은선입니다.
+
+<img src="/images/calculus/15_Vector_Calculus/path-independence.svg" alt="동일한 두 끝점을 잇는 직선과 꺾은선" width={800} height={480} />
+
+
+$$
+\begin{aligned}\int_{C_1}\mathbf F\cdot d\mathbf r&=\int_0^1(4t^2+2t^2)dt=2,\\\int_{C_2}\mathbf F\cdot d\mathbf r&=\int_0^1 0\,dx+\int_0^2 1\,dy=2.\end{aligned}
+$$
+
+
+반면 $\mathbf G=(0,x)$를 같은 경로에서 적분하면 직선에서는 $\int_0^1 2t\,dt=1$, 꺾은선에서는 $\int_0^2 1\,dy=2$입니다. 이 차이만으로 $\mathbf G$는 보존장이 아님을 알 수 있습니다.
+
+# 역학에서의 에너지 보존
+
+질량 $m>0$인 입자의 운동이 $m\mathbf r\,\!\prime\!\prime=-\nabla V(\mathbf r)$를 만족한다고 합니다. 속도와 내적을 취하면 운동에너지 $K=m\|\mathbf r\,\!\prime\|^2/2$의 변화율을 얻습니다.
+
+
+$$
+\frac{d}{dt}(K+V(\mathbf r(t)))=m\mathbf r\,\!\prime\!\prime\cdot\mathbf r\,\!\prime+\nabla V\cdot\mathbf r\,\!\prime=0.
+$$
+
+
+따라서 시간에 명시적으로 의존하지 않는 퍼텐셜과 다른 힘이 없는 경우 역학적 에너지가 보존됩니다. 예를 들어 일정 중력에서 $V=mgz$이므로 높이 변화가 $\Delta z$이면 중력이 한 일은 $-mg\Delta z$입니다. 마찰이 작용하면 일반적으로 이 결론이 성립하지 않습니다.

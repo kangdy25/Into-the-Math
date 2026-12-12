@@ -1,0 +1,77 @@
+---
+title: "구면좌표계"
+date: 2026-12-12
+category: '14. Multiple_Integrals'
+order: 7
+---
+
+
+# 거리와 두 각도로 공간 표현하기
+
+이 교재에서 구면좌표(spherical coordinates)의 관례는 $(\rho,\theta,\phi)$이며 $\rho$는 원점과의 거리, $\theta$는 $xy$평면의 방위각, $\phi$는 양의 $z$축으로부터 잰 극각입니다. 문헌에 따라 두 각도의 이름이 반대일 수 있으므로 기호보다 정의를 확인해야 합니다. $\rho\ge0$, $0\le\theta<2\pi$, $0\le\phi\le\pi$로 정합니다. 평면 투영의 길이가 $\rho\sin\phi$이므로
+
+
+
+$$
+\begin{aligned}x&=\rho\sin\phi\cos\theta,\\y&=\rho\sin\phi\sin\theta,\\z&=\rho\cos\phi,\qquad \rho=\sqrt{x^2+y^2+z^2}.\end{aligned}
+$$
+
+$\rho>0$이면 $\phi=\arccos(z/\rho)$입니다. $\theta$는 투영의 사분면을 고려하여 결정합니다. 원점에서는 두 각도 모두, $z$축에서는 방위각이 유일하지 않습니다. $\rho=c>0$은 구면, $\phi=c$는 원점에서 뻗는 원뿔면(극각 $\pi/2$에서는 평면), $\theta=c$는 반평면입니다. 예를 들어 $(1,1,\sqrt2)$는 $(2,\pi/4,\pi/4)$입니다. 위도와 달리 적도는 $\phi=\pi/2$입니다.
+
+<img src="/images/calculus/14_Multiple_Integrals/spherical-point.svg" alt="극각과 방위각 및 거리의 공간적 의미" width={800} height={480} />
+
+# 세 방향의 길이와 부피 요소
+
+반지름의 작은 변화에 대응하는 길이는 $d\rho$, 극각의 변화에 대응하는 길이는 $\rho\,d\phi$, 방위각의 변화에 대응하는 길이는 $\rho\sin\phi\,d\theta$입니다. 세 방향은 서로 직교합니다. 이를 확인하기 위해 좌표변환 $T(\rho,\theta,\phi)$를 각 변수에 대해 미분하면
+
+
+
+$$
+\begin{aligned}T_\rho&=(\sin\phi\cos\theta,\sin\phi\sin\theta,\cos\phi),\\T_\theta&=\rho\sin\phi(-\sin\theta,\cos\theta,0),\\T_\phi&=\rho(\cos\phi\cos\theta,\cos\phi\sin\theta,-\sin\phi).\end{aligned}
+$$
+
+각 쌍의 내적이 0이고 노름은 각각 $1$, $\rho\sin\phi$, $\rho$입니다. 작은 좌표 셀을 전미분에 의한 직육면체로 근사하면 세 길이의 곱이 일차 부피 인자가 됩니다. 이 근사를 적분 공식으로 엄밀화하는 일반 정리는 단원 8에서 명시합니다. 따라서 구면좌표의 부피 요소는
+
+
+
+$$
+dV=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta.
+$$
+
+<img src="/images/calculus/14_Multiple_Integrals/spherical-cell.svg" alt="구면 좌표 셀에서 세 방향의 길이" width={800} height={480} />
+
+극점의 $\sin\phi=0$은 방위각을 바꿔도 점이 이동하지 않는다는 기하학적 사실을 반영합니다. 원점이나 축에서 변환이 특이하지만 이 집합들은 영부피입니다. 유계 영역에서 연속함수를 적분할 때는 이들을 제외한 영역에 정리를 적용하고 제거한 부분의 부피를 0으로 보내면 됩니다. 각도 범위를 중복해 선택하지 않아야 하며, 각도의 단위는 라디안입니다.
+
+# 예제: 구와 구면 부채꼴의 부피
+
+반지름 $R>0$인 원점 중심 구의 부피는 세 좌표의 범위가 모두 상수이므로 분리하여 계산합니다.
+
+
+
+$$
+V=\int_0^{2\pi}\int_0^\pi\int_0^R\rho^2\sin\phi\,d\rho\,d\phi\,d\theta=\frac{4\pi R^3}3.
+$$
+
+다음으로 단위구에서 $z\ge\sqrt{x^2+y^2}$인 부분을 구합니다. 부등식은 $\rho\cos\phi\ge\rho\sin\phi$이므로 원점을 제외하면 $0\le\phi\le\pi/4$입니다. 방위각은 한 바퀴이고 $0\le\rho\le1$입니다.
+
+<img src="/images/calculus/14_Multiple_Integrals/sphere-cone.svg" alt="단위구 내부에서 원뿔 위쪽의 구면 부채꼴" width={800} height={480} />
+
+
+
+$$
+V=\frac{2\pi}3\left(1-\frac{\sqrt2}2\right).
+$$
+
+이는 단위구 전체의 $(1-\sqrt2/2)/2$입니다. 일반적으로 방향 범위에 해당하는 입체각(solid angle)은 단위구면에 투영한 넓이 $\Omega=\int\int\sin\phi\,d\phi\,d\theta$로 정의합니다. 반지름 $R$인 구면 부채꼴의 부피는 $R^3\Omega/3$입니다. 입체각의 단위는 스테라디안이며, 전체 구면은 $4\pi$ 스테라디안입니다.
+
+# 예제: 중심 특이점의 적분
+
+단위구에서 함수 $f=\rho^{-p}$가 원점에서 특이할 때 반지름 $\epsilon$보다 큰 부분부터 적분합니다. 원점을 제외한 닫힌 영역에서는 변환이 정당하고, 각도 적분은 $4\pi$입니다.
+
+
+
+$$
+\iiint_{\epsilon\le\rho\le1}\rho^{-p}\,dV=4\pi\int_\epsilon^1\rho^{2-p}\,d\rho.
+$$
+
+$p<3$이면 극한은 $4\pi/(3-p)$이고, $p=3$이면 로그로, $p>3$이면 거듭제곱으로 발산합니다. 차원 1, 2, 3의 수렴 경계가 각각 1, 2, 3으로 달라지는 이유는 부피 요소의 반지름 거듭제곱입니다. 예를 들어 역제곱 함수는 3차원 원점 근처에서 부피 적분이 유한하지만 2차원 면적 적분은 발산합니다. 무한 원점 거리에서의 수렴은 반대로 $p>3$을 요구하므로 두 조건을 혼동하지 않습니다.

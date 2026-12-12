@@ -1,0 +1,50 @@
+---
+title: "Partial Derivatives"
+date: 2026-12-12
+category: '12. Partial_Derivatives'
+order: 4
+---
+
+# Varying one input at a time
+
+To isolate one source of variation in a multivariable function, hold all other variables fixed and vary just one. Let $f:D\subseteq\mathbb R^n\to\mathbb R$, let $\mathbf a$ be an interior point, and let $\mathbf e_i$ denote the $i$th standard basis vector. The partial derivative is defined when the following limit exists and is finite.
+
+$$
+\partial_i f(\mathbf a)=\lim_{h\to0}\frac{f(\mathbf a+h\mathbf e_i)-f(\mathbf a)}h.
+$$
+
+For two variables we write $f_x(a,b)$ and $f_y(a,b)$, or $\partial f/\partial x$ and $\partial f/\partial y$. These are the ordinary derivatives of the one-variable functions obtained by fixing $y=b$ and $x=a$, respectively. At a domain boundary a two-sided limit may not be available, so we work with interior points.
+
+# Rules and geometric meaning
+
+Each partial derivative is an ordinary derivative of a slice, so the sum, product, and quotient rules apply unchanged. Which variables count as constants depends on the direction of differentiation. For instance, expanding the $x$ difference quotient of $f(x,y)=x^2+xy+2y^2$ gives
+
+$$
+\frac{f(x+h,y)-f(x,y)}h=2x+y+h.
+$$
+
+Taking the limit gives $f_x=2x+y$. Likewise $f_y=x+4y$. The slopes at $(1,1)$ are 3 and 5. At the surface point $(1,1,4)$, the tangent lines to the vertical slices $y=1$ and $x=1$ are respectively
+
+$$
+\ell_x(t)=(1+t,1,4+3t),\qquad \ell_y(t)=(1,1+t,4+5t).
+$$
+
+<img src="/images/calculus/12_Partial_Derivatives/partial-slices.svg" alt="Surface with tangent lines in the two coordinate directions" width={800} height={480} />
+
+These lines describe the slopes of individual slices. Their existence alone does not guarantee a plane that approximates the surface in all directions simultaneously. Total differentiability supplies the missing condition.
+
+# Example: composite expressions and domains
+
+The function $g(x,y)=e^{xy}\ln(x+y)$ is defined for $x+y>0$. Holding $y$ constant, the inner derivative of the exponential is $y$ and that of the logarithm is 1. In the other direction the inner derivative of the exponential becomes $x$. The product rule yields
+
+$$
+\begin{aligned}g_x&=e^{xy}\left(y\ln(x+y)+\frac1{x+y}\right),\\g_y&=e^{xy}\left(x\ln(x+y)+\frac1{x+y}\right).\end{aligned}
+$$
+
+At $(1,0)$ both partial derivatives are 1. A zero function value need not imply a zero rate of change. In general, the domain of a partial derivative can be smaller than the original domain. At radical boundaries or corners created by absolute values, return to the limit definition.
+
+# A counterexample and physical sensitivity
+
+Define $q(x,y)=xy/(x^2+y^2)$ off the origin and $q(0,0)=0$. Both coordinate axes have value zero, so $q_x(0,0)=q_y(0,0)=0$. On $y=x$, however, the value is $1/2$, making the function discontinuous at the origin. Existence of partial derivatives does not even guarantee continuity.
+
+For a cylinder with radius $r$ and height $h$ in meters, $V=\pi r^2h$ gives $V_r=2\pi rh$ and $V_h=\pi r^2$. At $(2,3)$ these are $12\pi$ and $4\pi$, with units of volume divided by length, namely square meters. Each is a local rate with the other input fixed; neither alone accounts for a change in both inputs.

@@ -1,0 +1,84 @@
+---
+title: "헤시안"
+date: 2026-12-12
+category: '12. Partial_Derivatives'
+order: 12
+---
+
+# 그래디언트가 변하는 방식
+
+일계 미분이 함수의 국소 기울기를 나타낸다면 이계 미분은 그 기울기가 위치에 따라 어떻게 변하는지를 나타냅니다. 스칼라값 함수 $f:U\subseteq\mathbb R^n\to\mathbb R$의 일계편도함수가 다시 편미분 가능할 때 헤시안 행렬(Hessian matrix)은 그래디언트의 야코비 행렬로 정의합니다.
+
+$$
+H_f=J_{\nabla f},\qquad (H_f)_{ij}=\partial_j(\partial_i f).
+$$
+
+앞서 정한 아래 첨자 순서에 따르면 두 변수의 헤시안은 다음과 같습니다.
+
+$$
+H_f=\begin{pmatrix}f_{xx}&f_{xy}\\f_{yx}&f_{yy}\end{pmatrix}.
+$$
+
+$C^2$ 함수에서는 혼합편도함수의 교환 정리에 의해 $H_f^T=H_f$입니다. 즉 헤시안은 대칭행렬입니다. 모든 이계편도함수가 존재한다는 사실만으로 대칭성이 보장되는 것은 아닙니다. 고계편도함수 단원의 반례에서 원점의 혼합성분은 서로 다릅니다. 야코비안은 일반적으로 직사각형일 수 있지만 스칼라 함수의 헤시안은 입력 차원과 같은 크기의 정사각행렬입니다.
+
+# 방향별 이계 변화의 유도
+
+$f$가 $C^2$이고 $\mathbf a$의 근방에서 직선 $\mathbf a+t\mathbf v$를 따라 $\phi(t)=f(\mathbf a+t\mathbf v)$를 정의합니다. $\mathbf v$는 고정된 벡터입니다. 연쇄법칙을 두 번 적용하면
+
+$$
+\begin{aligned}\phi\prime(t)&=\nabla f(\mathbf a+t\mathbf v)^T\mathbf v,\\\phi\prime\prime(t)&=\mathbf v^T H_f(\mathbf a+t\mathbf v)\mathbf v.\end{aligned}
+$$
+
+따라서 $\phi\prime\prime(0)=\mathbf v^T H_f(\mathbf a)\mathbf v$입니다. 단위벡터이면 단위 입력거리의 제곱당 이계 변화율이며, 일반 벡터에서는 매개변수에 관한 이계미분입니다. 곡선 경로에서는 속도 자체가 변하므로 추가 항이 생깁니다. 미분 가능한 속도와 가속도를 가진 경로 $\mathbf r(t)$에 대해서는
+
+$$
+\frac{d^2}{dt^2} f(\mathbf r(t))=\mathbf r\prime(t)^T H_f(\mathbf r(t))\mathbf r\prime(t)+\nabla f(\mathbf r(t))\cdot\mathbf r\prime\prime(t).
+$$
+
+직선의 경우 가속도 항은 0입니다. 이 구분은 방향도함수를 반복하는 것과 임의의 경로에 대한 이계미분을 혼동하지 않도록 합니다.
+
+# 예제: 혼합 항을 포함한 이차함수
+
+$f(x,y)=x^2+3xy+2y^2$의 그래디언트와 헤시안은
+
+$$
+\nabla f=\begin{pmatrix}2x+3y\\3x+4y\end{pmatrix},\qquad H_f=\begin{pmatrix}2&3\\3&4\end{pmatrix}.
+$$
+
+두 대각성분이 양수이므로 좌표축 방향에서는 이계 변화율이 양수입니다. 그러나 방향 $(2,-1)/\sqrt5$에서 이계 변화율은 다음과 같습니다.
+
+$$
+\frac15\begin{pmatrix}2&-1\end{pmatrix}\begin{pmatrix}2&3\\3&4\end{pmatrix}\begin{pmatrix}2\\-1\end{pmatrix}=0.
+$$
+
+이 방향은 이차식이 0인 방향입니다. 더 나아가 $(3,-2)/\sqrt{13}$에서는 $-2/13$으로 음수입니다. 따라서 대각성분이 모두 양수여도 모든 방향에서 양의 이계 변화가 발생하지는 않습니다. 아래 그림의 세 단면은 이 차이를 나타냅니다.
+
+<img src="/images/calculus/12_Partial_Derivatives/hessian-directions.svg" alt="이차함수의 서로 다른 방향에서 양수와 0과 음수인 이계 변화" width={800} height={480} />
+
+헤시안의 행렬식은 $2\cdot4-3^2=-1$입니다. 이차형식의 부호를 판단하는 것은 극값 판정의 핵심이지만 그 일반적인 조건은 Chapter 13에서 다룹니다.
+
+# 일차 근사에서 이차 근사로
+
+$f$가 $C^2$이고 $\mathbf a$ 근처의 증분을 $\mathbf h$라 하면 앞의 직선 경로에 단변수 테일러 정리를 적용할 수 있습니다. $\phi(t)=f(\mathbf a+t\mathbf h)$의 적분형 나머지로
+
+$$
+\begin{aligned}f(\mathbf a+\mathbf h)={}&f(\mathbf a)+\nabla f(\mathbf a)^T\mathbf h\\&+\int_0^1(1-t)\mathbf h^T H_f(\mathbf a+t\mathbf h)\mathbf h\,dt.\end{aligned}
+$$
+
+헤시안의 연속성 때문에 작은 증분에 대하여 경로 위 헤시안과 $H_f(\mathbf a)$의 차이는 모든 $t\in[0,1]$에서 동시에 작아집니다. 각 행렬 성분의 차이가 최대 $\varepsilon$이면 그 이차형식의 절댓값은 $\varepsilon(\sum_i |h_i|)^2\le n\varepsilon\|\mathbf h\|^2$입니다. 따라서 $H_f(\mathbf a)$를 적분 밖으로 꺼낸 뒤 남는 오차는 $o(\|\mathbf h\|^2)$입니다.
+
+$$
+\begin{aligned}f(\mathbf a+\mathbf h)={}&f(\mathbf a)+\nabla f(\mathbf a)^T\mathbf h\\&+\frac12\mathbf h^T H_f(\mathbf a)\mathbf h+o(\|\mathbf h\|^2).\end{aligned}
+$$
+
+이 결과는 다음 장의 다변수 테일러 정리와 극값 판정의 출발점입니다. 그래디언트가 0이면 이차항이 첫 번째 비영 변화항일 수 있지만, 이차항이 특정 방향 또는 모든 방향에서 0이면 더 높은 차수의 정보가 필요합니다.
+
+# 응용: 최소제곱 손실의 구조
+
+고정된 실수 행렬 $A\in\mathbb R^{m\times n}$와 관측벡터 $\mathbf b\in\mathbb R^m$에 대해 $L(\mathbf w)=\frac12\|A\mathbf w-\mathbf b\|^2$를 정의합니다. 잔차 $\mathbf r=A\mathbf w-\mathbf b$의 $i$번째 성분은 $r_i$이고 $\partial r_i/\partial w_j=A_{ij}$입니다. 제곱합을 미분하면
+
+$$
+\nabla L=A^T(A\mathbf w-\mathbf b),\qquad H_L=A^TA.
+$$
+
+임의의 벡터 $\mathbf v$에 대해 $\mathbf v^TH_L\mathbf v=\|A\mathbf v\|^2\ge0$입니다. 이 성질을 양의 준정부호성(positive semidefiniteness)이라고 합니다. $A\mathbf v=0$인 영벡터 아닌 방향이 있으면 그 방향에서는 손실의 이계 변화가 0입니다. 이 예에서는 실제로 그 방향을 따라 잔차가 변하지 않으므로 손실도 일정합니다. 헤시안은 단순한 이계편도함수의 목록을 넘어 최적화 문제의 평평한 방향과 굽음을 드러냅니다.

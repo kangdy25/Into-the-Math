@@ -1,0 +1,68 @@
+---
+title: "Extrema and the Hessian Test"
+date: 2026-12-12
+category: '13. Multivariable_Optimization'
+order: 4
+---
+
+# Quadratic forms and directional curvature
+
+The two-variable discriminant was the determinant of the Hessian. In three or more variables the determinant alone cannot determine curvature in every direction. If $f:U\subseteq\mathbb R^n\to\mathbb R$ is $C^2$ and $\mathbf a$ is an interior stationary point, its Hessian $H=H_f(\mathbf a)$ is symmetric. The leading change near the point is governed by the quadratic form $Q(\mathbf v)=\mathbf v^TH\mathbf v$.
+
+$$
+f(\mathbf a+\mathbf h)-f(\mathbf a)=\frac12\mathbf h^TH\mathbf h+o(\|\mathbf h\|^2).
+$$
+
+Positive definiteness means $Q(\mathbf v)>0$ for every $\mathbf v\ne\mathbf0$; negative definiteness means $Q(\mathbf v)<0$. Positive semidefiniteness requires $Q\ge0$ for all vectors, and negative semidefiniteness requires $Q\le0$. A form taking both positive and negative values is indefinite. Definiteness is stronger than semidefiniteness; the zero matrix is both positive and negative semidefinite.
+
+# Proof of the higher-dimensional test
+
+Assume $f$ is $C^2$ on an open neighborhood of a stationary point. A positive definite $H$ gives a strict local minimum, a negative definite $H$ gives a strict local maximum, and an indefinite $H$ gives a saddle. For positive definiteness, the unit sphere is closed and bounded, so the continuous function $Q$ attains a positive minimum $m$. Hence
+
+$$
+\mathbf h^TH\mathbf h\ge m\|\mathbf h\|^2,\qquad f(\mathbf a+\mathbf h)-f(\mathbf a)\ge\frac m4\|\mathbf h\|^2
+$$
+
+The second inequality holds for sufficiently small increments because the absolute remainder is at most $m\|\mathbf h\|^2/4$. Apply the same reasoning to $-f$ for negative definiteness. For indefiniteness, shrink the increments along one positive and one negative quadratic direction so that the quadratic terms dominate the remainders. Conversely, at a local minimum of a $C^2$ function, every one-dimensional restriction must have a nonnegative second derivative. The Hessian must therefore be positive semidefinite. This is necessary, not sufficient.
+
+# Eigenvalues and coordinate transformations
+
+A nonzero vector $\mathbf u$ satisfying $H\mathbf u=\lambda\mathbf u$ is an eigenvector of $H$, and $\lambda$ is its eigenvalue. The spectral theorem for real symmetric matrices supplies an orthonormal eigenvector basis. Its general proof belongs to linear algebra and is used here as a prerequisite. With the eigenvectors as columns of an orthogonal matrix $P$,
+
+$$
+H=P\operatorname{diag}(\lambda_1,\ldots,\lambda_n)P^T,\quad P^TP=I,\qquad Q(P\mathbf z)=\sum_{i=1}^n\lambda_i z_i^2.
+$$
+
+Thus all positive eigenvalues give positive definiteness, all negative give negative definiteness, and a mixture of positive and negative gives indefiniteness. A zero eigenvalue with all remaining eigenvalues of the same sign makes the second-order test inconclusive. The determinant is merely the product of eigenvalues. For example, $\operatorname{diag}(1,-1,-1)$ has determinant 1 but is indefinite. Inspecting only diagonal entries is insufficient as well.
+
+For example, consider the form $Q(x,y)=3x^2+2xy+3y^2$ with the following symmetric matrix. Its unit eigenvectors are $(1,1)/\sqrt2$ and $(1,-1)/\sqrt2$, corresponding to eigenvalues 4 and 2.
+
+$$
+H=\begin{pmatrix}3&1\\1&3\end{pmatrix}.
+$$
+
+The contours are ellipses with principal axes along the eigenvectors. A shorter displacement is needed to attain the same quadratic value in the direction with the larger eigenvalue.
+
+<img src="/images/calculus/13_Multivariable_Optimization/eigen-directions.svg" alt="Contours of a rotated quadratic form and its two eigendirections" width={800} height={480} />
+
+# Leading principal minors and Sylvester’s criterion
+
+Let $H_k$ be the upper-left $k\times k$ submatrix and set $\Delta_k=\det H_k$. The determinant is the signed volume scaling of a square matrix, revisited geometrically in Chapter 14. A symmetric matrix is positive definite exactly when all $\Delta_k>0$. It is negative definite exactly when $(-1)^k\Delta_k>0$ for every $k$. This is Sylvester’s criterion.
+
+Positive definiteness of $H$ implies positive definiteness of each $H_k$ on its coordinate subspace, so its determinant, the product of positive eigenvalues, is positive. Conversely, use induction. Partition $H$ into its first entry $a>0$, a column vector $\mathbf b$, and a symmetric block $C$:
+
+$$
+\begin{aligned}H&=\begin{pmatrix}a&\mathbf b^T\\\mathbf b&C\end{pmatrix},\\Q(t,\mathbf z)&=a(t+\mathbf b^T\mathbf z/a)^2+\mathbf z^TS\mathbf z,\\S&=C-\mathbf b\mathbf b^T/a.\end{aligned}
+$$
+
+Eliminating the first entry of each lower row using the first row shows that the leading minor of order $k$ of $S$ equals $\Delta_{k+1}/a>0$. By induction, $S$ is positive definite, and the square decomposition then proves that $H$ is positive definite. The one-dimensional base case is simply $a>0$. Applying the result to $-H$ gives the negative definite criterion. Nonnegative leading minors alone do not characterize semidefiniteness: both leading minors of $\operatorname{diag}(0,-1)$ vanish.
+
+# Example: three variables and degenerate directions
+
+Find the Hessian of $f(x,y,z)=x^2+xy+y^2+yz+z^2$.
+
+$$
+H=\begin{pmatrix}2&1&0\\1&2&1\\0&1&2\end{pmatrix},\qquad (\Delta_1,\Delta_2,\Delta_3)=(2,3,4).
+$$
+
+All leading minors are positive, so the origin is a strict local minimum. Since the function itself is half the quadratic form, it is positive at every nonzero input; the origin is also its unique global minimum. By contrast, $g(x,y)=x^2+y^4$ and $h(x,y)=x^2-y^4$ share the Hessian $\operatorname{diag}(2,0)$ at the origin. The first has a strict minimum and the second is a saddle. Higher-order terms along the zero-eigenvalue direction determine the result. Positive eigenvalues ensure curvature in their respective directions, not in every direction when some eigenvalues vanish.

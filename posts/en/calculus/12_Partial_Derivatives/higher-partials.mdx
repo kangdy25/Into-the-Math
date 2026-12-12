@@ -1,0 +1,70 @@
+---
+title: "Higher-Order Partial Derivatives"
+date: 2026-12-12
+category: '12. Partial_Derivatives'
+order: 5
+---
+
+# Differentiating a partial derivative
+
+A partial derivative is itself a function and may be differentiated again. In this text subscripts are read in the order of differentiation: $f_{xy}$ means differentiate first in $x$, then in $y$.
+
+$$
+\begin{aligned}f_{xx}&=\partial_x(f_x),& f_{xy}&=\partial_y(f_x),\\ f_{yx}&=\partial_x(f_y),& f_{yy}&=\partial_y(f_y).\end{aligned}
+$$
+
+Pure partials repeatedly measure change in one direction; mixed partials measure how sensitivity in one direction varies in another. In Leibniz notation the last differentiation operator is written on the left, so $f_{xy}=\partial^2 f/(\partial y\partial x)$. Subscript conventions vary across texts; always check the definition.
+
+# Example: all second-order components
+
+Differentiate $f(x,y)=x^3y^2+e^{xy}$. First find the two first-order partials and then differentiate each again.
+
+$$
+\begin{aligned}f_x&=3x^2y^2+ye^{xy},\\f_y&=2x^3y+xe^{xy},\\f_{xx}&=6xy^2+y^2e^{xy},\\f_{xy}&=6x^2y+(1+xy)e^{xy},\\f_{yx}&=6x^2y+(1+xy)e^{xy},\\f_{yy}&=2x^3+x^2e^{xy}.\end{aligned}
+$$
+
+At $(1,0)$ the pure second partials are 0 and 3, and both mixed partials are 1. Third and higher partials such as $f_{xxx}$ are defined recursively. A function with continuous partials through order two is called $C^2$. Equality of the mixed partials is not a mere manipulation of symbols; it follows from the next theorem.
+
+# The equality of mixed partials
+
+Assume the first partials and both mixed second partials exist on an open rectangle, with the mixed partials continuous. The Clairaut–Schwarz theorem states that $f_{xy}=f_{yx}$. For the proof consider the alternating difference of function values at the four vertices of a rectangle near $(a,b)$.
+
+$$
+Q=f(a+h,b+k)-f(a+h,b)-f(a,b+k)+f(a,b).
+$$
+
+<img src="/images/calculus/12_Partial_Derivatives/mixed-rectangle.svg" alt="Four vertices of the mixed difference with horizontal and vertical increments" width={800} height={480} />
+
+Choose sufficiently small $h,k>0$. Applying the mean value theorem first in $x$ and then in $y$ produces some $\xi\in(a,a+h)$ and $\eta\in(b,b+k)$ as below. Grouping the same difference in the opposite order produces the other mixed partial at a possibly different interior point $(\xi\prime,\eta\prime)$.
+
+$$
+\frac{Q}{hk}=f_{xy}(\xi,\eta)=f_{yx}(\xi\prime,\eta\prime).
+$$
+
+As $h,k\to0^+$, both interior points converge to $(a,b)$. Continuity forces the two mixed partial values to converge to their respective values there, proving equality. These hypotheses are sufficient; the theorem does not claim they are necessary in every example.
+
+# An example where the order matters
+
+Define the following function off the origin and assign value zero at the origin.
+
+$$
+g(x,y)=\frac{xy(x^2-y^2)}{x^2+y^2}.
+$$
+
+Fixing $y$ and taking the difference quotient at $x=0$ gives $g_x(0,y)=-y$. Conversely, $g_y(x,0)=x$. These formulas hold at the origin as well, so differentiating once more gives
+
+$$
+g_{xy}(0,0)=-1,\qquad g_{yx}(0,0)=1.
+$$
+
+Both mixed derivatives exist at the origin but differ. Away from the origin the function is rational and its mixed partials agree. Consequently they cannot both be continuous at the origin. Interchanging the order without checking the theorem’s assumptions can produce an incorrect result.
+
+# Application: the Laplacian
+
+The sum of pure second partials in two variables is called the Laplacian. For $u(x,y)=x^2-y^2$, we have $u_{xx}=2$ and $u_{yy}=-2$.
+
+$$
+\Delta u=u_{xx}+u_{yy}=0.
+$$
+
+A sufficiently smooth function with zero Laplacian is harmonic. Such functions arise in steady-state heat conduction in a homogeneous medium without sources. The condition is that the sum vanishes, not that each second derivative vanishes. The Hessian preserves all second partials in a matrix and therefore contains more directional information than their sum.

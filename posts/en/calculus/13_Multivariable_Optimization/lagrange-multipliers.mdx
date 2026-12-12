@@ -1,0 +1,66 @@
+---
+title: "Lagrange Multipliers"
+date: 2026-12-12
+category: '13. Multivariable_Optimization'
+order: 6
+---
+
+# Tangency of level sets and constraints
+
+Optimize an objective $f$ on the equality constraint $g(\mathbf x)=c$. Assume $f,g$ are $C^1$ on an open region, $\mathbf a$ is a local extremum relative to the constraint set, and $\nabla g(\mathbf a)\ne\mathbf0$. The last hypothesis is a regularity condition. Then some real number $\lambda$ satisfies the following equations, the necessary condition for the Lagrange multiplier method.
+
+$$
+\nabla f(\mathbf a)=\lambda\nabla g(\mathbf a),\qquad g(\mathbf a)=c.
+$$
+
+Tangents to the constraint are perpendicular to $\nabla g$ because $g$ stays constant. If the objective gradient had a tangential component, motion in one tangent direction would decrease the objective and motion in the opposite direction would increase it. At a regular extremum this component must vanish. Geometrically, the two gradients must be parallel. If $\nabla f=0$, the multiplier can be zero; smoothness of the objective level set is not required.
+
+# Proof of the necessary condition
+
+Because $\nabla g(\mathbf a)\ne0$, reorder coordinates so that $g_{x_n}(\mathbf a)\ne0$. The implicit function theorem expresses the constraint locally as a $C^1$ graph $x_n=\psi(x_1,\ldots,x_{n-1})$. Its existence proof belongs to analysis; as in Chapter 12, it is used as a prerequisite. Differentiating $g(\mathbf u,\psi(\mathbf u))=c$ with respect to $u_i$ yields
+
+$$
+\partial_i\psi=-\frac{g_{x_i}}{g_{x_n}}\qquad(1\le i<n).
+$$
+
+The restriction $F(\mathbf u)=f(\mathbf u,\psi(\mathbf u))$ has a local extremum on an open neighborhood and satisfies Fermat’s theorem. Substitution of the chain rule gives
+
+$$
+0=\partial_iF=f_{x_i}-f_{x_n}\frac{g_{x_i}}{g_{x_n}},\qquad \lambda=\frac{f_{x_n}}{g_{x_n}}.
+$$
+
+Hence $f_{x_i}=\lambda g_{x_i}$ for every $i<n$, and the final component follows by the definition of $\lambda$. This proof explains the regularity requirement. The equations are necessary, not sufficient; their solutions must be compared or classified by second-order changes of the restriction. Stationarity in all variables of the Lagrangian $\mathcal L=f-\lambda(g-c)$ gives exactly these equations. The multiplier is an auxiliary variable, not an ordinary minimization variable of the objective.
+
+# Example: a linear objective on an ellipse
+
+Optimize $f(x,y)=x+2y$ on the ellipse $g(x,y)=x^2+4y^2=4$. The constraint gradient $(2x,8y)$ is nonzero on the ellipse.
+
+$$
+1=2\lambda x,\qquad 2=8\lambda y,\qquad x^2+4y^2=4.
+$$
+
+We have $\lambda\ne0$ and $x=2y$. Substitution gives $8y^2=4$, so the candidates are $(\sqrt2,1/\sqrt2)$ and $(-\sqrt2,-1/\sqrt2)$. Comparing objective values yields
+
+$$
+f_{\max}=2\sqrt2,\qquad f_{\min}=-2\sqrt2,\qquad \lambda_{\max}=\frac{1}{2\sqrt2},\quad \lambda_{\min}=-\frac{1}{2\sqrt2}.
+$$
+
+The ellipse is closed, bounded, and regular everywhere, so these two candidates give the global extrema. Translating the level line $x+2y=k$ makes it tangent to the ellipse at the maximum and minimum. Replacing the right-hand side by a general $c>0$ gives the optimal maximum value $V(c)=\sqrt{2c}$ with $V\prime(4)=1/(2\sqrt2)$. In this example the multiplier equals the sensitivity of the optimal value to the constraint level. Such a sensitivity interpretation generally needs a smooth branch of optimizers and additional regularity.
+
+<img src="/images/calculus/13_Multivariable_Optimization/lagrange-ellipse.svg" alt="Ellipse tangent to the extreme level lines, with parallel gradients" width={800} height={480} />
+
+# Multiple constraints and failure of regularity
+
+For $m$ equalities $g_i(\mathbf x)=c_i$, assume their gradients are linearly independent. The constraint Jacobian $J_g$ has independent rows and rank $m$. The multivariable implicit function theorem identifies the tangent space with the vectors satisfying $J_g\mathbf v=0$; each such vector is tangent to a local curve in the constraint set. The objective gradient must be perpendicular to this null space and hence belong to the row space. The orthogonal-complement relation between row space and null space is a prerequisite from linear algebra. Consequently,
+
+$$
+\nabla f(\mathbf a)=\sum_{i=1}^m\lambda_i\nabla g_i(\mathbf a).
+$$
+
+For example, minimize $f=x^2+y^2+z^2$ subject to $x+y+z=3$ and $x-y=1$. The gradients $(1,1,1)$ and $(1,-1,0)$ are independent. Thus $2x=\lambda+\mu$, $2y=\lambda-\mu$, and $2z=\lambda$. The sum and difference constraints give $\lambda=2$, $\mu=1$, and the solution $(3/2,1/2,1)$. Every feasible point is obtained by adding $(t,t,-2t)$ to this point. The direction is orthogonal to the solution, so
+
+$$
+f(3/2+t,1/2+t,1-2t)=\frac72+6t^2.
+$$
+
+The minimum is $7/2$ and is unique. For a failure of regularity, take $f(x,y)=x$ and $g(x,y)=x^2+y^2=0$. The origin is the only feasible point and hence both maximum and minimum, but $\nabla f=(1,0)$ is not a scalar multiple of the zero gradient $\nabla g$. Thus failure to solve the multiplier equations does not prove absence of an optimum. Inequality constraints may require KKT conditions incorporating active constraints and multiplier signs; the general theory is beyond this course.

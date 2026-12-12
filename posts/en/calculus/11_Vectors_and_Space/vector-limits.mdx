@@ -1,0 +1,72 @@
+---
+title: "Limits and Continuity of Vector-Valued Functions"
+date: 2026-12-12
+category: '11. Vectors_and_Space'
+order: 8
+---
+
+# Convergence measured by distance
+
+Just as $|f(t)-L|$ measures scalar error, $\|\mathbf r(t)-\mathbf L\|$ measures vector error. Let $a$ be an accumulation point of the domain $I$, meaning domain points distinct from $a$ occur arbitrarily close to it. The point $a$ need not belong to the domain.
+
+$$
+\lim_{t\to a}\mathbf r(t)=\mathbf L
+\quad\Longleftrightarrow\quad
+\forall\varepsilon>0\ \exists\delta>0:\ 
+0<|t-a|<\delta,\ t\in I
+\ \Longrightarrow\ \|\mathbf r(t)-\mathbf L\|<\varepsilon.
+$$
+
+Geometrically, sufficiently close parameters place the output endpoint in the open ball centered at $\mathbf L$ with radius $\varepsilon$. Uniqueness follows from the triangle inequality. If two distinct limits existed, choose $\varepsilon=\|\mathbf L_1-\mathbf L_2\|/3$ and a parameter close enough for both limits. Their mutual distance would then be less than $2\varepsilon$, a contradiction.
+
+# Componentwise limit theorem
+
+A finite-dimensional vector limit is equivalent to convergence of every component. For $\mathbf r(t)=\langle r_1(t),\ldots,r_n(t)\rangle$ and $\mathbf L=\langle L_1,\ldots,L_n\rangle$,
+
+$$
+\lim_{t\to a}\mathbf r(t)=\mathbf L
+\quad\Longleftrightarrow\quad
+\lim_{t\to a}r_i(t)=L_i\quad (i=1,\ldots,n).
+$$
+
+One direction follows immediately from $|r_i(t)-L_i|\le\|\mathbf r(t)-\mathbf L\|$. Conversely, for a given $\varepsilon>0$, choose $\delta_i>0$ so that the error of component $i$ is less than $\varepsilon/\sqrt n$. The finite minimum $\delta=\min_i\delta_i$ is positive. In this range,
+
+$$
+\|\mathbf r(t)-\mathbf L\|^2
+=\sum_{i=1}^n|r_i(t)-L_i|^2<n\frac{\varepsilon^2}{n}=\varepsilon^2.
+$$
+
+Taking square roots gives the required vector limit. The same argument applies to one-sided limits and finite limits at infinity.
+
+# Example: removable discontinuity
+
+The following function is undefined at $t=0$, but its components have limits. The second component has the form of the derivative of cosine at zero.
+
+$$
+\begin{aligned}
+\mathbf r(t)&=\left\langle\frac{\sin t}{t},\frac{\cos t-1}{t},t^2\right\rangle,\\
+\lim_{t\to0}\mathbf r(t)&=\langle1,0,0\rangle.
+\end{aligned}
+$$
+
+Defining the function at zero by this limit extends it continuously. No other assigned value removes the discontinuity. In contrast, the first component of $\langle t,\sin(1/t)\rangle$ converges but the second does not, so the vector has no limit.
+
+# Limit operations and continuity
+
+Suppose the vector limits are finite and the scalar function $c(t)$ also has finite limit $c_0$. Applying scalar limit laws to every component gives the following rules, with the cross product restricted to three dimensions.
+
+$$
+\begin{aligned}
+\lim(\mathbf r+\mathbf q)&=\mathbf L+\mathbf M,\\
+\lim(c\mathbf r)&=c_0\mathbf L,\\
+\lim(\mathbf r\cdot\mathbf q)&=\mathbf L\cdot\mathbf M,\\
+\lim(\mathbf r\times\mathbf q)&=\mathbf L\times\mathbf M,\\
+\lim\|\mathbf r\|&=\|\mathbf L\|.
+\end{aligned}
+$$
+
+All limits here are as $t\to a$, with $\mathbf L=\lim\mathbf r$ and $\mathbf M=\lim\mathbf q$. The norm limit also follows directly from the reverse triangle inequality. The converse is false: $\mathbf r(t)=\langle\cos(1/t),\sin(1/t)\rangle$ always has norm one for $t\ne0$, but rotates repeatedly as $t\to0^+$. Along $t_n=1/(2\pi n)$ and $s_n=1/((2n+1)\pi)$ its outputs are $(1,0)$ and $(-1,0)$ respectively, excluding a limit.
+
+<img src="/images/calculus/11_Vectors_and_Space/vector-limit.svg" alt="Planar example of a converging curve and a vector oscillating around the unit circle" width={800} height={480} />
+
+Continuity at a domain point $a$ means $\lim_{t\to a}\mathbf r(t)=\mathbf r(a)$. At an isolated point the relative definition makes continuity automatic. The componentwise theorem makes continuity equivalent to continuity of all components. On an interval it ensures no jumps in position, but not the existence of a tangent or velocity. For example $\langle t,|t|\rangle$ is continuous at the origin, where the two one-sided tangent directions differ.

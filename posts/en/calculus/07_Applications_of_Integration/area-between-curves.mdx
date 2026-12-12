@@ -1,0 +1,78 @@
+---
+title: "Area Between Curves"
+date: 2026-12-12
+category: '07. Applications_of_Integration'
+order: 1
+---
+
+# Regions with varying heights
+
+A rectangle has area equal to its width times its height. A region between two curves has a height that varies with position, so one rectangle cannot describe its area. On a sufficiently narrow strip, however, the height is nearly constant. The Riemann integral introduced in Chapter 05 is the limit of the sums of these approximate areas.
+
+The relative positions of the two boundaries matter more than their positions relative to the horizontal axis. Even if both functions are negative, the upper function minus the lower function gives a nonnegative height. This distinguishes geometric area from the signed area of a definite integral.
+
+# Vertical strips and the area formula
+
+Suppose $a<b$, the functions $f,g$ are continuous on $[a,b]$, and $g(x)\le f(x)$. The region $D$ lies between the graphs and the vertical boundaries $x=a,b$. Its vertical height is $h(x)=f(x)-g(x)$. For a partition $a=x_0<\cdots<x_n=b$, let $\Delta x_i=x_i-x_{i-1}$ be a subinterval width and $\xi_i$ a sample point. The approximate area is
+
+$$
+A_P=\sum_{i=1}^n [f(\xi_i)-g(\xi_i)]\Delta x_i.
+$$
+
+Uniform continuity of continuous functions explains why the approximation converges to the geometric area. On each subinterval, write $M_f,M_g$ for the maxima of $f,g$ and $m_f,m_g$ for their minima. An outer rectangle may have height $M_f-m_g$, and an inner rectangle height $\max(0,m_f-M_g)$. Their height difference is at most $(M_f-m_f)+(M_g-m_g)$. As the mesh tends to zero, this bound tends uniformly to zero across the subintervals. Consequently the difference between the outer and inner total areas tends to zero. The limit of the Riemann sums therefore determines the area.
+
+<Callout title="Area by vertical strips" type="default">
+
+$$
+A=\int_a^b [f(x)-g(x)]\,dx\quad (f\ge g).
+$$
+
+</Callout>
+
+<img src="/images/calculus/07_Applications_of_Integration/area-between.svg" alt="Region between y=x² and y=x with a vertical strip" width={800} height={480} />
+
+# Why intersections come first
+
+When the graphs cross, the upper function may change. For two continuous functions the general area formula integrates the absolute difference.
+
+$$
+A=\int_a^b |f(x)-g(x)|\,dx.
+$$
+
+Intersections solve $f(x)=g(x)$. If there are finitely many, partition at those points and determine the sign on each interval to remove the absolute value. At a tangential intersection the sign may not change. Even if there are infinitely many intersections, the absolute difference is continuous and the formula remains valid. Finding just two intersections does not justify assuming a fixed ordering throughout the interval.
+
+## Example: a line and a parabola
+
+Find the region enclosed by $y=x$ and $y=x^2$. The intersection equation $x^2=x$ has solutions $0,1$. Between them, $x-x^2=x(1-x)\ge0$, so the line is the upper boundary.
+
+$$
+A=\int_0^1(x-x^2)\,dx=\left[\frac{x^2}{2}-\frac{x^3}{3}\right]_0^1=\frac16.
+$$
+
+If coordinates are measured in meters, the area is $1/6\,\mathrm{m^2}$. Integrating the functions separately and subtracting gives the same result; neither graph is required to lie above the horizontal axis.
+
+## Example: cancellation versus geometric area
+
+Consider the region between $y=x^3$ and $y=x$ on $[-1,1]$. The difference $x-x^3$ is odd, negative on the left and positive on the right. Its signed integral is zero, but the geometric area is the sum of the two parts.
+
+$$
+\begin{aligned}\int_{-1}^1(x-x^3)\,dx&=0,\\ A&=2\int_0^1(x-x^3)\,dx=\frac12.\end{aligned}
+$$
+
+<img src="/images/calculus/07_Applications_of_Integration/crossing-area.svg" alt="Region between x and x³, with boundaries switching at intersections" width={800} height={480} />
+
+# Horizontal strips
+
+Some regions are simpler to describe using horizontal strips. Suppose $c<d$ and each $y\in[c,d]$ has left boundary $x=\ell(y)$ and right boundary $x=r(y)$. If the boundaries are continuous and $r\ge\ell$, integrate the horizontal width.
+
+$$
+A=\int_c^d[r(y)-\ell(y)]\,dy.
+$$
+
+For the region between the line and parabola above, $0\le y\le1$ and $y\le x\le\sqrt y$. The same area follows from horizontal slices.
+
+$$
+A=\int_0^1(\sqrt y-y)\,dy=\frac23-\frac12=\frac16.
+$$
+
+First check whether the intersection of each vertical or horizontal line with the region is a single interval. If several intervals occur, their lengths must be added; subtracting only the outermost boundaries can include empty space. The choice of integration variable depends on the simplicity of the boundary decomposition, not on the original form of the equations. This perspective extends directly to cross-sectional integration in the next section.

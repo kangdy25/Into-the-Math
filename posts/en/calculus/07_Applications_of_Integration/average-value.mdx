@@ -1,0 +1,86 @@
+---
+title: "Average Value of a Function"
+date: 2026-12-12
+category: '07. Applications_of_Integration'
+order: 7
+---
+
+# Averages of continuous data
+
+The arithmetic mean of a finite set of observations is their sum divided by their number. Continuously varying data, such as temperature changing in time or density changing along a rod, do not come with a fixed finite number of observations. To average them, divide the interval into equally sized subintervals, average representative values, and refine the partition indefinitely.
+
+Suppose $a<b$ and $f$ is Riemann integrable on $[a,b]$. With uniform subinterval width $\Delta x=(b-a)/n$ and sample point $\xi_i$ in each subinterval, the arithmetic mean is
+
+$$
+\frac1n\sum_{i=1}^n f(\xi_i)=\frac1{b-a}\sum_{i=1}^n f(\xi_i)\Delta x.
+$$
+
+The right side is a scaled Riemann sum. Taking $n\to\infty$ gives the following definition. For nonuniform partitions, each representative value must be weighted by its proportion of the total interval width to obtain the same limit.
+
+<Callout title="Average value of a function" type="default">
+
+$$
+f_{\mathrm{avg}}=\frac1{b-a}\int_a^b f(x)\,dx.
+$$
+
+</Callout>
+
+The integral has units equal to the units of the function multiplied by those of the input. Dividing by interval length restores the function’s original units. An average can be negative because negative function values may represent actual observations. It is distinct from the average of absolute values.
+
+# Mean height and the integral mean value theorem
+
+If $f\ge0$, its integral is the area beneath the graph. A rectangle of height equal to the average value has the same area as the original region. For a signed function this relationship holds for signed area.
+
+The mean value theorem for integrals from Chapter 05 states that if $f$ is continuous, some $c\in[a,b]$ satisfies $f(c)=f_{\mathrm{avg}}$. To verify this briefly, denote the minimum and maximum by $m,M$. The order-preserving property of integration gives
+
+$$
+m(b-a)\le\int_a^b f(x)\,dx\le M(b-a),\qquad m\le f_{\mathrm{avg}}\le M.
+$$
+
+The intermediate value theorem guarantees a point at which the average is attained. The average is a unique number, but several points may attain it. Without continuity, the average may exist without being a function value. For example, $f(x)=0$ for $0\le x<1/2$ and $f(x)=2$ for $1/2\le x\le1$ has average 1, but its only values are 0 and 2.
+
+## Example: midpoint value versus average value
+
+Find the average of $f(x)=x^2$ on $[0,3]$.
+
+$$
+f_{\mathrm{avg}}=\frac13\int_0^3 x^2\,dx=3.
+$$
+
+The midpoint $x=3/2$ has value $9/4$, not the average. The point attaining the average is $c=\sqrt3$. For an affine function the midpoint value agrees with the average, but this is generally false for nonlinear functions. In particular, for a differentiable convex function, the midpoint tangent lies below the graph, so its average, the midpoint value, is at most the average of the function.
+
+<img src="/images/calculus/07_Applications_of_Integration/average-height.svg" alt="y=x² on [0,3], rectangle of mean height 3, and point attaining the mean" width={800} height={480} />
+
+# Weighted averages
+
+Not every input value should necessarily receive equal importance. Given a continuous weight function $w(x)\ge0$ with $\int_a^b w(x)\,dx>0$, define the weighted average as follows. Assume here that $f$ is also continuous.
+
+$$
+\langle f\rangle_w=\frac{\int_a^b f(x)w(x)\,dx}{\int_a^b w(x)\,dx}.
+$$
+
+Multiplying $m\le f\le M$ by $w\ge0$, integrating, and dividing by the denominator proves that the weighted average also belongs to $[m,M]$. The intermediate value theorem gives a point attaining it. Multiplying the weight by a positive constant cancels between numerator and denominator. Allowing negative weights can destroy the range guarantee.
+
+For example, $f(x)=x$ and $w(x)=2x$ on $0\le x\le1$ place greater weight on values toward the right.
+
+$$
+\langle f\rangle_w=\frac{\int_0^1 2x^2\,dx}{\int_0^1 2x\,dx}=\frac23,\qquad f_{\mathrm{avg}}=\frac12.
+$$
+
+This idea leads to center-of-mass calculations in which position is weighted by mass.
+
+## Example: time averages and average speed
+
+Let time $t$ be measured in seconds and let a particle’s one-dimensional velocity be $v(t)=t-1$ meters per second for $0\le t\le4$. Its average velocity is displacement divided by elapsed time.
+
+$$
+\bar v=\frac14\int_0^4(t-1)\,dt=1\ \mathrm{m/s}.
+$$
+
+Average speed is distance traveled divided by elapsed time. Velocity is negative during the first second and positive afterward, so
+
+$$
+\begin{aligned}\overline{|v|}&=\frac14\left[\int_0^1(1-t)\,dt+\int_1^4(t-1)\,dt\right]\\&=\frac54\ \mathrm{m/s}.\end{aligned}
+$$
+
+Average speed is at least the absolute value of average velocity. This follows from the general integral inequality $|\int f|\le\int|f|$. Whenever using an average, specify the quantity being averaged and the independent variable.

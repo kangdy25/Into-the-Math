@@ -1,0 +1,96 @@
+---
+title: "Antiderivatives and Indefinite Integrals"
+date: 2026-12-12
+category: '05. Integration'
+order: 2
+---
+
+# Reversing differentiation
+
+Given $f(x)=2x$, suppose we seek a function whose derivative is $f$. One answer is $F(x)=x^2$. But $x^2+3$ and $x^2-5$ have the same derivative. Differentiation cannot detect a constant vertical shift, so the reverse operation produces a family of functions rather than a single function.
+
+<Callout title="Definition of an antiderivative" type="default">
+
+Given a function $f$ on an interval $I$, a function $F$ differentiable in the interior of $I$ is an antiderivative of $f$ if $F'(x)=f(x)$ at every interior point. At included endpoints, continuous extensions and one-sided derivatives are considered where appropriate.
+
+</Callout>
+
+# Differences between antiderivatives
+
+Suppose $F$ and $G$ are antiderivatives of the same function $f$. The derivative of their difference $H=F-G$ is
+
+$$
+H'(x)=F'(x)-G'(x)=0.
+$$
+
+Apply the Mean Value Theorem to any two interior points $u<v$. There is some $c\in(u,v)$ such that
+
+$$
+H(v)-H(u)=H'(c)(v-u)=0.
+$$
+
+Thus $H$ is constant. Conversely, differentiating $F+C$ always gives $f$, since the derivative of a constant is zero. The conclusion extends to included endpoints when the functions are continuous there.
+
+For this reason, the indefinite integral represents all antiderivatives:
+
+$$
+\int f(x)\,dx=F(x)+C.
+$$
+
+Here $C$ is an arbitrary real number called the constant of integration. The right-hand side is a family of functions with the same derivative, not a single value. Unlike a definite integral, an indefinite integral has no upper or lower limit.
+
+<img src="/images/calculus/05_Integration/antiderivative-family.svg" alt="Vertical shifts x²−2, x², and x²+2 with the same slope at x=1" width={800} height={480} />
+
+## Disconnected domains
+
+Ignoring the interval hypothesis can lead to an incorrect conclusion about integration constants. The domain of $f(x)=1/x$ is the union of $(-\infty,0)$ and $(0,\infty)$. On each interval, the derivative of $\ln|x|$ is $1/x$. To represent all antiderivatives on the entire domain, allow independent constants:
+
+$$
+F(x)=\begin{cases}
+\ln(-x)+C_-,&x<0,\\
+\ln x+C_+,&x>0
+\end{cases}
+$$
+
+The Mean Value Theorem cannot be applied across zero.
+
+# Example: Checking an answer by differentiation
+
+Find an antiderivative of $f(x)=6x^2-4x+5$. Choose a function for each term whose derivative gives the original term:
+
+$$
+F(x)=2x^3-2x^2+5x+C.
+$$
+
+Indeed,
+
+$$
+F'(x)=6x^2-4x+5.
+$$
+
+The answer is correct. Differentiation is the most direct way of checking an indefinite integration result.
+
+# Determining a constant from initial data
+
+Suppose an object moving along a line has acceleration $a(t)=6t$ m/s², initial velocity $v(0)=2$ m/s, and initial position $s(0)=5$ m. Here $t$ is measured in seconds, and the coefficient 6 has units m/s³. Using $v'=a$ and then $s'=v$ gives
+
+$$
+\begin{aligned}
+v(t)&=3t^2+C_1,\\
+s(t)&=t^3+C_1t+C_2.
+\end{aligned}
+$$
+
+The initial velocity gives $C_1=2$ and the initial position gives $C_2=5$. Hence
+
+$$
+v(t)=3t^2+2,\qquad s(t)=t^3+2t+5.
+$$
+
+After two seconds the position is 17 m and the velocity is 14 m/s. The integration constants for position and velocity have different physical meanings. Initial conditions thus select a single member of a family of antiderivatives.
+
+# Existence and expressibility
+
+Not every function has an antiderivative. For example, suppose a step function equal to 0 for $x<0$ and 1 for $x\ge0$ had an antiderivative on the entire real line. The Mean Value Theorem forces it to be constant on the negative half-line and linear with slope 1 on the positive half-line. Differentiability at zero would require continuity, so these pieces must meet, but the left and right derivatives would be 0 and 1, respectively. This is a contradiction.
+
+By contrast, the Fundamental Theorem ensures that every continuous function has an antiderivative. There is no guarantee, however, that the antiderivative can be expressed as a finite combination of polynomials, exponential, logarithmic, or trigonometric functions. Existence and expressibility in familiar formulas are distinct issues.

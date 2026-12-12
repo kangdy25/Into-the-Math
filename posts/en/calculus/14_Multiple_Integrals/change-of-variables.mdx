@@ -1,0 +1,85 @@
+---
+title: "Change of Variables in Multiple Integrals"
+date: 2026-12-12
+category: '14. Multiple_Integrals'
+order: 8
+---
+
+
+# Transforming both the region and the integrand
+
+Substitution in Chapter 06 makes antiderivatives easier to find in a new variable. In multiple integration, a coordinate transformation can turn complicated boundaries into straight lines or simplify coupled expressions. Instead of one length scale, however, we must account for an area or volume scale. The polar factor $r$ and spherical factor $\rho^2\sin\phi$ are special cases. Write a two-variable transformation as $T(u,v)=(x(u,v),y(u,v))$, mapping the new domain $S$ onto the original domain $D=T(S)$.
+
+# Determinants and local area
+
+A determinant is a scalar associated with a square matrix. For columns $\mathbf a=(a,c)$ and $\mathbf b=(b,d)$, it equals $ad-bc$. The cross product of Chapter 11 shows that its absolute value is the area of the parallelogram spanned by the columns. In three dimensions the determinant is the scalar triple product of the columns, whose magnitude is the volume of their parallelepiped. Its sign records orientation, while area and volume are nonnegative.
+
+
+
+$$
+\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc,\qquad \det[\mathbf a\ \mathbf b\ \mathbf c]=\mathbf a\cdot(\mathbf b\times\mathbf c).
+$$
+
+By the total derivative of Chapter 12, the linear approximation for small increments is as follows, where $DT$ is the Jacobian matrix.
+
+
+
+$$
+\begin{aligned}T(\mathbf u+\mathbf h)&=T(\mathbf u)+DT(\mathbf u)\mathbf h+o(\|\mathbf h\|),\\DT&=\begin{pmatrix}x_u&x_v\\y_u&y_v\end{pmatrix},\\J&=\det DT=x_uy_v-x_vy_u.\end{aligned}
+$$
+
+A small cell of width $\Delta u$ and height $\Delta v$ maps under the linear approximation to a parallelogram with sides $T_u\Delta u$ and $T_v\Delta v$. Its leading area factor is $|J|\Delta u\Delta v$. If $J=0$, the two columns are linearly dependent and the linear approximation produces no area. The hypotheses of the inverse function theorem then fail.
+
+<img src="/images/calculus/14_Multiple_Integrals/affine-cells.svg" alt="Rectangles transformed into parallelograms by a linear map" width={800} height={480} />
+
+# The change-of-variables theorem and its hypotheses
+
+Here is one sufficient set of hypotheses. Let $S$ be a bounded Jordan region and let $T$ be continuously differentiable, one-to-one, and satisfy $\det DT\ne0$ on an open neighborhood of its closure. If $D=T(S)$ and $f$ is continuous on its closure, then the following formulas hold. The same principle applies in three dimensions.
+
+
+
+$$
+\begin{aligned}\iint_D f(x,y)\,dA&=\iint_S f(T(u,v))|\det DT(u,v)|\,du\,dv,\\\iiint_D f\,dV&=\iiint_S f(T(u,v,w))|\det DT(u,v,w)|\,du\,dv\,dw.\end{aligned}
+$$
+
+A complete proof requires area estimates for transformations of Jordan regions and the inverse function theorem; here we explain the central passage from linear approximation to integration. Compactness and continuity of $DT$ give uniform control of the approximation error. Since the determinant never vanishes and inverse derivative norms are bounded, the image of a small square differs from its linearized parallelogram only in a boundary strip of width $o(h)$ for side length $h$. The area error is $o(h^2)$, or $o(h^3)$ in three dimensions. Rigorous justification of this boundary estimate is the prerequisite result just mentioned. Injectivity prevents overlap of interiors, and cells meeting the domain boundary have total area tending to zero. Uniform continuity of the integrand then allows summation of sample values times local scaling factors, giving the theorem. For polar and spherical maps, singularities or duplications confined to boundaries can be handled by cutting them away and taking limits. Bounded continuity and the vanishing volume of the removed portions justify this procedure.
+
+# Example: turning a parallelogram into a rectangle
+
+Let $D$ satisfy $0\le x+y\le2$ and $0\le x-y\le1$, with integrand $(x+y)^2$. Choose $u=x+y$, $v=x-y$ so that the new region is $[0,2]\times[0,1]$. The formula requires the determinant of the inverse map expressing the original coordinates in terms of the new ones.
+
+
+
+$$
+x=\frac{u+v}2,\qquad y=\frac{u-v}2,\qquad J=\det\begin{pmatrix}1/2&1/2\\1/2&-1/2\end{pmatrix}=-\frac12.
+$$
+
+<img src="/images/calculus/14_Multiple_Integrals/parallelogram-map.svg" alt="New rectangular domain and its original parallelogram image" width={800} height={480} />
+
+
+
+$$
+\iint_D(x+y)^2\,dA=\int_0^2\int_0^1u^2\frac12\,dv\,du=\frac43.
+$$
+
+The area is $2\cdot1\cdot1/2=1$. The negative determinant records reversed orientation, not negative area. Omitting the absolute value would give a negative integral of a nonnegative function, a contradiction.
+
+# Example: choosing nonlinear coordinates
+
+In the first quadrant, integrate $xy$ over the domain $1\le xy\le4$, $1\le y/x\le4$. Set $u=xy$, $v=y/x$ so that $x=\sqrt{u/v}$ and $y=\sqrt{uv}$, with both new coordinates positive. Differentiation gives
+
+
+
+$$
+\begin{aligned}x_u&=x/(2u),&x_v&=-x/(2v),\\y_u&=y/(2u),&y_v&=y/(2v),\\J&=xy/(2uv)=1/(2v).\end{aligned}
+$$
+
+<img src="/images/calculus/14_Multiple_Integrals/hyperbolic-map.svg" alt="Coordinate grid bounded by hyperbolas and rays" width={800} height={480} />
+
+
+
+$$
+\iint_Dxy\,dA=\int_1^4\int_1^4\frac{u}{2v}\,dv\,du=\frac{15}{4}\ln4.
+$$
+
+The positive-quadrant restriction selects the square-root branch of the inverse. Including the negative quadrant would associate two points with each $(u,v)$, so one inverse branch could not account for both regions. Split them and integrate separately. A change of variables always includes substitution into the integrand, determination of the new domain, and multiplication by the local scale.

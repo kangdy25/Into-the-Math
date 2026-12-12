@@ -1,0 +1,60 @@
+---
+title: "Monotone and Bounded Sequences"
+date: 2026-12-12
+category: '08. Sequences_and_Series'
+order: 3
+---
+
+# Order and bounds
+
+A sequence $(a_n)$ is nondecreasing if $a_{n+1}\ge a_n$ for every $n$, and nonincreasing if $a_{n+1}\le a_n$. Strict inequalities define strictly increasing or decreasing sequences. Either weak ordering makes a sequence monotone. If monotonicity begins only after finitely many terms, the same limit arguments apply to the tail.
+
+A sequence is bounded above if some real $M$ satisfies $a_n\le M$ for every term, and bounded below if some $m$ satisfies $m\le a_n$. Being bounded in both directions is equivalent to $|a_n|\le B$ for some $B\ge0$. For example, $n$ increases but is not bounded above, while $(-1)^n$ is bounded but not monotone.
+
+# The monotone convergence theorem and completeness
+
+<Callout title="Monotone convergence theorem" type="default">
+
+A nondecreasing real sequence bounded above converges to the supremum of its set of terms. A nonincreasing real sequence bounded below converges to its infimum.
+
+</Callout>
+
+To prove the increasing case, the set of terms is nonempty and bounded above. By real completeness from Chapter 01 it has a least upper bound $L=\sup\{a_n:n\in\mathbb N\}$. Given any $\varepsilon>0$, $L-\varepsilon$ is not an upper bound, so some $N$ satisfies $a_N>L-\varepsilon$. Combining monotonicity and the upper bound gives
+
+$$
+L-\varepsilon<a_N\le a_n\le L\qquad(n\ge N).
+$$
+
+Thus $|a_n-L|<\varepsilon$. Apply the increasing case to $-a_n$ for the decreasing case. An increasing sequence without an upper bound diverges to positive infinity: once a term exceeds any given $M$, all later terms exceed it too. The theorem establishes existence without first computing the limit.
+
+## Example: an iteration for a square root
+
+Starting with $a_1=2$, define $a_{n+1}=(a_n+3/a_n)/2$. For positive $x$,
+
+$$
+\frac{x+3/x}{2}-\sqrt3=\frac{(x-\sqrt3)^2}{2x}\ge0.
+$$
+
+The initial term is at least $\sqrt3$, and the inequality preserves this lower bound. Moreover,
+
+$$
+a_{n+1}-a_n=\frac{3-a_n^2}{2a_n}\le0.
+$$
+
+The sequence decreases and is bounded below, so a limit $L\ge\sqrt3$ exists. Only now is it justified to take limits in the recurrence.
+
+$$
+L=\frac{L+3/L}{2}\quad\Longrightarrow\quad L^2=3\quad\Longrightarrow\quad L=\sqrt3.
+$$
+
+The first three terms are $2,7/4,97/56$. This is Newton's method from Chapter 04 applied to $x^2-3=0$. The next error contains the square of the previous error, explaining rapid convergence near the root. Solving a fixed-point equation alone does not prove convergence. For example, $a_{n+1}=2-a_n$, $a_1=0$, has fixed point 1 but alternates between 0 and 2.
+
+<img src="/images/calculus/08_Sequences_and_Series/newton-monotone.svg" alt="Decreasing Newton iterates approaching square root of 3 and their lower bound" width={800} height={480} />
+
+# A subsequence theorem for bounded sequences
+
+Even without monotonicity, boundedness gives important information. To prove Bolzano–Weierstrass, take a closed interval $[u_0,v_0]$ containing all terms. Bisect it. At least one half contains terms with infinitely many indices. Choose such a half and repeat, obtaining nested closed intervals $[u_k,v_k]$. Each contains terms with infinitely many indices, and its length is $(v_0-u_0)/2^k$.
+
+The left endpoints are nondecreasing and bounded above, and the right endpoints are nonincreasing and bounded below. By monotone convergence, both converge; because the interval lengths tend to zero, they have the same limit $L$. At stage $k$, choose an index $n_k$ larger than the preceding choice with $a_{n_k}\in[u_k,v_k]$. The squeeze theorem implies $a_{n_k}\to L$. Thus every bounded real sequence has a convergent subsequence.
+
+This is weaker than convergence of the whole sequence. For example, $(-1)^n$ has subsequences tending to 1 and -1, but diverges. The bounded monotone convergence theorem becomes a central tool for studying partial sums of nonnegative terms in the next section.

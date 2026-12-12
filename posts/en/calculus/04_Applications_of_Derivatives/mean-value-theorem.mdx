@@ -1,0 +1,68 @@
+---
+title: "The Mean Value Theorem"
+date: 2026-12-12
+category: '04. Applications_of_Derivatives'
+order: 4
+---
+
+# Average and instantaneous slopes
+
+A car traveling 140 km along a straight road in two hours has average velocity 70 km/h. If its position is continuous and velocity exists at every intermediate time, then its instantaneous velocity must equal 70 km/h at least once. The mean value theorem generalizes this conclusion to the slopes of functions.
+
+<Callout title="The mean value theorem" type="default">
+
+If $a<b$, $f$ is continuous on $[a,b]$, and $f$ is differentiable on $(a,b)$, then some $c\in(a,b)$ satisfies
+
+$$
+f'(c)=\frac{f(b)-f(a)}{b-a}.
+$$
+
+</Callout>
+
+Geometrically, an interior tangent is parallel to the secant through the endpoints. The point $c$ need not be the midpoint. The average slope depends only on the endpoints, whereas the instantaneous slope depends on the shape inside the interval.
+
+# Proof by removing the secant slope
+
+Set $m=(f(b)-f(a))/(b-a)$ and define the secant line $\ell(x)=f(a)+m(x-a)$. The auxiliary function $g=f-\ell$ satisfies
+
+$$
+g(a)=0,\qquad g(b)=0.
+$$
+
+It is continuous on the closed interval and differentiable on the open interval. Rolle's theorem gives an interior $c$ where $g'(c)=0$. Since $g'(c)=f'(c)-m$, we obtain $f'(c)=m$. Rolle's theorem is the special case $m=0$; the proof effectively removes the tilt of the secant.
+
+# Example: a point other than the midpoint
+
+Consider $f(x)=x^3$ on $[0,2]$. The secant slope is four, and $f'(x)=3x^2$.
+
+$$
+3c^2=4\quad\Longrightarrow\quad c=\frac{2}{\sqrt3}.
+$$
+
+The negative solution is outside the interval. The positive one is approximately 1.155, different from the midpoint one. The tangent is $y=c^3+4(x-c)$.
+
+<img src="/images/calculus/04_Applications_of_Derivatives/mean-value-theorem.svg" alt="The secant through the endpoints of x cubed and the parallel tangent at c=2/√3" width={800} height={480} />
+
+# Derivative signs and monotonicity
+
+Suppose $f$ is continuous on an interval $I$ and differentiable in its interior. Apply the mean value theorem to any two points $x_1<x_2$. Some $c\in(x_1,x_2)$ satisfies
+
+$$
+f(x_2)-f(x_1)=f'(c)(x_2-x_1).
+$$
+
+The second factor is positive. A positive derivative throughout the interior implies strict increase; a negative derivative implies strict decrease. A nonnegative derivative implies nondecrease, and a nonpositive derivative implies nonincrease. If the derivative is zero throughout, every pair has equal function values, so the function is constant.
+
+The sign condition must hold throughout a single interval. For example, $1/x$ has a negative derivative wherever defined, but its full domain is not an interval and $f(-1)<f(1)$. Decrease can be concluded separately on each connected interval only.
+
+## Bounds on changes
+
+If $|f'(x)|\le M$ throughout an interval, the mean value theorem gives
+
+$$
+|f(b)-f(a)|\le M|b-a|.
+$$
+
+For example, $|\cos x|\le1$ implies $|\sin b-\sin a|\le|b-a|$. In radians this is a global bound on how much input error can propagate to the output.
+
+Also, if $f'=g'$ in the interior of one interval and both functions are continuous on it, then $(f-g)'=0$, so $f-g$ is constant. This explains later why antiderivatives differ only by constants on intervals.

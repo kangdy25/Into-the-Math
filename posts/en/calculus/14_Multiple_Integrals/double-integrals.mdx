@@ -1,0 +1,61 @@
+---
+title: "Double Integrals"
+date: 2026-12-12
+category: '14. Multiple_Integrals'
+order: 1
+---
+
+
+# Accumulation over a plane
+
+The definite integral of Chapter 05 sums function values multiplied by small lengths. For a thin plate with spatially varying surface density, the appropriate weight is a small area instead. A small rectangle of a plate with density $\rho(x,y)$ kg/m² has approximate mass $\rho(x,y)\Delta x\Delta y$ kg. Shrinking both dimensions leads to an exact definition of mass. The same principle applies to volume below a surface, spatially averaged rainfall, and distributed heat.
+
+# Partitions and Riemann sums
+
+Let $R=[a,b]\times[c,d]$ with $a<b$ and $c<d$, partitioning the axes into $m$ and $n$ intervals. Choose a sample point $\xi_{ij}$ anywhere in each rectangle $R_{ij}=[x_{i-1},x_i]\times[y_{j-1},y_j]$. Write $\Delta A_{ij}=(x_i-x_{i-1})(y_j-y_{j-1})$ and let the mesh $\|P\|$ be the largest cell diagonal. The double integral of a bounded function $f:R\to\mathbb R$ is the real number $I$ satisfying
+
+
+
+$$
+\forall\varepsilon>0\ \exists\delta>0:\quad \|P\|<\delta\Longrightarrow\left|\sum_{i=1}^{m}\sum_{j=1}^{n} f(\xi_{ij})\Delta A_{ij}-I\right|<\varepsilon.
+$$
+
+The limit must be independent of all sample choices. If such an $I$ exists, $f$ is Riemann integrable; we write $\iint_R f\,dA=I$, where $dA$ denotes the area element. Refining only one coordinate or merely increasing the cell count is insufficient. If two values satisfy the definition, comparing them with a sum on a common sufficiently fine grid makes their difference arbitrarily small, proving uniqueness.
+
+<img src="/images/calculus/14_Multiple_Integrals/riemann-columns.svg" alt="Sample heights and rectangular columns on a planar partition" width={800} height={480} />
+
+# Why continuous functions are integrable
+
+Use the infimum $m_{ij}$ and supremum $M_{ij}$ on each cell to form lower and upper sums $L(P)$ and $U(P)$. Refining a partition increases its lower sum and decreases its upper sum. A common refinement shows that every lower sum is at most every upper sum. Completeness then supplies their supremum and infimum. The two agree if the following difference can be made arbitrarily small:
+
+
+
+$$
+U(P)-L(P)=\sum_{i,j}(M_{ij}-m_{ij})\Delta A_{ij}.
+$$
+
+A continuous function on a closed bounded rectangle is uniformly continuous. Otherwise two sequences of points could approach each other while their function values stay separated by a fixed positive amount. A convergent subsequence of the first sequence forces the corresponding second sequence to converge to the same point, contradicting continuity. Thus for sufficiently small mesh the oscillation of each cell is at most $\varepsilon/A(R)$, so $U-L\le\varepsilon$. All sample sums and the common integral lie between these bounds, proving the definition. By contrast, the function equal to 1 for rational $x$ and 0 otherwise has infimum 0 and supremum 1 in every positive-area cell, and is not integrable.
+
+# Example: volume under a linear height
+
+Integrate $f(x,y)=x+y$ over $R=[0,2]\times[0,1]$. Divide each direction into $n$ equal intervals and use the upper-right corners, so $x_i=2i/n$, $y_j=j/n$, and $\Delta A=2/n^2$.
+
+
+
+$$
+\begin{aligned}S_n&=\frac2{n^2}\sum_{i,j=1}^n\left(\frac{2i}{n}+\frac jn\right)\\&=\frac6{n^2}\frac{n(n+1)}2=3+\frac3n,\\\iint_R(x+y)\,dA&=3.\end{aligned}
+$$
+
+Continuity already establishes integrability, so the limit for this particular sample choice is the exact value. The average height is 3/2 and the base area is 2, giving volume 3. Negative heights contribute signed volume; integrate $|f|$ for the total geometric volume between the graph and the plane.
+
+# Linearity and comparison
+
+Applying the limit laws to Riemann sums gives the following properties for integrable $f,g$ and constants $\alpha,\beta$.
+
+
+
+$$
+\begin{aligned}\iint_R(\alpha f+\beta g)\,dA&=\alpha\iint_R f\,dA+\beta\iint_R g\,dA,\\mA(R)&\le\iint_R f\,dA\le MA(R)\quad(m\le f\le M),\\\left|\iint_R f\,dA\right|&\le\iint_R|f|\,dA.\end{aligned}
+$$
+
+Integrability of the absolute value follows by controlling its oscillation through $||f(p)|-|f(q)||\le|f(p)-f(q)|$. Splitting a rectangle into rectangles sharing only boundaries also splits its integral into their sum. The next section turns this definition into computable iterated integrals.

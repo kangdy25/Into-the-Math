@@ -1,0 +1,80 @@
+---
+title: "Arc Length"
+date: 2026-12-12
+category: '07. Applications_of_Integration'
+order: 5
+---
+
+# Measuring curves with line segments
+
+The Pythagorean theorem gives the length of a straight segment between two points. For a curve, the distance between its endpoints alone does not determine its length. For example, the chord between the endpoints of a semicircle is a diameter, whereas the distance along the semicircle is greater. Arc length is defined from the lengths of polygonal paths joining points along the curve.
+
+For $f$ continuous on $[a,b]$, connect the graph points $(x_i,f(x_i))$ in order. The polygonal length for partition $P$ is
+
+$$
+L(P)=\sum_{i=1}^n\sqrt{(x_i-x_{i-1})^2+[f(x_i)-f(x_{i-1})]^2}.
+$$
+
+Adding a point to a partition cannot decrease its length, by the triangle inequality. Define the curve length as the supremum of polygonal lengths over all finite partitions. If this supremum is finite, the curve is called rectifiable. Continuity alone does not guarantee finite length.
+
+<img src="/images/calculus/07_Applications_of_Integration/arc-chords.svg" alt="Sample points and chords on a parabola with horizontal and vertical increments" width={800} height={480} />
+
+# The arc length formula and proof
+
+Suppose $a<b$ and $f$ is continuously differentiable on $[a,b]$ (using continuous extensions of the one-sided derivatives at the endpoints). The mean value theorem provides some $\xi_i\in(x_{i-1},x_i)$ in each subinterval such that
+
+$$
+f(x_i)-f(x_{i-1})=f'(\xi_i)\Delta x_i.
+$$
+
+Substituting into the polygonal length gives exactly a Riemann sum.
+
+$$
+L(P)=\sum_{i=1}^n\sqrt{1+[f'(\xi_i)]^2}\,\Delta x_i.
+$$
+
+The integrand is continuous, so all such Riemann sums converge to the same finite value $I$ as the mesh tends to zero. Refining any fixed partition $P_0$ until the mesh tends to zero gives $L(P_0)\le I$ by the triangle inequality. Conversely, lengths of partitions with mesh tending to zero approach $I$, so their supremum is at least $I$. The supremum and the Riemann integral are therefore equal.
+
+<Callout title="Length of a graph" type="default">
+
+$$
+L=\int_a^b\sqrt{1+[f'(x)]^2}\,dx.
+$$
+
+</Callout>
+
+The length element is written $ds=\sqrt{1+[f'(x)]^2}\,dx$. This integral expression arises from small chord lengths; it is not an equality for arbitrary finite increments. When both coordinates have the same length unit, the derivative is dimensionless and $ds$ has units of length. Length depends on the square of the slope, not its sign.
+
+## Examples: a line and a nonlinear curve
+
+For the segment $y=3x+1$ on $0\le x\le2$, the slope is 3, so
+
+$$
+L=\int_0^2\sqrt{10}\,dx=2\sqrt{10}=\sqrt{2^2+6^2}.
+$$
+
+This agrees with the Euclidean distance between the endpoints. Now find the length of $y=\frac23x^{3/2}$ on $0\le x\le3$. Its derivative $\sqrt x$ is continuous up to the endpoints.
+
+$$
+\begin{aligned}L&=\int_0^3\sqrt{1+x}\,dx\\&=\left[\frac23(1+x)^{3/2}\right]_0^3=\frac{14}{3}.\end{aligned}
+$$
+
+The horizontal extent is 3, smaller than the actual length $14/3$. In general, $\sqrt{1+[f'(x)]^2}\ge1$, so graph length is at least the horizontal extent. Equality holds exactly when the continuous derivative is identically zero.
+
+# Other variables and singular endpoints
+
+If a curve is given as the graph $x=g(y)$, exchange the horizontal and vertical roles to obtain
+
+$$
+L=\int_c^d\sqrt{1+[g'(y)]^2}\,dy.
+$$
+
+The upper semicircle $y=\sqrt{R^2-x^2}$ of radius $R>0$ has no finite derivative at $x=\pm R$. Apply the length formula on interior intervals and compute the improper integral by approaching both endpoints.
+
+$$
+\begin{aligned}L&=\int_{-R}^{R}\frac{R}{\sqrt{R^2-x^2}}\,dx\\&=R\left[\arcsin(x/R)\right]_{-R}^{R}=\pi R.\end{aligned}
+$$
+
+The final endpoint evaluation denotes the continuous endpoint limits of the inverse trigonometric function. Here the extension of the formula is justified by approximating polygonal lengths of the curve, which is continuous at the endpoints, using lengths on interior intervals. Moving the endpoints slightly inward in any fixed finite partition makes its polygonal length approach the original value continuously. Conversely, lengths on interior intervals are bounded by the full length, so their limit equals the full length.
+
+Not every continuous function has finite length. For instance, $f(0)=0$, $f(x)=x\sin(1/x)$ ($0<x\le1$) is continuous, but at $x_n=1/(\pi/2+n\pi)$ it satisfies $f(x_n)=(-1)^nx_n$. Connecting these points in order makes even the sum of the absolute vertical changes grow without bound, as expressed by $\sum_n(x_n+x_{n+1})$. Comparison with the harmonic series establishes this fact, which Chapter 08 treats rigorously. Thus, when applying arc length formulas, distinguish derivative regularity from convergence of an improper integral.

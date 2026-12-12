@@ -1,0 +1,78 @@
+---
+title: "발산"
+date: 2026-12-12
+category: '15. Vector_Calculus'
+order: 6
+---
+
+# 한 점 주변에서의 순유출
+
+유체의 속도장이 주어졌을 때 화살표가 바깥쪽을 향한다고 해서 모든 점에서 유체가 생성되는 것은 아닙니다. 발산(divergence)은 작은 영역의 경계를 통해 나가는 양에서 들어오는 양을 뺀 뒤 영역 크기로 나누어 얻는 국소적인 순유출률입니다. $C^1$ 벡터장 $\mathbf F=(F_1,\ldots,F_n)$에 대해 직교좌표에서 다음과 같이 정의합니다.
+
+
+$$
+\operatorname{div}\mathbf F=\nabla\cdot\mathbf F=\sum_{j=1}^n\partial_j F_j=\operatorname{tr}(D\mathbf F).
+$$
+
+
+출력은 벡터가 아니라 스칼라입니다. 야코비 행렬의 대각성분의 합(trace)과 같습니다. 평면에서는 $P_x+Q_y$, 공간에서는 $P_x+Q_y+R_z$입니다.
+
+# 작은 상자의 면을 이용한 유도
+
+점 $\mathbf p$를 중심으로 한 변 길이 $2h$인 정육면체를 $B_h$라 합니다. 예를 들어 $x$ 방향의 두 면을 통과하는 유량의 합은 나머지 두 좌표에 대한 적분입니다.
+
+
+$$
+\Phi_x=\int_{p_z-h}^{p_z+h}\int_{p_y-h}^{p_y+h}[P(p_x+h,y,z)-P(p_x-h,y,z)]\,dy\,dz.
+$$
+
+
+<img src="/images/calculus/15_Vector_Calculus/divergence-box.svg" alt="정육면체의 서로 마주 보는 면에서의 바깥 법선" width={800} height={480} />
+
+일변수 평균값 정리 또는 기본정리에 의해 대괄호 안의 차이를 $2h$로 나눈 값은 작은 상자 위에서 $P_x(\mathbf p)$에 균등하게 가까워집니다. 따라서 $\Phi_x/(2h)^3\to P_x(\mathbf p)$입니다. 다른 두 방향도 동일하게 계산하여
+
+
+$$
+\lim_{h\to0^+}\frac{\Phi_x+\Phi_y+\Phi_z}{(2h)^3}=\nabla\cdot\mathbf F(\mathbf p).
+$$
+
+
+이는 발산 정리 없이 작은 정육면체의 순유량 의미를 증명한 것입니다. 일반적인 닫힌 곡면으로 확장하는 정리는 단원 10에서 다룹니다. 속도장의 단위가 m/s이면 공간 미분 후 발산의 단위는 $\mathrm{s}^{-1}$입니다.
+
+# 예제: 원천, 흡수, 무발산 장
+
+다음 평면 장을 비교합니다.
+
+
+$$
+\begin{array}{c|c}\mathbf F&\nabla\cdot\mathbf F\\\hline(x,y)&2\\(-x,-y)&-2\\(-y,x)&0\\(x,-y)&0\end{array}
+$$
+
+
+<img src="/images/calculus/15_Vector_Calculus/divergence-fields.svg" alt="양의 발산, 음의 발산, 회전형 및 안장형 무발산 장" width={800} height={480} />
+
+마지막 장은 한 방향으로 늘어나고 다른 방향으로 줄어들지만 발산은 0입니다. 따라서 발산이 0이라고 해서 장이 0이거나 입자가 정지한다는 뜻은 아닙니다. $\mathbf F=(x^2,xy,z^2)$의 발산은 $3x+2z$입니다. 점 $(1,0,-1)$에서 발산은 1이므로 작은 부피당 순유출은 양수입니다.
+
+# 계산 법칙과 라플라스 연산자
+
+스칼라장 $g$와 벡터장 $\mathbf F$가 $C^1$이면 각 성분에 곱의 미분법을 적용합니다. $\phi$가 $C^2$이면 그래디언트장의 발산은 라플라스 연산자(Laplacian)가 됩니다.
+
+
+$$
+\nabla\cdot(g\mathbf F)=\nabla g\cdot\mathbf F+g\nabla\cdot\mathbf F,\qquad \Delta\phi=\nabla\cdot\nabla\phi=\sum_j\partial_{jj}\phi.
+$$
+
+
+예를 들어 $\phi=x^2-y^2$이면 $\nabla\phi=(2x,-2y)$이고 $\Delta\phi=0$입니다. 라플라스 방정식 $\Delta\phi=0$을 만족하는 $C^2$ 함수는 조화함수(harmonic function)라 합니다. 조화함수의 그래디언트는 무발산이지만 반드시 상수 벡터장은 아닙니다.
+
+# 질량 보존과 비압축성
+
+밀도 $\rho(\mathbf x,t)$와 속도 $\mathbf v(\mathbf x,t)$가 충분히 매끄럽다고 가정하면 질량 유속은 $\rho\mathbf v$입니다. 고정된 작은 상자에서 질량 변화율은 음의 순유출량과 같아야 합니다(내부 생성·소멸이 없는 경우). 이를 부피로 나누고 상자 크기를 0으로 보내면
+
+
+$$
+\partial_t\rho+\nabla\cdot(\rho\mathbf v)=0.
+$$
+
+
+이는 연속 방정식(continuity equation)입니다. 밀도가 공간과 시간에 걸쳐 양의 상수이면 $\nabla\cdot\mathbf v=0$이 됩니다. 일반적인 가변 밀도 흐름에서는 질량 보존이 속도장 자체의 무발산을 의미하지 않습니다. 또한 발산은 벡터장의 국소 회전을 직접 측정하지 않습니다. 그 역할은 다음 단원의 회전이 맡습니다.

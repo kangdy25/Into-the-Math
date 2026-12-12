@@ -1,0 +1,84 @@
+---
+title: "The Fundamental Theorem for Line Integrals"
+date: 2026-12-12
+category: '15. Vector_Calculus'
+order: 4
+---
+
+# Reducing a path to its endpoints
+
+The one-variable fundamental theorem replaces the integral of a derivative by the difference of the original function at the endpoints. In vector calculus, replacing the derivative by a gradient and the interval by an oriented curve gives an analogous result. Assume $\phi$ is $C^1$ on an open set $U$ and $C$ is a piecewise $C^1$ path in $U$. Let $\mathbf a=\mathbf r(a)$ and $\mathbf b=\mathbf r(b)$ be its start and end.
+
+<Callout title="Fundamental theorem for line integrals" type="important">
+
+The line integral of a gradient field equals the difference of the potential at the two endpoints.
+
+</Callout>
+
+
+$$
+\int_C\nabla\phi\cdot d\mathbf r=\phi(\mathbf b)-\phi(\mathbf a).
+$$
+
+
+On each smooth piece the multivariable chain rule expresses the derivative of the composition as the dot product of the field and the velocity.
+
+
+$$
+\begin{aligned}\frac{d}{dt}\phi(\mathbf r(t))&=\nabla\phi(\mathbf r(t))\cdot\mathbf r\,\!\prime(t),\\\int_a^b\nabla\phi(\mathbf r(t))\cdot\mathbf r\,\!\prime(t)\,dt&=\phi(\mathbf r(b))-\phi(\mathbf r(a)).\end{aligned}
+$$
+
+
+When there are several pieces, each interior endpoint value occurs with opposite signs in adjacent pieces and cancels. The proof does not require a straight path and remains valid for self-intersections.
+
+# Three equivalent conditions
+
+For a continuous vector field on an open connected set, the following conditions are equivalent.
+
+- The field is the gradient of a $C^1$ potential.
+- All piecewise smooth paths with the same endpoints have equal line integrals (path independence).
+- Every piecewise smooth closed path has zero line integral.
+
+The theorem proves the first implies the second. The second implies the third by comparing a closed path with the constant path. Alternatively use a short segment traversed forward and backward, which has zero integral. To deduce the second from the third, concatenate $C_1$ with $-C_2$ to form a closed path.
+
+
+$$
+0=\oint_{C_1+(-C_2)}\mathbf F\cdot d\mathbf r=\int_{C_1}\mathbf F\cdot d\mathbf r-\int_{C_2}\mathbf F\cdot d\mathbf r.
+$$
+
+
+Finally construct a potential from path independence. Fix a base point $\mathbf a$ and define $\phi(\mathbf x)$ as the integral along any path to $\mathbf x$. Path independence makes it well-defined. Openness ensures that the short segment from $\mathbf x$ to $\mathbf x+h\mathbf e_j$ stays in the domain for sufficiently small $h$.
+
+
+$$
+\begin{aligned}\phi(\mathbf x+h\mathbf e_j)-\phi(\mathbf x)&=\int_0^h F_j(\mathbf x+s\mathbf e_j)\,ds,\\\partial_j\phi(\mathbf x)&=\lim_{h\to0}\frac1h\int_0^h F_j(\mathbf x+s\mathbf e_j)\,ds=F_j(\mathbf x).\end{aligned}
+$$
+
+
+Continuity gives the final limit. Since all partial derivatives are continuous, the sufficient condition from Chapter 12 makes $\phi$ a $C^1$ function. This proves the equivalences. Simple connectivity is not needed for the equivalences themselves; it matters when inferring them from local cross-partial conditions.
+
+# Example: checking two paths directly
+
+Consider $\mathbf F=(2xy,x^2)$ from $(0,0)$ to $(1,2)$. The potential is $\phi=x^2y$, so work equals 2. Let $C_1$ be the segment $(t,2t)$ for $0\le t\le1$, and $C_2$ the polygonal path via $(1,0)$.
+
+<img src="/images/calculus/15_Vector_Calculus/path-independence.svg" alt="Straight and polygonal paths joining the same endpoints" width={800} height={480} />
+
+
+$$
+\begin{aligned}\int_{C_1}\mathbf F\cdot d\mathbf r&=\int_0^1(4t^2+2t^2)dt=2,\\\int_{C_2}\mathbf F\cdot d\mathbf r&=\int_0^1 0\,dx+\int_0^2 1\,dy=2.\end{aligned}
+$$
+
+
+For $\mathbf G=(0,x)$ on the same paths, the segment gives $\int_0^1 2t\,dt=1$, while the polygonal path gives $\int_0^2 1\,dy=2$. This difference alone proves that $\mathbf G$ is not conservative.
+
+# Conservation of mechanical energy
+
+Suppose a particle of mass $m>0$ satisfies $m\mathbf r\,\!\prime\!\prime=-\nabla V(\mathbf r)$. Taking the dot product with velocity gives the rate of change of kinetic energy $K=m\|\mathbf r\,\!\prime\|^2/2$.
+
+
+$$
+\frac{d}{dt}(K+V(\mathbf r(t)))=m\mathbf r\,\!\prime\!\prime\cdot\mathbf r\,\!\prime+\nabla V\cdot\mathbf r\,\!\prime=0.
+$$
+
+
+Thus mechanical energy is conserved if the potential has no explicit time dependence and no other forces act. For example, in uniform gravity $V=mgz$; a height change $\Delta z$ gives gravitational work $-mg\Delta z$. Friction generally invalidates this conclusion.

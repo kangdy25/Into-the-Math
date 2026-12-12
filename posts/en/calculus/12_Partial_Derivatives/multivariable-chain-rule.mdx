@@ -1,0 +1,74 @@
+---
+title: "The Multivariable Chain Rule"
+date: 2026-12-12
+category: '12. Partial_Derivatives'
+order: 8
+---
+
+# A function changing along a path
+
+If temperature $T(x,y)$ varies with position and a particle moves along $x=x(t)$ and $y=y(t)$, its experienced temperature is the composition $T(x(t),y(t))$. When $T$ is differentiable at the position and the path is differentiable, applying the first-order approximation to the path increment yields
+
+$$
+\frac{d}{dt}T(x(t),y(t))=T_x\frac{dx}{dt}+T_y\frac{dy}{dt}.
+$$
+
+Each term multiplies a spatial temperature rate by the velocity in that coordinate. With temperature in kelvins, position in meters, and time in seconds, each term has units kelvins per second. If time is also an explicit variable of the field $T(x,y,t)$, the explicit time derivative $T_t$ must be added.
+
+# Several intermediate and independent variables
+
+If $z=f(x,y)$ with $x=x(s,t)$ and $y=y(s,t)$, changing $s$ can change both intermediate variables. Distinguishing the partial with $t$ fixed from that with $s$ fixed gives
+
+$$
+\begin{aligned}z_s&=f_xx_s+f_yy_s,\\z_t&=f_xx_t+f_yy_t.\end{aligned}
+$$
+
+<img src="/images/calculus/12_Partial_Derivatives/chain-tree.svg" alt="Dependency diagram from s and t through x and y to z" width={800} height={480} />
+
+For example let $f(x,y)=x^2+xy$, $x=s+t$, and $y=st$. At $(s,t)=(1,2)$ we have $(x,y)=(3,2)$ and $f_x=8$, $f_y=3$. The inner partials are $x_s=x_t=1$, $y_s=2$, and $y_t=1$.
+
+$$
+z_s=8+3\cdot2=14,\qquad z_t=8+3\cdot1=11.
+$$
+
+Direct differentiation of the composite expression $(s+t)^2+(s+t)st$ gives the same values. Note that the outer derivative must be evaluated at the output of the inner map.
+
+# The general matrix formula and its dimensions
+
+The total derivative of a vector-valued map uses the same remainder condition as for a scalar function, replacing the output absolute value with the Euclidean norm. Let $G:U\subseteq\mathbb R^n\to\mathbb R^m$ and $F:V\subseteq\mathbb R^m\to\mathbb R^p$, with $G(U)\subseteq V$. If $G$ is differentiable at $\mathbf a$ and $F$ at $G(\mathbf a)$, then
+
+$$
+D(F\circ G)(\mathbf a)=DF(G(\mathbf a))\,DG(\mathbf a).
+$$
+
+Rows of derivative matrices correspond to output components and columns to input components. Thus $DG$ is $m\times n$ and $DF$ is $p\times m$, giving a product of size $p\times n$. The shared inner dimension $m$ must match; reversing the order is generally invalid. In components,
+
+$$
+\frac{\partial(F\circ G)_i}{\partial x_j}=\sum_{k=1}^m\frac{\partial F_i}{\partial y_k}(G(\mathbf x))\frac{\partial G_k}{\partial x_j}(\mathbf x).
+$$
+
+# Proof using remainder terms
+
+Put $A=DG(\mathbf a)$ and $B=DF(G(\mathbf a))$. For input increment $\mathbf h$, the output increment of $G$ is $\mathbf k=A\mathbf h+r(\mathbf h)$ with $\|r(\mathbf h)\|=o(\|\mathbf h\|)$. Finite-dimensional linear maps are bounded, so $\|\mathbf k\|=O(\|\mathbf h\|)$. Apply differentiability of $F$:
+
+$$
+F(G(\mathbf a+\mathbf h))-F(G(\mathbf a))=BA\mathbf h+B r(\mathbf h)+s(\mathbf k).
+$$
+
+We have $\|Br(\mathbf h)\|/\|\mathbf h\|\to0$ and $\|s(\mathbf k)\|=o(\|\mathbf k\|)$. When $\mathbf k\ne0$, control the final term by the product
+
+$$
+\frac{\|s(\mathbf k)\|}{\|\mathbf h\|}=\frac{\|s(\mathbf k)\|}{\|\mathbf k\|}\frac{\|\mathbf k\|}{\|\mathbf h\|}\longrightarrow0.
+$$
+
+When $\mathbf k=0$, the remainder $s(\mathbf0)=0$ gives the same conclusion. Hence $BA$ is the linear approximation to the composition, proving the chain rule. Existence of partial derivatives alone does not justify this proof.
+
+# Applications: implicit relations and backpropagation
+
+On a differentiable branch satisfying $H(x,y(x))=0$, if $H$ is differentiable and $H_y\ne0$, the chain rule gives $H_x+H_y y\prime=0$, hence
+
+$$
+y\prime=-\frac{H_x}{H_y}.
+$$
+
+This formula alone does not prove that a differentiable branch exists; existence is supplied by the separate implicit function theorem. In a neural network composition $F_L\circ\cdots\circ F_1$, backpropagation evaluates loss derivatives through the layers in reverse order using the same chain rule. With column gradients, transposes appear, as explained in the Jacobian section.

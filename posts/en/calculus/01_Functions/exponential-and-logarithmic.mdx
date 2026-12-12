@@ -1,0 +1,87 @@
+---
+title: 'Exponential and Logarithmic Functions'
+date: 2026-12-11
+category: '01. Functions'
+order: 8
+---
+
+# Functions that change by a constant ratio
+
+For a linear function, equal increments in input produce equal increments in output. For an exponential function, equal increments in input multiply the output by a fixed ratio. For a base $a>0$, $a\ne1$, define
+
+$$
+f(x)=a^x,\qquad x\in\mathbb R
+$$
+
+Integer exponents are defined through repeated multiplication and reciprocals. For rational exponents $m/n$, with positive integer $n$, define $a^{m/n}=\sqrt[n]{a^m}$ using the positive root. Extending this definition to irrational exponents requires a continuous extension based on density of the rationals and completeness of the reals. We use the existence and uniqueness of this extension as a preliminary fact; its rigorous construction belongs to real analysis.
+
+For all real $x,y$, the exponent laws are
+
+$$
+\begin{aligned}
+a^{x+y}&=a^xa^y,\\
+a^{-x}&=1/a^x,\\
+(a^x)^y&=a^{xy}.
+\end{aligned}
+$$
+
+They follow from multiplication and positive roots for integer and rational exponents, then extend by continuity to real exponents. The base is required to be positive because a negative base cannot consistently produce real values for arbitrary real exponents. The case $a=1$ is treated separately as a constant function.
+
+## Basic properties of the graph
+
+An exponential function is strictly increasing when $a>1$ and strictly decreasing when $0<a<1$. For example, if $a>1$ and $y>x$, then $a^{y-x}>1$, so $a^y>a^x$. In either case the range is $(0,\infty)$, and the graph passes through $(0,1)$. For a positive base, $a^x$ never equals zero. An increasing exponential approaches zero at the left end, and a decreasing exponential approaches zero at the right end.
+
+# Logarithms as inverse functions
+
+An exponential function is a bijection from $\mathbb R$ onto $(0,\infty)$, so its inverse defines the logarithmic function:
+
+$$
+y=\log_a x\iff a^y=x,
+\qquad x>0.
+$$
+
+A logarithm has domain $(0,\infty)$ and range $\mathbb R$. It passes through $(1,0)$, increasing for $a>1$ and decreasing for $0<a<1$. With equal axis scales, the graphs of $y=a^x$ and $y=\log_a x$ are reflections across $y=x$.
+
+<img src="/images/calculus/01_Functions/exponential-log.svg" alt="Base-two exponential and logarithm together with their symmetry line y=x" width={800} height={480} />
+
+## Deriving the logarithm laws
+
+For $x,y>0$, let $u=\log_a x$ and $v=\log_a y$. Then $x=a^u$ and $y=a^v$. Taking logarithms of $xy=a^{u+v}$ gives $\log_a(xy)=u+v$. Quotient and power laws follow similarly:
+
+$$
+\begin{aligned}
+\log_a(xy)&=\log_a x+\log_a y,\\
+\log_a(x/y)&=\log_a x-\log_a y,\\
+\log_a(x^r)&=r\log_a x\quad(r\in\mathbb R).
+\end{aligned}
+$$
+
+There is no analogous distributive law for the logarithm of a sum. For example, $\log_2(1+1)=1$, whereas $\log_2 1+\log_2 1=0$.
+
+# The natural base and change of base
+
+A particularly important positive number in calculus is the natural base $e\approx2.718281828$. Later work on limits and series provides ways to justify convergence of the following sequence and characterize the number more rigorously:
+
+$$
+e=\lim_{n\to\infty}\left(1+\frac1n\right)^n.
+$$
+
+The logarithm to base $e$ is called the natural logarithm, written $\ln x=\log_e x$. If $y=\log_a x$, then $a^y=x$. Taking natural logarithms gives $y\ln a=\ln x$. Since $a\ne1$, we have $\ln a\ne0$, and hence
+
+$$
+\log_a x=\frac{\ln x}{\ln a},\qquad a^x=e^{x\ln a}.
+$$
+
+## Example: a quantity growing by a fixed ratio
+
+Suppose a continuous model for a cell population is $N(t)=500\cdot2^{t/3}$. Time $t$ is measured in hours, and the exponent $t/3$ is dimensionless because time is divided by three hours. The initial population is 500, and it doubles every three hours. According to the model, the time at which the population reaches 3000 satisfies
+
+$$
+\begin{aligned}
+500\cdot2^{t/3}&=3000,\\
+t&=3\log_2 6\\
+&=3\frac{\ln6}{\ln2}\approx7.755.
+\end{aligned}
+$$
+
+The predicted time is about 7.75 hours. Actual cell counts are integers, and resource constraints prevent the exponential model from being valid indefinitely. It should be understood as an approximation assuming a constant relative growth rate. Exponentials and logarithms will play central roles in differentiation, integration, and differential equations for growth and decay.

@@ -1,0 +1,84 @@
+---
+title: "Lines and Planes in Space"
+date: 2026-12-12
+category: '11. Vectors_and_Space'
+order: 5
+---
+
+# Representations of a line in space
+
+A planar line is often specified by a slope, but in space a direction vector is needed. Let $\mathbf p$ be the position vector of $P$ and $\mathbf v=\langle a,b,c\rangle$ a nonzero direction. Every point on the line is obtained from $P$ by a scalar multiple of this direction.
+
+$$
+\begin{aligned}
+\mathbf r(t)&=\mathbf p+t\mathbf v,\quad t\in\mathbb R,\\
+x&=p_1+at,\quad y=p_2+bt,\quad z=p_3+ct.
+\end{aligned}
+$$
+
+When all of $a,b,c$ are nonzero, eliminating $t$ yields symmetric equations. A zero component instead makes the corresponding coordinate constant; division by zero is not allowed. For two distinct points, their displacement provides a direction vector.
+
+$$
+\frac{x-p_1}{a}=\frac{y-p_2}{b}=\frac{z-p_3}{c}\qquad (abc\ne0).
+$$
+
+Two lines with parallel directions are either coincident or distinct parallel lines. If their directions are not parallel, solve the three component equations in the two parameters simultaneously. A solution gives an intersection; no solution means the lines are skew. For instance $(t,0,0)$ and $(0,s,1)$ have nonparallel directions but cannot intersect because their $z$ coordinates differ.
+
+# Equations of a plane
+
+A plane through $P$ with normal vector $\mathbf n=\langle A,B,C\rangle\ne\mathbf0$ consists of points whose displacements $\mathbf r-\mathbf p$ are orthogonal to the normal. The dot product gives equivalent equations.
+
+$$
+\begin{aligned}
+\mathbf n\cdot(\mathbf r-\mathbf p)&=0,\\
+A(x-p_1)+B(y-p_2)+C(z-p_3)&=0,\\
+Ax+By+Cz&=D,\quad D=\mathbf n\cdot\mathbf p.
+\end{aligned}
+$$
+
+Two independent in-plane directions $\mathbf u,\mathbf v$ also parametrize a plane as $\mathbf r=\mathbf p+s\mathbf u+t\mathbf v$. Their cross product supplies a normal. Conversely a nonzero normal means the linear equation can be solved for at least one coordinate in terms of the other two, leaving two free variables. Three collinear points give a zero cross product and do not uniquely specify a plane.
+
+# Example: a plane through three points
+
+For $P=(1,0,0)$, $Q=(0,2,0)$ and $R=(0,0,3)$ compute the cross product of two displacements.
+
+$$
+\begin{aligned}
+\overrightarrow{PQ}&=\langle-1,2,0\rangle,\\
+\overrightarrow{PR}&=\langle-1,0,3\rangle,\\
+\mathbf n&=\langle6,3,2\rangle,\\
+6x+3y+2z&=6.
+\end{aligned}
+$$
+
+Substitution of each point gives 6. Intersect this plane with $\mathbf r(t)=(0,0,0)+t\langle1,1,1\rangle$. The equation $11t=6$ gives $t=6/11$, hence $(6/11,6/11,6/11)$. In general solve $t(\mathbf n\cdot\mathbf v)=D-\mathbf n\cdot\mathbf p$. When the coefficient is zero, the line lies wholly in the plane if the right-hand side vanishes, and otherwise misses the plane.
+
+<img src="/images/calculus/11_Vectors_and_Space/line-plane.svg" alt="Plane through three intercepts intersecting the line (t,t,t)" width={800} height={480} />
+
+# Distance from a point to a line or plane
+
+Let $\mathbf q$ denote the position of $Q$ and let $P$ lie on the line. Removing the parallel component of the displacement leaves a perpendicular residual. The Pythagorean inequality from the projection lesson shows that its norm is the shortest distance. The cross product area formula gives a convenient equivalent computation.
+
+$$
+d(Q,L)=\frac{\| (\mathbf q-\mathbf p)\times\mathbf v\|}{\|\mathbf v\|}.
+$$
+
+For a plane retain the normal component instead. The perpendicular foot $H$ is $\mathbf q-\lambda\mathbf n$; substituting into the plane equation gives $\lambda=(\mathbf n\cdot\mathbf q-D)/\|\mathbf n\|^2$. Consequently
+
+$$
+d(Q,\Pi)=\frac{|Aq_1+Bq_2+Cq_3-D|}{\sqrt{A^2+B^2+C^2}}.
+$$
+
+The earlier plane is at distance $6/7$ from the origin, with perpendicular foot $(36/49,18/49,12/49)$. The denominator 7 is the normal's magnitude. Omitting the absolute value gives signed distance, which may be negative depending on orientation.
+
+# Two planes and skew lines
+
+If two plane normals are not parallel, their cross product is a direction of the intersection line. Independence of the two equations allows two coordinates to be solved for to find a common point. The smaller dihedral angle corresponds to an acute or right angle between normal directions, so $\cos\theta=|\mathbf n_1\cdot\mathbf n_2|/(\|\mathbf n_1\|\|\mathbf n_2\|)$.
+
+For nonparallel lines $\mathbf p+t\mathbf u$ and $\mathbf q+s\mathbf v$, set $\mathbf n=\mathbf u\times\mathbf v\ne\mathbf0$. A joining vector is $\mathbf q-\mathbf p+s\mathbf v-t\mathbf u$, whose normal component is independent of the parameters. Suitable $s,t$ cancel the component in the plane spanned by $\mathbf u,\mathbf v$, so the minimum distance is
+
+$$
+d(L_1,L_2)=\frac{|(\mathbf q-\mathbf p)\cdot(\mathbf u\times\mathbf v)|}{\|\mathbf u\times\mathbf v\|}.
+$$
+
+The formula gives 1 for the earlier skew lines. Parallel lines make its denominator zero, so use point-to-line distance instead. These line and plane calculations carry directly into tangent planes, normals, and tangents to space curves.

@@ -1,0 +1,64 @@
+---
+title: 'Domain, Codomain, and Range'
+date: 2026-12-11
+category: '01. Functions'
+order: 4
+---
+
+# Three sets associated with a mapping
+
+Using a function $f:A\to B$ requires knowing not only its formula but also which inputs are permitted and which set contains its outputs. The domain $A$ is the set of allowed inputs, and the codomain $B$ is the designated set containing the outputs. The set of outputs actually attained is the range, or image.
+
+$$
+f(A)=\{f(x):x\in A\}\subseteq B.
+$$
+
+For example, the domain and codomain of $f:\mathbb R\to\mathbb R$, $f(x)=x^2$, are both $\mathbb R$, but its range is $[0,\infty)$. Squares are nonnegative, and every $y\ge0$ is attained by choosing $x=\sqrt y$. The absence of negative numbers from the range does not mean the codomain was specified incorrectly.
+
+## Injectivity and surjectivity
+
+A function $f:A\to B$ is injective if $f(x_1)=f(x_2)$ implies $x_1=x_2$. It is surjective if for every $y\in B$ there is at least one $x\in A$ with $f(x)=y$. A function that is both injective and surjective is bijective.
+
+The squaring function $f:\mathbb R\to\mathbb R$ is not injective because $f(-1)=f(1)$, and it is not surjective because its range is smaller than its codomain. By contrast, $f:[0,\infty)\to[0,\infty)$, $f(x)=x^2$, is bijective. Nonnegative numbers with equal squares must be equal, and every nonnegative output is obtained using its nonnegative square root as input. Changing the sets can change the properties of a function even when its formula is unchanged.
+
+# Finding the natural real domain
+
+For a real-valued formula without a separately specified domain, the natural domain is often taken to be all real inputs for which the expression makes sense as a real number. Denominators must be nonzero, radicands of even roots must be nonnegative, and arguments of logarithms must be positive. When several restrictions occur, all must be satisfied simultaneously.
+
+## Example: intersecting restrictions
+
+Find the natural domain of
+
+$$
+f(x)=\frac{\sqrt{x+2}}{x-1}+\ln(4-x).
+$$
+
+The square root requires $x\ge-2$, the denominator requires $x\ne1$, and the logarithm requires $x<4$. Their intersection is
+
+$$
+[-2,1)\cup(1,4)
+$$
+
+At $x=-2$ the square root equals zero, and both the denominator and logarithm are defined, so the endpoint is included. The points $x=1$ and $x=4$ are excluded by the denominator and logarithm, respectively. Algebraic cancellation does not automatically restore points excluded from the original domain.
+
+## Restrictions imposed by a model
+
+The volume of a sphere of radius $r$ is $V(r)=4\pi r^3/3$. The formula can be evaluated algebraically at every real number. However, when radius represents a length, restricting to $r\ge0$ is appropriate. If the radius is measured in meters, volume is measured in cubic meters. In experiments and engineering, domains are determined not only by algebraic conditions but also by measurement ranges and physical assumptions.
+
+# Determining the range
+
+To find a range, one must establish which outputs $y$ are actually possible. An inequality providing an upper or lower bound alone does not establish that every intermediate value is attained.
+
+## Example: completing the square and constructing inputs
+
+Let $g(x)=2(x-3)^2-5$ have domain $\mathbb R$. Since the squared term is nonnegative, $g(x)\ge-5$, with $g(3)=-5$. For an arbitrary $y\ge-5$, choosing
+
+$$
+x=3+\sqrt{\frac{y+5}{2}}
+$$
+
+produces $g(x)=y$. Thus the range is exactly $[-5,\infty)$. If the domain is restricted to $[2,4]$, then $0\le(x-3)^2\le1$, so $-5\le g(x)\le-3$. The same construction satisfies $3\le x\le4$ for every output in this interval. The restricted range is therefore $[-5,-3]$.
+
+<img src="/images/calculus/01_Functions/restricted-range.svg" alt="Parabola restricted to the domain 2 to 4 and range -5 to -3" width={800} height={480} />
+
+Projecting the graph onto the horizontal axis gives the domain; projecting it onto the vertical axis gives the range. An endpoint must be excluded from the range if the function merely approaches it and never attains it. For instance, $1/x$ on $x>0$ takes every positive value but never equals zero. These distinctions become important again in inverse functions and the extreme value theorem.

@@ -1,0 +1,70 @@
+---
+title: "Function Approximation and Error Analysis"
+date: 2026-12-12
+category: '09. Power_and_Taylor_Series'
+order: 9
+---
+
+# Computable Polynomials and Guaranteed Accuracy
+
+Numerical evaluation of transcendental functions requires truncating infinite expansions to finite polynomials. The required degree depends on the evaluation point, tolerance, and decay of coefficients. Comparing an approximation with a known exact value is useful for verification but cannot certify accuracy when that value is unavailable. We develop bounds that do not require prior knowledge of the exact value.
+
+# Absolute and Relative Error
+
+For exact value $v$ and approximation $p$, the absolute error is $E_a=|v-p|$. If $v\ne0$, the relative error is $E_r=|v-p|/|v|$. Absolute error has the same units as the quantity; relative error is dimensionless. If only an absolute bound $B$ is known and $|p|>B$, the triangle inequality gives
+
+$$
+|v|\ge |p|-B>0,\qquad E_r\le\frac{B}{|p|-B}.
+$$
+
+A small absolute error need not imply a small relative error when the exact value is near zero. Relative error is undefined if the exact value is zero.
+
+# Choosing a Bound from the Series Structure
+
+The Lagrange remainder is useful when higher derivatives are easily bounded. For alternating series with decreasing magnitudes tending to zero, the first omitted term bounds the error. For absolutely convergent series whose successive absolute-term ratios after the first omitted term are bounded by a fixed $q<1$, use geometric comparison. Writing $a_n$ for the terms,
+
+$$
+\left|\sum_{n=N+1}^{\infty}a_n\right|\le\frac{|a_{N+1}|}{1-q}.
+$$
+
+This follows by summing $|a_{N+1+k}|\le |a_{N+1}|q^k$. Truncation is not justified simply because one term is small. Harmonic terms, for example, become arbitrarily small while the remaining series diverges.
+
+## Example: Choosing a Degree for the Exponential
+
+Compute $e^{0.5}$ within absolute error $10^{-6}$. Let $P_N=\sum_{n=0}^N (1/2)^n/n!$. After the first omitted term the ratios are bounded by $q=1/[2(N+2)]$. At $N=7$,
+
+$$
+0<e^{0.5}-P_7\le\frac{(1/2)^8}{8!}\frac{18}{17}<1.1\times10^{-7}.
+$$
+
+Since $P_7\approx1.648721168$, the tolerance is met. We can also check lower degrees: for $N=6$, the first omitted term alone is about $1.55\times10^{-6}$, exceeding the tolerance, and all terms are positive. Thus the actual remainder exceeds the tolerance as well. Degree seven is minimal for this center and expansion.
+
+<img src="/images/calculus/09_Power_and_Taylor_Series/exp-error-decay.svg" alt="Exponential truncation error, geometric tail bound, and tolerance" width={800} height={480} />
+
+# Center Selection and Range Reduction
+
+Taylor approximation is usually more effective close to its center. Instead of expanding a large argument directly, an identity can reduce it to a smaller argument. For instance, $e^4=(e^{1/2})^8$. The smaller argument is easier to approximate, but taking powers propagates error. Put $u=e^{1/2}$, assume $|p-u|\le B$, and set $U=|p|+B$, so both magnitudes are bounded by $U$. The mean value theorem gives
+
+$$
+|p^8-e^4|=|p^8-u^8|\le8U^7B.
+$$
+
+The tolerance for the reduced argument must therefore be chosen in relation to the original target. Actual computation also incurs rounding and floating-point errors. Series bounds in this chapter control truncation under exact arithmetic; they do not automatically certify total machine error.
+
+# Example: A Non-Elementary Integral
+
+The antiderivative of $e^{-t^2}$ is known not to be elementary; proving this lies beyond our scope. Nevertheless, integrating the exponential series term by term gives, for $0\le x\le1$,
+
+$$
+\int_0^x e^{-t^2}\,dt=\sum_{n=0}^{\infty}\frac{(-1)^nx^{2n+1}}{(2n+1)n!}.
+$$
+
+At $x=1$ the term magnitudes decrease to zero. Summing from $n=0$ through five yields
+
+$$
+1-\frac13+\frac1{10}-\frac1{42}+\frac1{216}-\frac1{1320}\approx0.746729.
+$$
+
+The first omitted term has magnitude $1/(13\cdot720)\approx0.000106838$. Hence the exact integral lies between this partial sum and that sum plus the next term. This is an example of controlling numerical integration directly through the series structure of the integrand.
+
+<img src="/images/calculus/09_Power_and_Taylor_Series/gaussian-integral.svg" alt="Area under the Gaussian function from zero to one" width={800} height={480} />

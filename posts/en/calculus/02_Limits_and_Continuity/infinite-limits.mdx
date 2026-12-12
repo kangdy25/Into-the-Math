@@ -1,0 +1,75 @@
+---
+title: 'Infinite Limits and Limits at Infinity'
+date: 2026-12-11
+category: '02. Limits_and_Continuity'
+order: 5
+---
+
+# Two positions in which infinity appears
+
+The expressions $\lim_{x\to a}f(x)=+\infty$ and $\lim_{x\to+\infty}f(x)=L$ describe different situations. The first concerns outputs exceeding every positive bound as inputs approach a finite point $a$. The second concerns outputs approaching a finite number $L$ as inputs increase without bound. Infinity is not a real number, and neither expression substitutes an infinite real number into a function.
+
+# Unbounded growth near a finite point
+
+When $a$ is an accumulation point of the domain, $\lim_{x\to a}f(x)=+\infty$ means that for every $M>0$ there exists $\delta>0$ such that for all domain inputs,
+
+$$
+0<|x-a|<\delta\implies f(x)>M.
+$$
+
+A negative infinite limit requires $f(x)<-M$ under the same distance restriction for every $M>0$. A one-sided infinite limit restricts inputs to the corresponding side.
+
+## Example: denominator signs and infinite limits
+
+Consider $f(x)=1/(x-1)^2$. For arbitrary $M>0$, choose $\delta=1/\sqrt M$. If $0<|x-1|<\delta$, then
+
+$$
+\frac1{(x-1)^2}>M.
+$$
+
+Thus the function diverges to $+\infty$ on both sides. In contrast, the denominator of $g(x)=1/(x-1)$ changes sign according to the direction of approach. Taking $\delta=1/M$ gives $g(x)>M$ on the right and $g(x)<-M$ on the left. Hence
+
+$$
+\lim_{x\to1^-}g(x)=-\infty,\qquad
+\lim_{x\to1^+}g(x)=+\infty.
+$$
+
+Since the two infinite limits differ, there is no single two-sided infinite limit. Neither function has a finite limit at this point.
+
+<img src="/images/calculus/02_Limits_and_Continuity/infinite-limits.svg" alt="Reciprocal and squared reciprocal graphs with different signs on either side of x=1" width={800} height={480} />
+
+# Limits as the input tends to infinity
+
+Suppose the function's domain is unbounded in the positive direction. The statement $\lim_{x\to+\infty}f(x)=L$ means that for every $\varepsilon>0$ there exists $N>0$ such that for every domain input,
+
+$$
+x>N\implies |f(x)-L|<\varepsilon.
+$$
+
+For the negative direction, use $x<-N$. When the output also diverges to positive infinity, require $f(x)>M$ at sufficiently large inputs for every $M>0$. Unboundedness of the domain in the relevant direction prevents vacuous truth.
+
+## Example: end behavior of a rational function
+
+Evaluate
+
+$$
+\begin{aligned}
+\lim_{x\to+\infty}\frac{3x^2-x}{2x^2+1}
+&=\lim_{x\to+\infty}\frac{3-1/x}{2+1/x^2}\\
+&=\frac32.
+\end{aligned}
+$$
+
+For $x\ne0$, we divide numerator and denominator by $x^2$ and use the fact that $1/x$ and $1/x^2$ approach zero. For instance, $|x|>1/\varepsilon$ guarantees $|1/x|<\varepsilon$. The same calculation applies when $x\to-\infty$, giving $3/2$ at both ends.
+
+## Example: end behavior with a square root
+
+$$
+\frac{\sqrt{x^2+1}}{x}=\frac{|x|}{x}\sqrt{1+\frac1{x^2}}\qquad(x\ne0).
+$$
+
+As $x\to+\infty$, the factor $|x|/x$ is 1; as $x\to-\infty$, it is -1. The limits are therefore 1 and -1, respectively. Incorrectly replacing $\sqrt{x^2}$ by $x$ would miss the negative-direction limit.
+
+# Cautions about arithmetic with infinite limits
+
+Symbols such as $\infty-\infty$, $\infty/\infty$, and $0\cdot\infty$ are not real arithmetic operations. For example, both $x$ and $x+2$ diverge to positive infinity, but their difference $(x+2)-x$ equals 2. The expression $x^2-x$ diverges to positive infinity, while $x-x^2$ diverges to negative infinity. The same form can produce different outcomes, so leading terms, factorization, or inequalities are needed to justify conclusions. The next section describes this end behavior using asymptotes.

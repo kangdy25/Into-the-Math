@@ -1,0 +1,68 @@
+---
+title: "The Jacobian"
+date: 2026-12-12
+category: '12. Partial_Derivatives'
+order: 11
+---
+
+# The derivative matrix of a vector-valued function
+
+A scalar-valued function can describe its first-order change through one gradient, but a map with multiple outputs needs the rates of all outputs. Write the components of $\mathbf F:U\subseteq\mathbb R^n\to\mathbb R^m$ as $F_1,\ldots,F_m$. When all partials exist, the Jacobian matrix arranges output components in rows and input components in columns.
+
+$$
+J_{\mathbf F}(\mathbf x)=\begin{pmatrix}\frac{\partial F_1}{\partial x_1}&\cdots&\frac{\partial F_1}{\partial x_n}\\\vdots&\ddots&\vdots\\\frac{\partial F_m}{\partial x_1}&\cdots&\frac{\partial F_m}{\partial x_n}\end{pmatrix}\in\mathbb R^{m\times n}.
+$$
+
+Each row is the transpose of one component gradient, while each column is the vector of output rates with respect to one input. If every component is differentiable, collecting finitely many remainders into a vector still gives a remainder whose norm divided by the input norm tends to zero. The Jacobian then represents the total derivative.
+
+$$
+\mathbf F(\mathbf a+\mathbf h)=\mathbf F(\mathbf a)+J_{\mathbf F}(\mathbf a)\mathbf h+o(\|\mathbf h\|).
+$$
+
+At a point with partial derivatives alone, the matrix can be written even when this approximation fails. We retain the convention that a scalar gradient is a column and its Jacobian is a one-row matrix.
+
+# Example: two inputs and three outputs
+
+Consider $\mathbf F(x,y)=(x^2+xy,\sin y,e^x)$. Differentiating each output with respect to both inputs gives
+
+$$
+J_{\mathbf F}(x,y)=\begin{pmatrix}2x+y&x\\0&\cos y\\e^x&0\end{pmatrix}.
+$$
+
+At $(0,0)$ the output is $(0,0,1)$ and the two Jacobian columns are $(0,0,1)^T$ and $(0,1,0)^T$. For input increment $(0.01,-0.02)$ the first-order prediction is
+
+$$
+\mathbf F(0.01,-0.02)\approx(0,-0.02,1.01).
+$$
+
+The true first component is $-0.0001$, and the others are $\sin(-0.02)$ and $e^{0.01}$. A zero row in a linear approximation does not imply that all higher-order changes in that output vanish. This $3\times2$ matrix has no determinant. The Jacobian matrix and Jacobian determinant must be distinguished.
+
+# Coordinate changes and local grids
+
+Consider the polar-to-Cartesian map $\mathbf P(r,\theta)=(r\cos\theta,r\sin\theta)$. Its columns describe the changes in position caused by radial and angular increments.
+
+$$
+J_{\mathbf P}=\begin{pmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{pmatrix},\qquad \det J_{\mathbf P}=r.
+$$
+
+For $r>0$, the first column is a unit radial direction and the second is a tangential direction of length $r$. The columns are perpendicular, and a small input rectangle maps to first order to a parallelogram spanned by scaled columns. Their lengths and angle show a local area scale factor of $r$.
+
+<img src="/images/calculus/12_Partial_Derivatives/jacobian-polar.svg" alt="Polar grid cell and its first-order Jacobian parallelogram" width={800} height={480} />
+
+At $r=0$, varying the angle still gives the origin, so the second column vanishes. A zero determinant means the linear approximation loses a direction of information. The inverse function theorem under $C^1$ hypotheses establishes a local inverse for an invertible square derivative; it is not proved here. Chapter 14 uses the absolute determinant as an area or volume scale factor in integration.
+
+# Matrix composition and a backpropagation example
+
+Compose $\mathbf G(s,t)=(s+t,st)$ with $L(u,v)=u^2+3v$. At $(s,t)=(1,2)$ we have $\mathbf G=(3,2)$ and
+
+$$
+J_{\mathbf G}=\begin{pmatrix}1&1\\2&1\end{pmatrix},\qquad J_L=\begin{pmatrix}6&3\end{pmatrix}.
+$$
+
+The chain rule gives $J_{L\circ\mathbf G}=J_L J_{\mathbf G}=(12,9)$. Expressed with column gradients, transposition reverses the product order.
+
+$$
+\nabla(L\circ\mathbf G)=J_{\mathbf G}^T\nabla L=\begin{pmatrix}12\\9\end{pmatrix}.
+$$
+
+This agrees with direct differentiation of $L\circ\mathbf G=(s+t)^2+3st$. Backpropagation of a scalar loss can compute the product of each transposed local Jacobian with the incoming gradient without explicitly storing the entire composite matrix. Tracking input and output dimensions prevents errors in multiplication order.

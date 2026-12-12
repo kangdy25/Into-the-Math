@@ -1,0 +1,76 @@
+---
+title: "Conservative Vector Fields and Potential Functions"
+date: 2026-12-12
+category: '15. Vector_Calculus'
+order: 3
+---
+
+# Recovering a scalar function from a field
+
+For some force fields work depends on the path; for others only the endpoints matter. The latter structure comes from the gradient of a scalar function. A vector field $\mathbf F$ on an open connected set $U\subseteq\mathbb R^n$ is conservative if it satisfies the following relation for a differentiable scalar function $\phi$, called a potential function.
+
+
+$$
+\mathbf F=\nabla\phi.
+$$
+
+
+In physics potential energy $V$ conventionally gives force $\mathbf F=-\nabla V$. Its sign may be opposite to the mathematical potential, so check the definition. Two potentials with the same gradient differ by a constant on a connected domain. Any two points of an open connected set can be joined by a polygonal path; the derivative of the difference along that path is zero. On disconnected domains the constant may vary by component.
+
+# Cross-partial conditions
+
+If a planar $C^1$ field $\mathbf F=(P,Q)$ is conservative, then $\phi_x=P$ and $\phi_y=Q$. Thus $\phi$ is $C^2$, and equality of mixed partial derivatives gives the following necessary condition.
+
+
+$$
+P_y=Q_x.
+$$
+
+
+In space, the same argument requires $P_y=Q_x$, $P_z=R_x$, and $Q_z=R_y$. For $\mathbf F=(-y,x)$ in the plane, $P_y=-1$ and $Q_x=1$, so it cannot be conservative on any open region.
+
+# Sufficiency: a constructive proof on star-shaped domains
+
+A star-shaped domain is an open set with a point $\mathbf a$ such that every segment from $\mathbf a$ to a point in the domain lies in the domain. Convex sets are a special case. If all cross-partials of a $C^1$ field agree, a potential can be explicitly constructed on a star-shaped domain.
+
+
+$$
+\phi(\mathbf x)=\int_0^1\mathbf F(\mathbf a+t(\mathbf x-\mathbf a))\cdot(\mathbf x-\mathbf a)\,dt.
+$$
+
+
+Set $\mathbf h=\mathbf x-\mathbf a$. Continuous partial derivatives justify differentiation under the integral on the fixed segment and its nearby segments, by uniform convergence of difference quotients. Using $\partial_j F_i=\partial_i F_j$ gives
+
+
+$$
+\begin{aligned}\partial_j\phi&=\int_0^1\left[F_j(\mathbf a+t\mathbf h)+t\sum_i h_i\partial_jF_i(\mathbf a+t\mathbf h)\right]dt\\&=\int_0^1\frac{d}{dt}[tF_j(\mathbf a+t\mathbf h)]dt\\&=F_j(\mathbf x).\end{aligned}
+$$
+
+
+Thus $\nabla\phi=\mathbf F$. More generally, the cross-partial conditions suffice on an open simply connected domain. Simply connected means path connected with every closed path continuously contractible to a point inside the domain. The general proof requires path homotopy and patching local potentials, or a generalization of Stokes' theorem; we have proved the star-shaped case here.
+
+# Counterexample: the punctured plane
+
+The following field is $C^1$ on $U=\mathbb R^2\setminus\{(0,0)\}$.
+
+
+$$
+\mathbf F(x,y)=\left(\frac{-y}{x^2+y^2},\frac{x}{x^2+y^2}\right),\qquad P_y=Q_x=\frac{y^2-x^2}{(x^2+y^2)^2}.
+$$
+
+
+<img src="/images/calculus/15_Vector_Calculus/punctured-field.svg" alt="Circulating field on a punctured plane with a counterclockwise unit circle" width={800} height={480} />
+
+On the unit circle $\mathbf r(t)=(\cos t,\sin t)$, $\mathbf F(\mathbf r(t))=\mathbf r\,\!\prime(t)$, so the closed-path integral is $2\pi$. If a global potential existed, the chain rule and the one-variable fundamental theorem would force this integral to vanish. Thus no global potential exists. An angle function is a local potential on small regions away from the origin, but it increases by $2\pi$ around one loop and cannot be a globally single-valued potential.
+
+# Example: recovering a potential by component integration
+
+For $\mathbf F=(2xy+e^x,x^2+3y^2)$, $P_y=2x=Q_x$ on the whole plane. Integrating the first component with respect to $x$ gives
+
+
+$$
+\begin{aligned}\phi(x,y)&=x^2y+e^x+g(y),\\\phi_y&=x^2+g\,\!\prime(y)=x^2+3y^2,\\\phi(x,y)&=x^2y+e^x+y^3+C.\end{aligned}
+$$
+
+
+The constant of integration with respect to $x$ may be a function of $y$. Finally differentiate with respect to both variables to verify the original field. In space the unknown function may initially depend on two variables and is determined by the remaining components. Once a field is shown conservative, the next section's fundamental theorem simplifies work along every path.

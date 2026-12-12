@@ -1,0 +1,78 @@
+---
+title: "The Cylindrical Shell Method"
+date: 2026-12-12
+category: '07. Applications_of_Integration'
+order: 4
+---
+
+# Rotating strips parallel to the axis
+
+Disk and washer methods use sections perpendicular to the rotation axis. When a region is described by $y=f(x)$ and rotated about a vertical axis, constructing horizontal sections may require finding inverse functions. The cylindrical shell method avoids this difficulty by rotating strips parallel to the axis.
+
+For example, when the region between graphs satisfying $0\le g(x)\le f(x)$ is rotated about the vertical axis, a vertical strip at $x$ is arranged along the side of a cylinder. Its small width becomes shell thickness, its vertical length becomes shell height, and its distance from the axis becomes radius.
+
+# Shell volume and its limit
+
+Let $0\le a<b$, with $f,g$ continuous on $[a,b]$ and $f\ge g$. Write $h(x)=f(x)-g(x)$ for the height. A cylindrical shell of inner and outer radii $u,v$ ($0\le u<v$) and constant height $H$ has exact volume obtained by subtracting the inner cylinder from the outer cylinder.
+
+$$
+\pi(v^2-u^2)H=2\pi\frac{u+v}{2}H(v-u).
+$$
+
+This is the circumference at the mean radius times height and thickness. For a partition $a=x_0<\cdots<x_n=b$, set $m_i=(x_{i-1}+x_i)/2$ and $\Delta x_i=x_i-x_{i-1}$. The natural approximate sum is
+
+$$
+V_P=\sum_{i=1}^n 2\pi m_i h(m_i)\Delta x_i.
+$$
+
+Even when the boundaries vary, one can form an outer shell from the maximum of $f$ and minimum of $g$, and an inner shell from the minimum of $f$ and maximum of $g$ (zero volume if no common height remains). Their volume difference is at most $\pi(x_i^2-x_{i-1}^2)$ times the sum of the oscillations of the two functions on the subinterval. Uniform continuity makes the maximum oscillation tend to zero, while $\sum_i\pi(x_i^2-x_{i-1}^2)=\pi(b^2-a^2)$ remains fixed. The outer and inner volumes converge to the same value, which is the limit of the midpoint Riemann sum.
+
+<Callout title="Cylindrical shell formula" type="default">
+
+$$
+V=2\pi\int_a^b x[f(x)-g(x)]\,dx.
+$$
+
+</Callout>
+
+<img src="/images/calculus/07_Applications_of_Integration/shell-strip.svg" alt="Vertical strip between a line and parabola and its cylindrical shell of revolution" width={800} height={480} />
+
+Circumference, height, and thickness each have the dimension of length, so their product has the dimension of volume. Replacing circumference by sectional area $\pi x^2$ introduces an extra length factor and is incorrect.
+
+## Example: two methods for the same region
+
+Rotate the region $x^2\le y\le x$ for $0\le x\le1$ about the vertical axis. The shell height is $x-x^2$.
+
+$$
+V=2\pi\int_0^1x(x-x^2)\,dx=2\pi\left(\frac13-\frac14\right)=\frac{\pi}{6}.
+$$
+
+Using washers, $0\le y\le1$ and $y\le x\le\sqrt y$, so the outer radius is $\sqrt y$ and the inner radius is $y$.
+
+$$
+V=\pi\int_0^1(y-y^2)\,dy=\frac{\pi}{6}.
+$$
+
+The two methods simply partition the same solid in different directions. Different axes of rotation produce different solids, so the axis must remain fixed when comparing methods.
+
+# Shifted axes and overlapping sweeps
+
+When the vertical axis $x=c$ is outside the region and the entire region lies on one side, replace the radius by $|x-c|$. For a horizontal axis $y=c$, use horizontal strips, with the difference between right boundary $r(y)$ and left boundary $\ell(y)$ as shell height (the axial length after rotation).
+
+$$
+\begin{aligned}V&=2\pi\int_a^b |x-c|[f(x)-g(x)]\,dx,\\V&=2\pi\int_d^e |y-c|[r(y)-\ell(y)]\,dy.\end{aligned}
+$$
+
+Apply the first formula to the preceding line–parabola region, rotating about $x=-1$.
+
+$$
+V=2\pi\int_0^1(x+1)(x-x^2)\,dx=\frac{\pi}{2}.
+$$
+
+If the region crosses the axis, however, different strips may generate the same radius. For example, rotating the rectangle $0\le y\le2$ over $[-1,1]$ about the vertical axis produces a cylinder of radius 1 and height 2. Integrating the absolute-radius expression over both sides counts the actual volume twice.
+
+$$
+2\pi\int_{-1}^1 2|x|\,dx=4\pi,\qquad V_{\mathrm{actual}}=2\pi.
+$$
+
+In this example one half suffices. In general, at each radius $r\ge0$, use the length of the union of the axial intervals coming from $x=c+r$ and $x=c-r$. Add disjoint intervals but count overlapping portions only once. Before choosing an integration method, determine which part of the actual solid each strip sweeps out.

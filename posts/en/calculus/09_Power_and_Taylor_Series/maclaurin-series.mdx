@@ -1,0 +1,72 @@
+---
+title: "Maclaurin Series"
+date: 2026-12-12
+category: '09. Power_and_Taylor_Series'
+order: 8
+---
+
+# Expansions Centered at the Origin
+
+A Taylor series centered at $a=0$ is called a Maclaurin series. The origin often yields simple coefficient patterns and facilitates comparisons and substitutions. We derive expansions of important functions and verify both their radii and the ranges on which they represent the functions.
+
+# Exponential and Trigonometric Functions
+
+The preceding section proved that the exponential remainder vanishes for every real argument. Derivatives of sine and cosine cycle every four differentiations and are bounded in magnitude by one. Their Taylor remainder bound $|x|^{N+1}/(N+1)!$ tends to zero for every fixed $x$. Hence all three identities below hold for every real argument:
+
+$$
+\begin{aligned}
+e^x&=\sum_{n=0}^{\infty}\frac{x^n}{n!},\\
+\sin x&=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{(2n+1)!},\\
+\cos x&=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n}}{(2n)!}.
+\end{aligned}
+$$
+
+Sine is odd and contains only odd powers; cosine is even and contains only even powers. Angles are in radians. For instance, the degree-four approximation to $\cos(0.5)$ is $1-1/8+1/384=337/384\approx0.877604$. The fifth-degree term also vanishes, giving error at most $0.5^6/6!$.
+
+<img src="/images/calculus/09_Power_and_Taylor_Series/cosine-partials.svg" alt="Cosine and its Maclaurin polynomials of degrees two, four, and eight" width={800} height={480} />
+
+# Endpoints for Logarithm and Arctangent
+
+The two expansions obtained by termwise integration are valid on an open interval. Here we integrate exact finite geometric remainders to verify the boundary values. For $0\le t\le1$,
+
+$$
+\frac1{1+t}=\sum_{n=0}^N(-t)^n+\frac{(-t)^{N+1}}{1+t}.
+$$
+
+Integrating from zero to one, the absolute integral of the last term is at most $1/(N+2)$. Thus at $x=1$ the logarithmic series also equals $\ln2$. At $x=-1$ it is the negative harmonic series, which diverges, and the function is undefined there. For arctangent integrate the same finite identity with $t^2$ in place of $t$. The error is bounded by $1/(2N+3)$ and tends to zero; at $x=1$ the sum is $\pi/4$. Odd symmetry gives $-\pi/4$ at $x=-1$.
+
+$$
+\begin{aligned}
+\ln(1+x)&=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^n}{n},&&-1<x\le1,\\
+\arctan x&=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{2n+1},&&|x|\le1.
+\end{aligned}
+$$
+
+# The Generalized Binomial Series
+
+Expand $(1+x)^\alpha$ for real $\alpha$ on $|x|<1$, where the base is positive. Define coefficients by $b_0=1$ and the recurrence
+
+$$
+b_{n+1}=\frac{\alpha-n}{n+1}b_n,\qquad
+b_n=\binom{\alpha}{n}=\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}\quad(n\ge1).
+$$
+
+When $\alpha$ is a nonnegative integer, the coefficients eventually vanish and the expression is a finite polynomial. Otherwise the ratio test gives radius one. Set $B(x)=\sum b_nx^n$ and differentiate termwise to obtain $(1+x)B'(x)=\alpha B(x)$: the coefficient of $x^n$ is $(n+1)b_{n+1}+nb_n=\alpha b_n$. Consequently,
+
+$$
+\frac{d}{dx}\left[(1+x)^{-\alpha}B(x)\right]=0.
+$$
+
+At zero this product is one, so the mean value theorem makes it identically one on the interval. Hence
+
+$$
+(1+x)^\alpha=\sum_{n=0}^{\infty}\binom{\alpha}{n}x^n,\qquad |x|<1.
+$$
+
+This proof does not require a general existence theorem for differential equations. Endpoint behavior depends on $\alpha$ and the displayed identity must not be extended automatically. For $\alpha=1/2$, the first four terms are
+
+$$
+\sqrt{1+x}=1+\frac{x}{2}-\frac{x^2}{8}+\frac{x^3}{16}+\cdots.
+$$
+
+At $x=0.2$, the cubic approximation equals $1.0955$. The next term is $-5x^4/128$. For positive $x<1$, signs alternate after the constant and magnitudes decrease, so the error is at most $0.0000625$. The actual value $\sqrt{1.2}\approx1.095445$ is within this tolerance.

@@ -1,0 +1,79 @@
+---
+title: 'Derivatives of Inverse and Inverse Trigonometric Functions'
+date: 2026-12-11
+category: '03. Derivatives'
+order: 10
+---
+
+# Slopes when inputs and outputs are exchanged
+
+The inverse $g=f^{-1}$ of a one-to-one function $f$ exchanges inputs and outputs. Its graph is the reflection across $y=x$. When the original derivative is nonzero, exchanging horizontal and vertical increments suggests a reciprocal slope. Here $f^{-1}$ denotes an inverse function, not the reciprocal $1/f$.
+
+<Callout title="Derivative of an inverse" type="default">
+
+Assume $f$ is continuous and one-to-one on an open interval, differentiable at $a$, and $f'(a)\ne0$. At $b=f(a)$ its inverse $g$ is differentiable, with
+
+$$
+g'(b)=\frac1{f'(a)}=\frac1{f'(g(b))}.
+$$
+
+</Callout>
+
+# Proof using difference quotients
+
+A continuous one-to-one function on an interval is strictly monotone, and its inverse is continuous on the range. This follows from the intermediate value theorem: if at three points $x_1<x_2<x_3$ the middle function value were larger than both others or smaller than both, the two adjacent intervals would contain the same intermediate value, contradicting injectivity. Thus the ordering of function values maintains one direction throughout the interval. Choosing nearby points on either side of $a$ also encloses a neighborhood of $b$ between their function values, proving continuity of the inverse.
+
+When $b+k$ belongs to the range and $k\ne0$, put $h=g(b+k)-a$. By continuity of the inverse, $h\to0$ as $k\to0$, and injectivity gives $h\ne0$. Since $k=f(a+h)-f(a)$,
+
+$$
+\frac{g(b+k)-g(b)}k
+=\frac{1}{[f(a+h)-f(a)]/h}\to\frac1{f'(a)}.
+$$
+
+The nonzero limiting denominator is essential. For example, $f(x)=x^3$ is one-to-one but $f'(0)=0$, and its inverse $\sqrt[3]{x}$ has no finite derivative at zero.
+
+# Inverse sine and inverse cosine
+
+If $y=\arcsin x$, then $\sin y=x$ and $-\pi/2\le y\le\pi/2$. For $-1<x<1$, we have $\cos y>0$, so the inverse formula and trigonometric identity yield
+
+$$
+D(\arcsin x)=\frac1{\cos y}=\frac1{\sqrt{1-x^2}}.
+$$
+
+Inverse cosine inverts cosine restricted to $0\le y\le\pi$. In the interior $\sin y>0$, and the original cosine derivative is $-\sin y$. Thus
+
+$$
+D(\arccos x)=-\frac1{\sqrt{1-x^2}},\qquad |x|<1.
+$$
+
+Both domains include $\pm1$, but neither function has a finite one-sided derivative at these endpoints.
+
+# Inverse tangent and the remaining inverse functions
+
+The function $y=\arctan x$ satisfies $\tan y=x$ with $-\pi/2<y<\pi/2$. Since $\sec^2 y=1+\tan^2 y$,
+
+$$
+D(\arctan x)=\frac1{1+x^2},\qquad x\in\mathbb R.
+$$
+
+Choose the ranges of inverse cotangent, inverse secant, and inverse cosecant as $(0,\pi)$, $[0,\pi]\setminus\{\pi/2\}$, and $[-\pi/2,\pi/2]\setminus\{0\}$ respectively. The inverse derivative formula then gives the following results.
+
+| Function | Derivative |
+|---|---|
+| $\operatorname{arccot}x$ | $-1/(1+x^2)$ |
+| $\operatorname{arcsec}x$ | $1/(\lvert x\rvert\sqrt{x^2-1})$ |
+| $\operatorname{arccsc}x$ | $-1/(\lvert x\rvert\sqrt{x^2-1})$ |
+
+The inverse cotangent formula holds on the real line, while the latter two hold for $|x|>1$. For inverse secant, for instance, $\tan^2 y=x^2-1$, and the chosen range gives $\sec y\tan y=|x|\sqrt{x^2-1}$, requiring the absolute value. Other branch conventions can change derivative signs.
+
+<img src="/images/calculus/03_Derivatives/inverse-derivatives.svg" alt="Restricted sine and inverse sine reflected across the diagonal, with reciprocal tangent slopes" width={800} height={480} />
+
+# Example: combining inverse derivatives and the chain rule
+
+The function $f(x)=\arctan(2x-1)$ is defined for all real inputs, with
+
+$$
+f'(x)=\frac{2}{1+(2x-1)^2}.
+$$
+
+At $x=1/2$, $f(x)=0$ and $f'(x)=2$, so the tangent is $y=2(x-1/2)$. In contrast, $g(x)=\arcsin(2x)$ has domain $[-1/2,1/2]$, and $g'(x)=2/\sqrt{1-4x^2}$ is finite only in the interior. When combining inverse derivatives and the chain rule, check the range of the inner input as well.

@@ -1,0 +1,85 @@
+---
+title: "Differentiation and Integration in Polar Coordinates"
+date: 2026-12-12
+category: '10. Parametric_and_Polar'
+order: 7
+---
+
+# Angular changes and coordinate rates
+
+On a polar curve $r=f(\theta)$ both radius and direction vary. The derivative $r'$ alone does not determine planar displacement or tangent slope. Assuming $f$ is differentiable and writing $r'=dr/d\theta$, the product rule gives
+
+$$
+\begin{aligned}
+x'&=r'\cos\theta-r\sin\theta,\\
+y'&=r'\sin\theta+r\cos\theta.
+\end{aligned}
+$$
+
+Here the prime denotes differentiation with respect to $\theta$, not $x$. Define the unit directions $e_r=(\cos\theta,\sin\theta)$ and $e_\theta=(-\sin\theta,\cos\theta)$, which are perpendicular. The equations take the compact form
+
+$$
+P'=r'e_r+re_\theta,\qquad \|P'\|^2=(r')^2+r^2.
+$$
+
+The radial and angular contributions are perpendicular, so their squared magnitudes add. The magnitude $\|P'\|$ is zero precisely when both $r=0$ and $r'=0$. If angle and radius independently depend on physical time $t$, then $dP/dt=\dot r e_r+r\dot\theta e_\theta$. In that setting speed has units of length per unit time.
+
+<img src="/images/calculus/10_Parametric_and_Polar/polar-tangent-components.svg" alt="Tangent direction as the sum of radial and angular components" width={800} height={480} />
+
+# Tangent slopes and tangency at the pole
+
+For continuously differentiable $r$, at points where the denominator is nonzero the parametric derivative formula gives
+
+$$
+\frac{dy}{dx}=\frac{r'\sin\theta+r\cos\theta}{r'\cos\theta-r\sin\theta}.
+$$
+
+A zero numerator with nonzero denominator gives a horizontal tangent; the reverse gives a vertical tangent. If $r(\alpha)=0$ and $r'(\alpha)\ne0$, then $P'(\alpha)=r'(\alpha)e_r(\alpha)$, so the tangent at the pole is the line of angle $\alpha$. If $r'(\alpha)$ also vanishes, the derivative criterion is unavailable. Nevertheless, the secant from the pole is parallel to $e_r(\theta)$, so if points with $r\ne0$ approach as $\theta\to\alpha$, the tangent line still has direction $\alpha$. If several angles reach the pole, analyze each branch separately.
+
+# Example: tangents to a cardioid
+
+Differentiating $r=1+\cos\theta$ gives $r'=-\sin\theta$. Trigonometric identities simplify the coordinate rates.
+
+$$
+\begin{aligned}
+x'&=-\sin\theta(1+2\cos\theta),\\
+y'&=2\cos^2\theta+\cos\theta-1\\
+&=(2\cos\theta-1)(1+\cos\theta).
+\end{aligned}
+$$
+
+On $0\le\theta<2\pi$, horizontal tangents occur at $\cos\theta=1/2$, namely $\theta=\pi/3,5\pi/3$. The points are $(3/4,\pm3\sqrt3/4)$. Vertical tangents occur at $\theta=0,2\pi/3,4\pi/3$, at $(2,0)$ and $(-1/4,\pm\sqrt3/4)$. At $\theta=\pi$ both rates vanish, so it is excluded from these lists and investigated separately. The secant direction tends to the line of angle $\pi$, giving a horizontal tangent at the cusp.
+
+<img src="/images/calculus/10_Parametric_and_Polar/cardioid-tangents.svg" alt="Horizontal and vertical tangents and the cusp of a cardioid" width={800} height={480} />
+
+# Second derivatives and angular differentiation
+
+If $r$ is twice continuously differentiable and $x'\ne0$, the parametric second derivative formula applies. Using $e_r'=e_\theta$ and $e_\theta'=-e_r$ yields
+
+$$
+P''=(r''-r)e_r+2r'e_\theta.
+$$
+
+$$
+\frac{d^2y}{dx^2}=\frac{r^2+2(r')^2-rr''}{(r'\cos\theta-r\sin\theta)^3}.
+$$
+
+The numerator is $x'y''-y'x''$. The ordered orthonormal directions have positive orientation, so substituting their components gives $(r')(2r')-r(r''-r)$. For example, on a circle of radius $a>0$, $r'=r''=0$, and the upper semicircle has $d^2y/dx^2=-1/(a\sin^3\theta)$, agreeing with the second derivative of $y=\sqrt{a^2-x^2}$.
+
+# Substituting integration variables and tracking direction
+
+In polar integration $d\theta$ measures angular change, $dr$ radial change, and $dx,dy$ Cartesian changes. Along a curve, the horizontal accumulation of a continuous function $F(x,y)$ can be written by substitution as follows. On an interval where $x$ is monotone, it is an ordinary definite integral; on a curve with finitely many monotone branches it is the sum of oriented integrals over those branches.
+
+$$
+\int F(x,y)\,dx=\int_\alpha^\beta F(r\cos\theta,r\sin\theta)(r'\cos\theta-r\sin\theta)\,d\theta.
+$$
+
+The left integral denotes accumulation along the parametrized path from $\alpha$ to $\beta$. For $F=1$ it equals $x(\beta)-x(\alpha)$, which is zero over a closed circuit. Distance traveled is not zero. Distance requires $\sqrt{r^2+(r')^2}$, whereas area requires a separate sector approximation. The factor multiplying the angular differential depends on the quantity being accumulated.
+
+For example, on the upper semicircle $r=2$, $0\le\theta\le\pi$, compute $\int y\,dx$.
+
+$$
+\int_0^\pi (2\sin\theta)(-2\sin\theta)\,d\theta=-2\pi.
+$$
+
+The geometric area of the upper half-disk is $2\pi$, but movement from right to left makes the oriented integral negative. The distinction between orientation, length, and area becomes clearer in the next section.

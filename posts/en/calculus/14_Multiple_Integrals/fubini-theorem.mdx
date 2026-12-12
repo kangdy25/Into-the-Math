@@ -1,0 +1,71 @@
+---
+title: "Iterated Integrals and Fubini's Theorem"
+date: 2026-12-12
+category: '14. Multiple_Integrals'
+order: 2
+---
+
+
+# Accumulating one direction at a time
+
+Computing double integrals directly through Riemann sums is generally inefficient. Fixing $x$ and integrating in $y$ gives a sectional accumulation $F(x)$, which is then integrated in $x$. This is an iterated integral. During the inner integration the outer variable is held fixed, and the inner variable must disappear from the result.
+
+
+
+$$
+F(x)=\int_c^d f(x,y)\,dy,\qquad \int_a^b F(x)\,dx.
+$$
+
+<img src="/images/calculus/14_Multiple_Integrals/fubini-slices.svg" alt="Vertical sections at fixed x and their accumulation" width={800} height={480} />
+
+# Fubini’s theorem for continuous functions
+
+Hypothesis: $f$ is continuous on the closed rectangle $R=[a,b]\times[c,d]$. Conclusion: its double integral equals either iterated integral.
+
+
+
+$$
+\iint_R f\,dA=\int_a^b\int_c^d f(x,y)\,dy\,dx=\int_c^d\int_a^b f(x,y)\,dx\,dy.
+$$
+
+Proof: uniform continuity makes the supremum over $y$ of $|f(x,y)-f(x_0,y)|$ tend to zero as $x$ approaches $x_0$. Integral comparison shows that $F(x)$ is continuous. Choose partitions $P_x,P_y$ and samples $\xi_i,\eta_j$. For each $x=\xi_i$, the error in the inner Riemann sum is at most $(d-c)\omega(\|P_y\|)$, where $\omega(h)$ bounds the maximum difference of function values at points of distance at most $h$. Hence
+
+
+
+$$
+\left|\sum_i F(\xi_i)\Delta x_i-\sum_{i,j} f(\xi_i,\eta_j)\Delta x_i\Delta y_j\right|\le A(R)\omega(\|P_y\|).
+$$
+
+As both meshes tend to zero, the two sums converge respectively to the ordinary integral of $F$ and the double integral of $f$, while the error vanishes. The reverse order follows identically. More generally, for a Riemann integrable function whose inner section integrals all exist, the corresponding iterated integral exists and agrees with the double integral: bound the section integrals by the cell lower and upper sums to control the outer Darboux sums.
+
+# Example: order and separability
+
+Integrate $f=x^2+xy$ over $R=[0,2]\times[0,1]$, first with respect to $y$.
+
+
+
+$$
+\int_0^2\int_0^1(x^2+xy)\,dy\,dx=\int_0^2(x^2+x/2)\,dx=\frac{11}3.
+$$
+
+In the opposite order the inner integral is $8/3+2y$, giving the same result. On a rectangle, when $f(x,y)=g(x)h(y)$ with continuous factors,
+
+
+
+$$
+\iint_R g(x)h(y)\,dA=\left(\int_a^b g(x)\,dx\right)\left(\int_c^d h(y)\,dy\right).
+$$
+
+Thus $\int_0^2\int_0^1 xe^y\,dy\,dx=2(e-1)$. Over general regions, bounds depend on variables, so factorization of the integrand alone does not imply factorization of its integral.
+
+# An improper integral where changing order fails
+
+Consider $f(x,y)=(x^2-y^2)/(x^2+y^2)^2$ in the positive interior of the unit square, singular at the origin. Each iterated improper integral evaluates the inner integral first and then takes the outer endpoint limit.
+
+
+
+$$
+\begin{aligned}\frac{\partial}{\partial y}\frac{y}{x^2+y^2}&=f(x,y),\\\frac{\partial}{\partial x}\frac{x}{x^2+y^2}&=-f(x,y),\\\int_0^1\int_0^1 f\,dy\,dx&=\int_0^1\frac{dx}{1+x^2}=\frac\pi4,\\\int_0^1\int_0^1 f\,dx\,dy&=-\frac\pi4.\end{aligned}
+$$
+
+The two iterated values differ, so Fubini cannot simply be invoked. Indeed, in polar coordinates $|f|=|\cos(2\theta)|/r^2$ and the area element is $r\,dr\,d\theta$, making the absolute integral diverge near the origin. Section 4 derives this polar formula. The general Lebesgue version of Fubini assumes absolute integrability, while Tonelli permits switching orders for nonnegative measurable functions, even with infinite values. Their measure-theoretic proofs lie beyond this text. Finiteness of both iterated integrals alone does not justify changing their order.

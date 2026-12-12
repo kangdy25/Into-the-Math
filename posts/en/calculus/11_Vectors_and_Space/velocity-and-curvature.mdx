@@ -1,0 +1,98 @@
+---
+title: "Velocity, Acceleration, and Curvature"
+date: 2026-12-12
+category: '11. Vectors_and_Space'
+order: 10
+---
+
+# Three quantities describing motion
+
+Suppose the position vector $\mathbf r(t)$ is twice differentiable with respect to time $t$. Velocity is the rate of change of position, acceleration is the rate of change of velocity, and speed is the magnitude of velocity. If position is measured in metres and time in seconds, velocity has units m/s and acceleration m/s².
+
+$$
+\mathbf v=\mathbf r',\qquad \mathbf a=\mathbf r'',\qquad v=\|\mathbf v\|.
+$$
+
+On $[a,b]$ with continuously differentiable position, displacement is $\int_a^b\mathbf v(t)\,dt$, whereas distance traveled is $\int_a^b v(t)\,dt$. The integral inequality from the previous lesson makes distance at least the magnitude of displacement. The polygonal length proof in Chapter 10 extends unchanged to three components because it uses uniform continuity of velocity and the triangle inequality.
+
+# Arc length and the unit tangent
+
+Now assume a regular curve on an open interval, with $\mathbf r$ of class $C^2$ (continuous second derivative) and $\mathbf r'(t)\ne\mathbf0$. Define the signed arc length parameter from a reference $t_0$ and the unit tangent. The parameter $s$ increases strictly with $t$.
+
+$$
+\begin{aligned}
+s(t)&=\int_{t_0}^{t}\|\mathbf r'(u)\|\,du,\qquad s'(t)=v(t)>0,\\
+\mathbf T(t)&=\frac{\mathbf r'(t)}{v(t)}.
+\end{aligned}
+$$
+
+The fundamental theorem and inverse differentiation give $ds/dt=v$ and $dt/ds=1/v$. With arc length as parameter the derivative of position has unit norm. The unit tangent describes only direction of motion, removing speed.
+
+# Definition and formulas for curvature
+
+Curvature is the nonnegative rate at which the unit tangent changes per unit distance traveled. It is not the magnitude of the derivative of tangent with respect to time. Moving faster along the same trace does not increase its geometric curvature.
+
+$$
+\kappa=\left\|\frac{d\mathbf T}{ds}\right\|
+=\frac{\|\mathbf T'(t)\|}{v(t)}.
+$$
+
+Differentiating $\mathbf T\cdot\mathbf T=1$ gives $\mathbf T\cdot\mathbf T'=0$. Differentiating $\mathbf r'=v\mathbf T$ gives $\mathbf r''=v'\mathbf T+v\mathbf T'$. Taking their cross product yields
+
+$$
+\begin{aligned}
+\mathbf r'\times\mathbf r''&=v^2\mathbf T\times\mathbf T',\\
+\|\mathbf r'\times\mathbf r''\|&=v^2\|\mathbf T'\|,\\
+\kappa&=\frac{\|\mathbf r'\times\mathbf r''\|}{\|\mathbf r'\|^3}.
+\end{aligned}
+$$
+
+For a planar graph $\mathbf r(x)=\langle x,f(x),0\rangle$, the last cross product component is $f''(x)$ and the norm of its derivative is $\sqrt{1+f'(x)^2}$. Thus
+
+$$
+\kappa(x)=\frac{|f''(x)|}{(1+f'(x)^2)^{3/2}}.
+$$
+
+Curvature has inverse-length units. Under a smooth reparametrization $t=\phi(u)$ with $\phi'\ne0$, the new first derivative is $\phi'\mathbf r'$ and second derivative is $(\phi')^2\mathbf r''+\phi''\mathbf r'$. Both numerator and denominator of the cross product formula acquire the same factor $|\phi'|^3$, which cancels. Even reversing traversal leaves curvature magnitude unchanged.
+
+# Tangential and normal acceleration
+
+At points with positive curvature define the principal normal $\mathbf N=\mathbf T'/\|\mathbf T'\|$ and the binormal $\mathbf B=\mathbf T\times\mathbf N$. These three vectors form an orthonormal frame. Acceleration decomposes into tangent and normal directions.
+
+$$
+\begin{aligned}
+\mathbf a&=a_T\mathbf T+a_N\mathbf N,\\
+a_T&=v'=\frac{\mathbf v\cdot\mathbf a}{v},\\
+a_N&=\kappa v^2=\frac{\|\mathbf v\times\mathbf a\|}{v}.
+\end{aligned}
+$$
+
+The tangential component $a_T$ is signed and describes increasing or decreasing speed. The normal component $a_N$ is nonnegative and measures change in direction. At $\kappa=0$ the principal normal is not defined by this formula even on a regular curve, but the normal acceleration vector is zero. At zero speed these formulas cannot be applied directly; determine separately whether another regular parametrization exists or the point is singular.
+
+# Example: circle and helix
+
+For circular motion of radius $R>0$ and angular velocity $\omega\ne0$, with $\mathbf r(t)=\langle R\cos(\omega t),R\sin(\omega t),0\rangle$, speed is $R|\omega|$ and acceleration points toward the center.
+
+$$
+\mathbf a=-\omega^2\mathbf r,\qquad a_T=0,\qquad a_N=R\omega^2,\qquad \kappa=1/R.
+$$
+
+Smaller circles have larger curvature. At a point with $\kappa>0$, the radius of curvature is $1/\kappa$, the radius of the osculating circle in the tangent-normal plane. A general curve is approximated to second order near that point by this circle: in arc length parametrization $\mathbf r_{ss}=\kappa\mathbf N$, and the osculating circle has the same position, first derivative, and second derivative there.
+
+<img src="/images/calculus/11_Vectors_and_Space/circle-curvature.svg" alt="Circle of radius 2 and curvature 1/2, with tangent and inward acceleration" width={800} height={480} />
+
+For the space helix $\mathbf r(t)=\langle2\cos t,2\sin t,t\rangle$,
+
+$$
+\begin{aligned}
+\mathbf v&=\langle-2\sin t,2\cos t,1\rangle,\\
+\mathbf a&=\langle-2\cos t,-2\sin t,0\rangle,\\
+\mathbf v\times\mathbf a&=\langle2\sin t,-2\cos t,4\rangle,\\
+v&=\sqrt5,\qquad \kappa=\frac{2\sqrt5}{5\sqrt5}=\frac25,\\
+a_T&=0,\qquad a_N=2.
+\end{aligned}
+$$
+
+<img src="/images/calculus/11_Vectors_and_Space/helix-frame.svg" alt="Unit tangent, principal normal, and binormal at t=π/2 on a helix" width={800} height={480} />
+
+The helix curvature $2/5$ is smaller than the curvature $1/2$ of a planar circle of the same radius 2. Its upward motion produces more spatial distance for the same angular change. Curvature quantifies bending of a curve; the following chapters investigate changes in several independent directions and tangent planes of surfaces.

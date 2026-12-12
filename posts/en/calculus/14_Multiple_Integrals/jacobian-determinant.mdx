@@ -1,0 +1,85 @@
+---
+title: "The Jacobian Determinant"
+date: 2026-12-12
+category: '14. Multiple_Integrals'
+order: 9
+---
+
+
+# Distinguishing the derivative matrix from its determinant
+
+The Jacobian matrix of Chapter 12 represents the derivative of a vector-valued function. It may be rectangular when input and output dimensions differ, but a determinant is defined only for square matrices. Here $J_T$ denotes the Jacobian determinant of a transformation $T$ between spaces of equal dimension. We now develop computational rules and coordinate formulas for the scaling factor introduced in Section 8.
+
+
+
+$$
+J_T(\mathbf u)=\det DT(\mathbf u),\qquad dV_{\mathbf x}=|J_T(\mathbf u)|\,dV_{\mathbf u}.
+$$
+
+In two dimensions $J_T=x_u y_v-x_v y_u$; in three dimensions it is the scalar triple product of the three derivative columns. For example, the determinant of a diagonal matrix is the product of its diagonal entries: doubling one axis and tripling the other multiplies area by six. A shear $T(u,v)=(u+kv,v)$ changes lengths and angles but preserves area because its determinant is 1.
+
+<img src="/images/calculus/14_Multiple_Integrals/determinant-effects.svg" alt="Geometric effects of scaling, shear, reflection, and collapse" width={800} height={480} />
+
+# Composition and inverse transformations
+
+Apply the chain rule to differentiable maps $T:U\to V$ and $S:V\to W$ between spaces of equal dimension. Using the determinant multiplication law $\det(AB)=\det A\det B$ gives
+
+
+
+$$
+\begin{aligned}D(S\circ T)(\mathbf u)&=DS(T(\mathbf u))DT(\mathbf u),\\J_{S\circ T}(\mathbf u)&=J_S(T(\mathbf u))J_T(\mathbf u).\end{aligned}
+$$
+
+The determinant multiplication law is used as a standard theorem of linear algebra. In two dimensions, expanding the matrix product directly verifies the cancellation of cross terms. If $T$ has a differentiable local inverse, then $T^{-1}\circ T$ is the identity, so
+
+
+
+$$
+DT^{-1}(T(\mathbf u))=[DT(\mathbf u)]^{-1},\qquad J_{T^{-1}}(T(\mathbf u))=\frac1{J_T(\mathbf u)}.
+$$
+
+The inverse determinant is a reciprocal evaluated at the corresponding point. In Section 8, the forward map $u=x+y$, $v=x-y$ has determinant $-2$, so the inverse determinant is $-1/2$. When changing an integral by this forward definition of new variables, multiply by the magnitude of the reciprocal.
+
+# Determinants for three standard coordinate systems
+
+Choose column order $(r,\theta)$ for the polar map. Cylindrical coordinates add $z$ to this order.
+
+
+
+$$
+\begin{aligned}DT_{\rm polar}&=\begin{pmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{pmatrix},\\J_{\rm polar}&=r(\cos^2\theta+\sin^2\theta)=r,\\J_{\rm cyl}&=\det\begin{pmatrix}\cos\theta&-r\sin\theta&0\\\sin\theta&r\cos\theta&0\\0&0&1\end{pmatrix}=r.\end{aligned}
+$$
+
+For the spherical map, choose column order $(\rho,\phi,\theta)$. Using the derivative vectors of Section 7, $T_\rho\times T_\phi=T_\theta/(\sin\phi)$ when $\sin\phi>0$. Consequently,
+
+
+
+$$
+J_{\rm sph}=(T_\rho\times T_\phi)\cdot T_\theta=\rho^2\sin\phi.
+$$
+
+Switching columns to $(\rho,\theta,\phi)$ reverses the sign but leaves the volume factor unchanged. All three calculations agree with the geometric factors in Sections 4, 6, and 7. Equal-dimensional coordinate changes use determinants; a surface parametrized by two variables in three-dimensional space has no square Jacobian matrix and instead uses a cross-product norm. Surface integrals are developed in Chapter 15.
+
+# Nonzero determinant versus global injectivity
+
+The inverse function theorem guarantees a differentiable local inverse at a point where the map is continuously differentiable and its determinant is nonzero. It does not guarantee global injectivity. For example, $T(u,v)=(e^u\cos v,e^u\sin v)$ has determinant $e^{2u}>0$ everywhere, but $v$ and $v+2\pi$ map to the same point. An angular interval of length $4\pi$ covers an annulus twice.
+
+
+
+$$
+\int_0^{4\pi}\int_0^{\ln2}e^{2u}\,du\,dv=6\pi,\qquad A(1\le r\le2)=3\pi.
+$$
+
+The discrepancy is not a determinant error but failure of global injectivity. Conversely, $T(u,v)=(u^3,v)$ is globally one-to-one even though its determinant $3u^2$ vanishes at $u=0$. Section 8’s sufficient hypotheses do not directly apply there, but one may apply the theorem away from $u=0$ and recover the result by a limit. This does not mean singularities can always be ignored: integrability and the vanishing contribution of removed portions must be checked separately.
+
+# Example: ellipse area and ellipsoid volume
+
+Let $a,b,c>0$. Applying $x=au$, $y=bv$ to the unit disk produces the ellipse interior $x^2/a^2+y^2/b^2\le1$, with determinant $ab$. Likewise, applying $x=au$, $y=bv$, $z=cw$ to the unit ball produces the interior of an ellipsoid with determinant $abc$.
+
+
+
+$$
+A_{\rm ellipse}=\pi ab,\qquad V_{\rm ellipsoid}=\frac43\pi abc.
+$$
+
+An ellipsoid with semiaxes 2, 3, and 4 has volume $32\pi$. A rotation has determinant magnitude 1, so rotating the ellipsoid leaves volume unchanged. A Jacobian determinant does not record every change in angles or distances, but extracts precisely the local area or volume change needed for multiple integration.

@@ -1,0 +1,67 @@
+---
+title: "극좌표를 이용한 이중적분"
+date: 2026-12-12
+category: '14. Multiple_Integrals'
+order: 4
+---
+
+
+# 직사각형 대신 부채꼴로 분할하기
+
+Chapter 10의 극좌표 $x=r\cos\theta$, $y=r\sin\theta$를 사용합니다. 여기서 $r\ge0$이고 각도는 라디안입니다. 면적 적분에서 좌표만 바꾸고 $dx\,dy$를 $dr\,d\theta$로 대체하면 안 됩니다. 같은 각도 폭이라도 원점에서 멀어질수록 더 긴 호를 덮기 때문입니다. 반지름 $r$과 $r+\Delta r$, 각도 $\theta$와 $\theta+\Delta\theta$ 사이의 환형 부채꼴 넓이는 정확히
+
+
+
+$$
+\Delta A=\frac{(r+\Delta r)^2-r^2}{2}\Delta\theta=\left(r+\frac{\Delta r}{2}\right)\Delta r\Delta\theta.
+$$
+
+<img src="/images/calculus/14_Multiple_Integrals/polar-cell.svg" alt="환형 부채꼴의 반지름 폭과 각도 폭" width={800} height={480} />
+
+중간 반지름 $r_* = r+\Delta r/2$를 사용하면 $\Delta A=r_*\Delta r\Delta\theta$입니다. 유계 극좌표 직사각형을 분할한 셀의 물리적 지름은 $\Delta r+R\Delta\theta$ 이하입니다. 여기서 $R$은 최대 반지름입니다. 연속함수의 균등연속성으로 각 셀의 대표값과 실제 평균값 차이는 전체 넓이에 곱해도 0으로 갑니다. 따라서 영역을 극좌표 셀로 분할한 합은 기존 이중적분과 같은 극한으로 수렴합니다. 매개화가 내부에서 중복되지 않는 각도 범위에서 다음 공식을 얻습니다.
+
+
+
+$$
+\iint_D f(x,y)\,dA=\int_\alpha^\beta\int_{a(\theta)}^{b(\theta)}f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta.
+$$
+
+$0\le a(\theta)\le b(\theta)$인 연속 경계로 일반화할 때는 경계를 가로지르는 셀들의 넓이가 0으로 가는 점을 사용합니다. $\beta-\alpha\le2\pi$로 두면 원점과 양 끝 반직선의 중복은 영넓이이므로 적분값에 영향을 주지 않습니다. 각도를 $4\pi$까지 사용하면 같은 원판을 두 번 덮습니다. 음의 반지름까지 허용하는 곡선 표현과 달리 적분 영역에서는 중복 계산을 피해야 합니다.
+
+# 예제: 포물면 아래 부피
+
+단위원판 $D$ 위에서 $z=1-x^2-y^2$ 아래의 부피를 구합니다. 직교좌표에서는 원판 경계가 제곱근으로 표현되지만 극좌표에서는 반지름 범위가 일정합니다.
+
+
+
+$$
+\begin{aligned}V&=\int_0^{2\pi}\int_0^1(1-r^2)r\,dr\,d\theta\\&=2\pi\left[\frac{r^2}2-\frac{r^4}4\right]_0^1=\frac\pi2.\end{aligned}
+$$
+
+밑면 넓이가 $\pi$이므로 평균 높이는 $1/2$입니다. 반지름 인자를 빼면 $4\pi/3$으로 잘못 계산됩니다. 반지름은 밀도 보정이 아니라 좌표 셀의 실제 넓이를 반영하는 인자입니다.
+
+# 예제: 원점을 지나가는 원
+
+영역 $(x-1)^2+y^2\le1$은 $r^2\le2r\cos\theta$가 됩니다. $r>0$에서 나누면 $r\le2\cos\theta$이며 반지름이 음수가 될 수 없으므로 $-\pi/2\le\theta\le\pi/2$를 사용합니다. 원점은 경계에 포함합니다.
+
+<img src="/images/calculus/14_Multiple_Integrals/offset-disk.svg" alt="원점을 지나는 원판의 각도와 반지름 범위" width={800} height={480} />
+
+
+
+$$
+\begin{aligned}A&=\int_{-\pi/2}^{\pi/2}\int_0^{2\cos\theta}r\,dr\,d\theta=\pi,\\\iint_D x\,dA&=\int_{-\pi/2}^{\pi/2}\frac83\cos^4\theta\,d\theta=\pi.\end{aligned}
+$$
+
+두 번째 식은 $x=r\cos\theta$를 대입하고 $r^2\cos\theta$를 적분하여 얻습니다. $\cos^4\theta=(3+4\cos2\theta+\cos4\theta)/8$을 적용합니다. 따라서 균일한 원판의 평균 $x$좌표는 1로 원의 중심과 일치합니다.
+
+# 특이점과 수렴
+
+원점에서 특이한 $f=r^{-p}$를 단위원판에서 이상적분할 때는 원점 주위 반지름 $\epsilon$의 원판을 제외하고 극한을 취합니다. $p$는 실수입니다.
+
+
+
+$$
+\int_0^{2\pi}\int_\epsilon^1 r^{1-p}\,dr\,d\theta=\begin{cases}2\pi\dfrac{1-\epsilon^{2-p}}{2-p},&p\ne2,\\2\pi\ln(1/\epsilon),&p=2.\end{cases}
+$$
+
+따라서 $p<2$일 때만 유한하고 적분값은 $2\pi/(2-p)$입니다. 일차원에서 원점의 $x^{-p}$ 적분은 $p<1$일 때 수렴한다는 Chapter 06 결과와 비교하면 차원이 수렴 조건을 바꾼다는 사실을 알 수 있습니다. 이는 면적 요소의 반지름 인자 때문입니다.

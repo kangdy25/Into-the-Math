@@ -1,0 +1,84 @@
+---
+title: "Separable Differential Equations"
+date: 2026-12-12
+category: '16. Differential_Equations'
+order: 4
+---
+
+# Separating the roles of two variables
+
+A first-order equation is separable if its right-hand side can be expressed as a product of a function of the independent variable and a function of the dependent variable. Assume that $p$ and $g$ are continuous on their respective domains and the solution satisfies
+
+
+$$
+y^{\prime}=p(t)g(y).
+$$
+
+
+First identify every constant $c$ satisfying $g(c)=0$. Each $y(t)=c$ is a solution. Record these separately because division may remove them. Then assume the values of a solution belong to an interval $J$ on which $g(y)\ne0$. Let $G$ be an antiderivative of $1/g$ and apply the chain rule:
+
+
+$$
+\frac{d}{dt}G(y(t))=\frac{y^{\prime}(t)}{g(y(t))}=p(t).
+$$
+
+
+Thus $G(y(t))=P(t)+C$, where $P'=p$. The notation $dy/g(y)=p(t)\,dt$ is customary, but it is justified by the chain rule and fundamental theorem above. Since $G'$ is continuous and nonzero, $G$ is strictly monotone on $J$ and has an inverse. The exact relation incorporating $y(t_0)=y_0\in J$ is
+
+
+$$
+\int_{y_0}^{y(t)}\frac{du}{g(u)}=\int_{t_0}^t p(s)\,ds.
+$$
+
+
+The inverse constructs a solution as long as the right-hand integral, shifted by the initial antiderivative value, lies in $G(J)$. The inverse derivative rule verifies that the resulting function satisfies the original equation. If it reaches a zero of $g$ or a boundary of the domain of $p$, the interval must be reconsidered.
+
+# Example: an exponential form and its sign
+
+Solve $y'=2ty$, $y(0)=-3$. Record the equilibrium $y=0$, then separate variables on the negative branch.
+
+
+$$
+\ln|y|=t^2+C,\qquad |y|=e^Ce^{t^2}.
+$$
+
+
+Restoring the original sign of the positive constant $e^C$ yields $y=Ae^{t^2}$. Allowing $A=0$ includes the equilibrium. The initial condition gives $A=-3$, so $y=-3e^{t^2}$. Differentiating gives $-6te^{t^2}=2ty$. Retaining only the positive sign when removing the absolute value would lose the solution to the negative initial value problem.
+
+# Example: square-root branches and endpoints
+
+Solve $y'=t/y$, $y(0)=2$. The original equation is undefined at $y=0$. Multiplication gives $yy'=t$, and integration gives
+
+
+$$
+y^2=t^2+C,\qquad y(t)=\sqrt{t^2+4}.
+$$
+
+
+The initial condition selects the positive branch and $C=4$. The radicand is positive for every real input, and $y'=t/\sqrt{t^2+4}$, so the solution exists on the whole real line. By contrast, the data $y(2)=1$ give $C=-3$, and the maximal interval of the positive branch containing the initial point is $(\sqrt3,\infty)$. At its endpoint $y\to0$, where the original equation cannot hold. A solution may therefore fail to extend even when it approaches a finite value.
+
+# Equilibria and joining solutions
+
+For the autonomous equation $y'=g(y)$ with locally Lipschitz $g$, a solution through an equilibrium must coincide with that equilibrium. A nonconstant solution reaching the equilibrium at a finite time would contradict uniqueness for the initial value problem there. Equilibria therefore act as barriers separating solution behaviors. For instance,
+
+
+$$
+y^{\prime}=y(1-y)
+$$
+
+
+has equilibria at 0 and 1. The slope is positive for $0<y<1$ and negative for $y>1$. A solution starting between 0 and 1 cannot cross either equilibrium. Without the Lipschitz condition, however, this reasoning fails. In the preceding example $y'=2\sqrt{|y|}$, a period spent at zero could be joined to a nonconstant branch. Listing nonzero separated solutions and constant solutions need not exhaust all solutions of a non-Lipschitz equation.
+
+# Example: finite-time blow-up
+
+For $y'=y^3$, $y(0)=1$, the zero function is an equilibrium. Apply the definite integral relation to the positive branch:
+
+
+$$
+\begin{aligned}\int_1^{y(t)}u^{-3}\,du&=t,\\\frac12-\frac1{2y(t)^2}&=t,\\y(t)&=(1-2t)^{-1/2}.\end{aligned}
+$$
+
+
+<img src="/images/calculus/16_Differential_Equations/separable-blowup.svg" alt="Cubic growth and finite-time blow-up" width={800} height={480} />
+
+The maximal interval is $(-\infty,1/2)$. The solution grows without bound at $t=1/2$. Smoothness of the right-hand side on the real line does not prevent such blow-up. Separation is both a computational technique and a means of examining the inverse function's domain and the lifetime of a solution.

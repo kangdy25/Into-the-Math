@@ -1,0 +1,91 @@
+---
+title: 'Limit Laws'
+date: 2026-12-11
+category: '02. Limits_and_Continuity'
+order: 3
+---
+
+# Decomposing complicated limits
+
+Not every limit requires a fresh analysis of inputs and errors. Combining functions whose limits are already known can produce new limits. Suppose real-valued functions $f,g$ are defined in a deleted neighborhood of $a$ and have finite limits $L,M$, respectively. A deleted neighborhood is a sufficiently small neighborhood with the point $a$ itself removed.
+
+<Callout title="Arithmetic laws for finite limits" type="default">
+
+If $\lim_{x\to a}f(x)=L$, $\lim_{x\to a}g(x)=M$, and $c\in\mathbb R$, then
+
+$$
+\begin{aligned}
+\lim_{x\to a}(f+g)(x)&=L+M,\\
+\lim_{x\to a}(f-g)(x)&=L-M,\\
+\lim_{x\to a}(cf)(x)&=cL,\\
+\lim_{x\to a}(fg)(x)&=LM,\\
+\lim_{x\to a}(f/g)(x)&=L/M\quad(M\ne0).
+\end{aligned}
+$$
+
+</Callout>
+
+In the final law, $M\ne0$ ensures that $g(x)$ is nonzero sufficiently near $a$, so the quotient is defined. Repeated use of the sum and product laws yields $\lim f(x)^n=L^n$ for positive integers $n$. Composition with continuous functions such as square roots also preserves limits when domain conditions are satisfied. The general justification of composition is developed in the section on continuity.
+
+## Why the laws hold
+
+For sums, the triangle inequality gives
+
+$$
+|(f+g)(x)-(L+M)|\le|f(x)-L|+|g(x)-M|.
+$$
+
+Making each error less than $\varepsilon/2$ makes the sum's error less than $\varepsilon$. For products, write
+
+$$
+f(x)g(x)-LM=f(x)(g(x)-M)+M(f(x)-L).
+$$
+
+Since $f(x)$ approaches a finite value, it is bounded near $a$, for instance by $|f(x)|\le |L|+1$. Each term on the right can therefore be made sufficiently small. For quotients, the condition $M\ne0$ gives $|g(x)|\ge |M|/2$ sufficiently near $a$, and
+
+$$
+\left|\frac1{g(x)}-\frac1M\right|=\frac{|g(x)-M|}{|M||g(x)|}
+\le\frac{2|g(x)-M|}{|M|^2}.
+$$
+
+Thus the reciprocal has limit $1/M$, and the product law applies. The next section formalizes the logic of these error-control arguments.
+
+# When substitution is justified
+
+The limit of a constant function equals the constant, and $\lim_{x\to a}x=a$. Repeated application of the sum and product laws yields $\lim_{x\to a}P(x)=P(a)$ for every polynomial $P$. A rational function $P/Q$ also permits direct substitution whenever $Q(a)\ne0$.
+
+## Example: factoring at an undefined point
+
+In
+
+$$
+\lim_{x\to3}\frac{x^2-9}{x-3},
+$$
+
+direct substitution gives zero in both numerator and denominator. The symbol $0/0$ is not a value; it denotes an indeterminate form for which this method gives no answer. For $x\ne3$, the quotient equals $x+3$, so the limit is 6. The same form occurs in $x^2/x$, whose limit at zero is 0, and $x/x$, whose limit there is 1. The form alone cannot determine the result.
+
+## Example: rationalization using a conjugate
+
+$$
+\begin{aligned}
+\lim_{x\to0}\frac{\sqrt{4+x}-2}{x}
+&=\lim_{x\to0}\frac{1}{\sqrt{4+x}+2}\\
+&=\frac14.
+\end{aligned}
+$$
+
+The first equality follows by multiplying numerator and denominator by $\sqrt{4+x}+2$ for $x\ne0$, $x\ge-4$. The second uses continuity of the square root and the fact that the denominator's limit is 4, not zero.
+
+# The squeeze theorem
+
+Suppose $p(x)\le f(x)\le q(x)$ in a deleted neighborhood of $a$, and both outer functions have the same limit $L$. Then $f$ also has limit $L$. For any positive tolerance $\varepsilon$, sufficiently nearby inputs satisfy both $L-\varepsilon<p(x)$ and $q(x)<L+\varepsilon$. The middle function must therefore lie within the same tolerance.
+
+For example, $-x^2\le x^2\sin(1/x)\le x^2$ for $x\ne0$. Both outer functions approach zero, so
+
+$$
+\lim_{x\to0}x^2\sin(1/x)=0.
+$$
+
+<img src="/images/calculus/02_Limits_and_Continuity/squeeze-theorem.svg" alt="The oscillating function x squared times sin(1/x) trapped between two parabolas" width={800} height={480} />
+
+The function $\sin(1/x)$ alone has no limit at zero, so the product law cannot be applied directly. The squeeze theorem controls oscillations caused by a factor without a limit when their magnitude is bounded by a quantity approaching zero.

@@ -1,0 +1,77 @@
+---
+title: "Infinite Series"
+date: 2026-12-12
+category: '08. Sequences_and_Series'
+order: 4
+---
+
+# What infinite addition means
+
+A finite sum can be evaluated by repeated addition, but adding infinitely many terms in one operation has no immediate definition. An infinite series resolves this by taking a limit of finite sums. For instance, when joining pieces whose lengths repeatedly halve, the total length is determined by the cumulative lengths, not by the sequence of individual lengths.
+
+Given a real sequence $(a_n)$, define its $N$th partial sum by
+
+$$
+S_N=\sum_{n=1}^N a_n=a_1+a_2+\cdots+a_N.
+$$
+
+<Callout title="Convergence of a series" type="default">
+
+A series converges if its sequence of partial sums $(S_N)$ converges to a finite real number $S$. That limit is the sum of the series.
+
+</Callout>
+
+$$
+\sum_{n=1}^{\infty}a_n:=\lim_{N\to\infty}S_N=S.
+$$
+
+If this limit does not exist, the series diverges. The terms $a_n$ and partial sums $S_N$ are different sequences, related by $a_n=S_n-S_{n-1}$, with $S_0=0$. For instance, if every term equals 1, then $S_N=N$ tends to infinity. If the terms are $(-1)^{n+1}$, partial sums alternate between 1 and 0. Neither has a finite sum in the ordinary sense.
+
+# Evaluating telescoping series
+
+When each term is a difference of successive sequence values, intermediate terms cancel. Such a series is called telescoping. If $a_n=b_n-b_{n+1}$, then
+
+$$
+S_N=b_1-b_{N+1}.
+$$
+
+Consequently, if $b_n\to B$, the series sums to $b_1-B$. Conversely, convergence of the series forces convergence of $b_n$ by this identity.
+
+## Example: partial fractions and cancellation
+
+Use the partial fraction technique from Chapter 06.
+
+$$
+\begin{aligned}
+\frac{2}{n(n+2)}&=\frac1n-\frac1{n+2},\\
+S_N&=1+\frac12-\frac1{N+1}-\frac1{N+2},\\
+\sum_{n=1}^{\infty}\frac{2}{n(n+2)}&=\frac32.
+\end{aligned}
+$$
+
+Cancellation occurs across a gap of two indices, leaving two end terms. For $N=10$, the remaining error is $1/11+1/12=23/132$. The essential step is cancellation in a finite sum before taking a limit, not deletion of terms directly from an infinite expression.
+
+<img src="/images/calculus/08_Sequences_and_Series/telescoping-sums.svg" alt="Partial sums of the telescoping series approaching 3/2 from below" width={800} height={480} />
+
+# Finite changes and linearity
+
+Adding or removing finitely many terms does not change convergence, because sufficiently late partial sums differ by a constant. The value of the sum does change. For two convergent series $\sum a_n=A$, $\sum b_n=B$ and real scalars $\alpha,\beta$, the limit laws for partial sums yield
+
+$$
+\sum_{n=1}^{\infty}(\alpha a_n+\beta b_n)=\alpha A+\beta B.
+$$
+
+This identity cannot be used as finite real arithmetic on divergent series. For example, $\sum 1$ and $\sum(-1)$ both diverge, while their termwise sum $\sum 0$ converges. Separately evaluating and subtracting divergent sums is not justified.
+
+# Nonnegative terms and the Cauchy criterion
+
+If every $a_n\ge0$, the partial sums are nondecreasing. By monotone convergence, the series converges exactly when its partial sums are bounded above. Otherwise they tend to positive infinity. For mixed signs, monotonicity is unavailable.
+
+The Cauchy criterion applies to general real series. Applying the previous sequence criterion to the partial sums gives the following necessary and sufficient condition.
+
+$$
+\forall\varepsilon>0\ \exists N:\ m>n\ge N\Rightarrow
+\left|\sum_{k=n+1}^{m}a_k\right|<\varepsilon.
+$$
+
+Thus sums of arbitrarily long late blocks must be small. Convergence may be proved without knowing the sum. This viewpoint underlies absolute convergence and comparison methods. For a convergent series, $R_N=S-S_N$ is its remainder, with $R_N\to0$. Some tests also bound the size of this remainder, rather than merely determining convergence.

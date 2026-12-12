@@ -1,0 +1,107 @@
+---
+title: "The Fundamental Theorem of Calculus"
+date: 2026-12-12
+category: '05. Integration'
+order: 9
+---
+
+# A theorem connecting two kinds of integration
+
+Antiderivatives have been defined by reversing differentiation, whereas definite integrals have been defined as limits of Riemann sums. The Fundamental Theorem of Calculus explains how these two ideas are connected for continuous functions. The key is to regard an integral with a varying endpoint as a function, rather than considering only the value of an integral over a fixed interval.
+
+# Part I: The derivative of an accumulation function
+
+<Callout title="Fundamental Theorem, Part I" type="default">
+
+If $f$ is continuous on $[a,b]$, the accumulation function
+
+$$
+A(x)=\int_a^x f(t)\,dt,\qquad a\le x\le b
+$$
+
+is continuous on $[a,b]$, differentiable on $(a,b)$, and satisfies
+
+$$
+A'(x)=f(x)
+$$
+
+At the endpoints the corresponding one-sided derivatives also hold.
+
+</Callout>
+
+The integration variable $t$ is used to form the sum, while $x$ is the independent variable specifying the endpoint of accumulation. This distinction allows us to differentiate $A$ like an ordinary function.
+
+## Proof
+
+By the Extreme Value Theorem, there is a finite constant $M$ with $|f(t)|\le M$. Additivity and the absolute-value inequality give
+
+$$
+|A(y)-A(x)|=\left|\int_x^y f(t)\,dt\right|\le M|y-x|.
+$$
+
+Thus $A$ is continuous. Now take an interior point $x$ and $h\ne0$ such that $x+h\in[a,b]$. Dividing the difference by $h$ and using the integral of a constant yields
+
+$$
+\begin{aligned}
+\frac{A(x+h)-A(x)}{h}-f(x)
+&=\frac1h\int_x^{x+h}[f(t)-f(x)]\,dt.
+\end{aligned}
+$$
+
+Continuity at $x$ means that for every $\varepsilon>0$ there is a $\delta>0$ such that $|t-x|<\delta$ implies $|f(t)-f(x)|<\varepsilon$. For $0<|h|<\delta$, regardless of the direction of integration,
+
+$$
+\left|\frac1h\int_x^{x+h}[f(t)-f(x)]\,dt\right|\le\varepsilon.
+$$
+
+Hence the difference quotient converges to $f(x)$. The same argument applies to one-sided limits at the endpoints.
+
+<img src="/images/calculus/05_Integration/fundamental-theorem.svg" alt="The increment of the accumulation function is a thin area from x to x+h approximated by height f(x)" width={800} height={480} />
+
+The derivative is not the area itself, but the limit of the newly added signed area divided by its horizontal width. This ratio approaches the function value at the point. We have also proved that every continuous function possesses an antiderivative: we have explicitly constructed one with $A(a)=0$.
+
+# Part II: Endpoint differences of an antiderivative
+
+<Callout title="Fundamental Theorem, Part II" type="default">
+
+If $f$ is continuous on $[a,b]$ and $F$ is continuous on $[a,b]$ with $F'=f$ on $(a,b)$, then
+
+$$
+\int_a^b f(x)\,dx=F(b)-F(a).
+$$
+
+</Callout>
+
+The function $A$ constructed in Part I and $F$ have the same derivative. By the Mean Value Theorem, $A-F$ is constant, and the identity extends continuously to the endpoints. Since $A(a)=0$, we obtain $A(x)=F(x)-F(a)$. Substituting $x=b$ proves Part II. Textbooks sometimes number the two parts differently, but the conclusions about differentiating accumulation and evaluating by endpoint differences are the same.
+
+## The evaluation formula under broader hypotheses
+
+The conclusion of Part II also holds if $F$ is continuous on the closed interval and differentiable on its interior, $f=F'$ holds in the interior, and $f$ is Riemann integrable on the closed interval. Indeed, applying the Mean Value Theorem to each subinterval of a partition supplies an interior tag $\xi_i$ such that
+
+$$
+F(x_i)-F(x_{i-1})=f(\xi_i)\Delta x_i.
+$$
+
+Summing yields $F(b)-F(a)$ on the left, regardless of the mesh, and a Riemann sum on the right. Integrability gives the same conclusion as the mesh approaches zero. This extension does not require continuity of the derivative, but it assumes Riemann integrability separately.
+
+# Example: Evaluation and verification
+
+Evaluate the square-function integral previously obtained from Riemann sums. Since $x^3/3$ is an antiderivative of $x^2$,
+
+$$
+\int_0^2 x^2\,dx=\left[\frac{x^3}{3}\right]_0^2=\frac83.
+$$
+
+Bracket notation means subtracting the function value at the lower limit from the value at the upper limit. Regardless of the antiderivative chosen, the integration constant cancels. Also,
+
+$$
+\int_0^\pi \cos x\,dx=[\sin x]_0^\pi=0.
+$$
+
+The positive and negative areas of the cosine function cancel. To obtain the unsigned area, split the interval at $\pi/2$, where the sign changes.
+
+# Conditions to check before applying the theorem
+
+The function $1/x^2$ is undefined and unbounded at zero between $-1$ and 1. Although $-1/x$ is an antiderivative on either side, subtracting endpoint values to obtain $-2$ is incorrect. The fact that a positive function would have a negative integral already exposes the mistake. The interval fails the continuity and Riemann-integrability hypotheses, and must instead be treated by improper integration.
+
+Nor must an antiderivative be expressible in elementary functions. For example, $e^{-x^2}$ is continuous on the real line, so $\int_0^x e^{-t^2}\,dt$ is an antiderivative. Part I still applies without change. The theorem concerns the connection between integration and differentiation, not a guarantee that every integral can be calculated using familiar formulas.

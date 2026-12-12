@@ -1,0 +1,62 @@
+---
+title: "Scalar and Vector Fields"
+date: 2026-12-12
+category: '15. Vector_Calculus'
+order: 1
+---
+
+# Functions that assign values to positions
+
+Chapter 12 studied derivatives of functions with several real inputs. We now interpret the inputs as spatial positions. Temperature in a room assigns a number to each position, whereas air velocity assigns both a magnitude and a direction. Such spatial distributions are called fields. The trajectory of a single particle over time is distinct from a velocity field specified throughout space at a fixed instant.
+
+On an open set $U\subseteq\mathbb R^n$, a scalar field is a function $f:U\to\mathbb R$ and a vector field is a function $\mathbf F:U\to\mathbb R^n$. This chapter mainly uses $n=2,3$. The input is a position; the output vector is represented by an arrow attached to that position. A constant vector field assigns the same vector everywhere.
+
+
+$$
+\mathbf F(x,y)=(P(x,y),Q(x,y)),\qquad \mathbf G(x,y,z)=(P,Q,R)(x,y,z).
+$$
+
+
+# Components, direction, and domain
+
+Each component is a scalar function. Continuity and $C^1$ regularity mean that all components are continuous or have continuous first partial derivatives, respectively. Sums of fields and products by scalar fields are computed pointwise. Normalizing every arrow in a plot preserves directions but discards magnitude information. No normalized direction exists at a zero of a field.
+
+Compare the following three planar fields.
+
+
+$$
+\mathbf F_1=(1,0),\qquad\mathbf F_2=(x,y),\qquad\mathbf F_3=(-y,x).
+$$
+
+
+<img src="/images/calculus/15_Vector_Calculus/field-types.svg" alt="Arrows for constant, radial, and rotational fields" width={800} height={480} />
+
+The first field is uniformly directed to the right. The second points away from the origin and has magnitude equal to distance from it. The third is orthogonal to the position vector and points counterclockwise along circles. Although the second and third have the same magnitude, their physical interpretations differ. For instance, $\mathbf F_3(2,-1)=(1,2)$ with magnitude $\sqrt5$.
+
+The domain is part of the field. The field $\mathbf H=(x,y)/(x^2+y^2)$ is undefined at the origin. Its magnitude is $1/r$, so it grows without bound there. Assigning an arbitrary zero vector at the origin does not yield a continuous extension.
+
+# Gradients and level curves
+
+The gradient of a differentiable scalar field $f$ is a vector field. Since $f$ is constant along a level curve, the gradient is perpendicular to the tangent of a regular level curve. For example, $f(x,y)=x^2+4y^2$ has elliptical level curves and the following gradient.
+
+
+$$
+\nabla f=(2x,8y),\qquad \nabla f(2,1)=(4,8).
+$$
+
+
+<img src="/images/calculus/15_Vector_Calculus/gradient-levels.svg" alt="Gradient vectors normal to elliptical level curves" width={800} height={480} />
+
+At $(2,1)$, the directional derivative in the unit direction $\mathbf u=(1,0)$ is 4. The maximum directional derivative is $\sqrt{80}=4\sqrt5$, attained in the gradient direction. The field and its gradient also have different units. If temperature is in K and distance in m, the temperature gradient is in K/m.
+
+# Streamlines and particle motion
+
+In a time-independent velocity field $\mathbf v$, a particle position $\mathbf r(t)$ satisfies the following relation. A streamline is a curve whose tangent is parallel to the field at each nonzero point. In a steady velocity field particle paths follow streamlines; this is not generally true in a time-dependent field.
+
+
+$$
+\mathbf r\,\!\prime(t)=\mathbf v(\mathbf r(t)).
+$$
+
+
+For example, in $\mathbf v=(-y,x)$, a particle starting at $(2,0)$ follows $\mathbf r(t)=(2\cos t,2\sin t)$. Its derivative is $(-2\sin t,2\cos t)$, as required. In the field $(x,y)$, the same initial position yields $\mathbf r(t)=(2e^t,0)$. These equations connect to Chapter 16 on differential equations. Here we first define line integrals, which accumulate field contributions along prescribed paths.

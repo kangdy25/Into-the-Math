@@ -1,0 +1,98 @@
+---
+title: "Applications of Multivariable Optimization"
+date: 2026-12-12
+category: '13. Multivariable_Optimization'
+order: 9
+---
+
+# Mathematical models and certification of solutions
+
+An applied optimization problem begins by identifying decision variables and separating the measurable objective from physical and mathematical constraints. After obtaining a solution, check feasibility, local or global optimality, units, and assumptions rather than only stationarity. A model need not include every real cost. A mathematical optimum is best for the stated model, not necessarily every situation beyond it. This section compares certification methods through regression, design, and nonlinear minimization.
+
+# Example: linear regression and normal equations
+
+Fit the line $y=ax+b$ to the observations $(0,1),(1,2),(2,5)$. The inputs $x_i$ are given; the variables are slope $a$ and intercept $b$. Define the loss function as half the sum of squared residuals.
+
+$$
+\begin{aligned}L(a,b)&=\tfrac12\sum_{i=1}^3(ax_i+b-y_i)^2\\&=\tfrac12[(b-1)^2+(a+b-2)^2+(2a+b-5)^2].\end{aligned}
+$$
+
+If the outputs have physical units, $L$ has squared output units. Setting both partial derivatives to zero gives
+
+$$
+L_a=5a+3b-12=0,\qquad L_b=3a+3b-8=0.
+$$
+
+The second equation gives $b=8/3-a$; substitution into the first gives $a=2$, $b=2/3$. The Hessian is
+
+$$
+H_L=\begin{pmatrix}5&3\\3&3\end{pmatrix},\qquad \det H_L=6>0.
+$$
+
+Since $L_{aa}=5>0$, this is a strict local minimum. The objective is quadratic, so its second-order expansion at the stationary point is exact, with a globally positive definite Hessian. Thus it is the unique global minimum. The fitted values are $2/3,8/3,14/3$ and the residuals are $-1/3,2/3,-1/3$, giving loss $1/3$. Both the sum of residuals and their inner product with the inputs are zero. These are orthogonality conditions in the matrix formulation below.
+
+<img src="/images/calculus/13_Multivariable_Optimization/least-squares-fit.svg" alt="Three observations, least-squares line and residuals" width={800} height={480} />
+
+In general let $A\in\mathbb R^{m\times n}$ be the design matrix, $\mathbf b\in\mathbb R^m$ the observation vector, and $\mathbf w\in\mathbb R^n$ the parameters, with loss $L(\mathbf w)=\tfrac12\|A\mathbf w-\mathbf b\|^2$. The gradient derived in Chapter 12 gives the normal equations.
+
+$$
+A^TA\mathbf w=A^T\mathbf b.
+$$
+
+At a solution $\mathbf w_*$, the residual $\mathbf r_*=A\mathbf w_*-\mathbf b$ is orthogonal to every column of $A$. Expanding the squared norm for arbitrary $\mathbf h$ gives
+
+$$
+L(\mathbf w_*+\mathbf h)=L(\mathbf w_*)+\tfrac12\|A\mathbf h\|^2.
+$$
+
+Every solution of the normal equations is therefore globally optimal. Orthogonal projection onto the column space always exists, ensuring existence of a solution. Uniqueness holds exactly when the columns are independent, so no nonzero $\mathbf h$ satisfies $A\mathbf h=0$. Numerically, forming the normal-equation coefficient $A^TA$ squares the 2-norm condition number of a full-column-rank $A$; methods such as QR or singular value decomposition are often used instead. Their computations belong to linear algebra.
+
+# Example: minimizing material for a fixed volume
+
+Design an open-top rectangular container with positive width $x$, length $y$, and height $z$, measured in meters. Keep volume at $4\,\mathrm m^3$ and assume material cost per unit area is uniform. The material area is the base plus four sides.
+
+$$
+S=xy+2xz+2yz,\qquad xyz=4.
+$$
+
+Eliminate $z=4/(xy)$ to obtain $S(x,y)=xy+8/y+8/x$. The stationary equations are
+
+$$
+S_x=y-8/x^2=0,\qquad S_y=x-8/y^2=0.
+$$
+
+Multiply the two equations by $x$ and $y$ respectively to obtain $xy=8/x=8/y$, hence $x=y$. Then $x^3=8$, giving $x=y=2$ and $z=1$. To certify global optimality, use the arithmetic–geometric mean inequality for three positive numbers, a standard algebraic result whose equality case requires all three numbers to be equal.
+
+$$
+S=xy+8/y+8/x\ge3[(xy)(8/y)(8/x)]^{1/3}=12.
+$$
+
+Equality holds only for $x=y=2$, so the unique minimum area is $12\,\mathrm m^2$. Although the feasible set is unbounded, attainment of the global lower bound directly proves existence and uniqueness. If side costs differ or thickness and structural strength must be included, the objective or constraints change and these dimensions need not remain optimal.
+
+<img src="/images/calculus/13_Multivariable_Optimization/open-box.svg" alt="Minimum-area open-top container of width and length 2 and height 1" width={800} height={480} />
+
+# Nonlinear loss and quadratic models
+
+The following function illustrates nonlinear optimization in a curved valley. Even when its stationary equations are easy to solve, the paths of iterative algorithms can be complicated.
+
+$$
+F(x,y)=(1-x)^2+100(y-x^2)^2.
+$$
+
+Both squared terms are nonnegative and vanish together at $(1,1)$, so the unique global minimum is zero. The gradient and Hessian are
+
+$$
+\begin{aligned}\nabla F&=\begin{pmatrix}2(x-1)-400x(y-x^2)\\200(y-x^2)\end{pmatrix},\\H_F&=\begin{pmatrix}1200x^2-400y+2&-400x\\-400x&200\end{pmatrix}.\end{aligned}
+$$
+
+At the minimizer the Hessian is $\begin{pmatrix}802&-400\\-400&200\end{pmatrix}$, with determinant 400 and trace 1002. Both eigenvalues are positive but widely separated. In a narrow curved valley, gradient descent must restrict its step in high-curvature directions and may proceed slowly in flat ones. Away from the minimizer, however, the Hessian need not be positive definite. For example, at $(0,1)$ it is $H_F=\operatorname{diag}(-398,200)$, which is indefinite.
+
+<img src="/images/calculus/13_Multivariable_Optimization/rosenbrock-valley.svg" alt="Curved valley of the Rosenbrock function and its global minimizer" width={800} height={480} />
+
+One may instead minimize a quadratic Taylor model at the current point $\mathbf x$. If the Hessian is positive definite, its unique model-minimizing increment is the Newton direction.
+
+$$
+H_f(\mathbf x)\mathbf s=-\nabla f(\mathbf x),\qquad \mathbf x_{k+1}=\mathbf x_k+\mathbf s_k.
+$$
+
+Solve the linear system for the increment. With positive definite $H$ and nonzero gradient, $\nabla f^T\mathbf s=-\mathbf s^TH\mathbf s<0$ gives a descent direction, but the full unit step need not decrease the true objective. A singular or indefinite Hessian may leave the model without a minimizer. Damped steps or regularized Hessians can help, with local convergence requiring further assumptions. Gradient descent uses first-order information and is comparatively simple in high dimensions, whereas Newton’s method pays for second-order information and a linear solve.

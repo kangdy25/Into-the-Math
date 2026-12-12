@@ -1,0 +1,91 @@
+---
+title: "Norms and Unit Vectors"
+date: 2026-12-12
+category: '11. Vectors_and_Space'
+order: 2
+---
+
+# Defining Euclidean length
+
+Because a vector combines direction and magnitude, we need a single real number measuring its size. Repeated applications of the Pythagorean theorem in orthogonal coordinates give the Euclidean norm. For $\mathbf u\in\mathbb R^n$ define
+
+$$
+\|\mathbf u\|=\sqrt{\sum_{i=1}^n u_i^2}.
+$$
+
+In space the projection onto the $xy$-plane has length $\sqrt{u_1^2+u_2^2}$. The perpendicular height $u_3$ then gives the stated formula. Distance between two points is the norm of their displacement.
+
+$$
+d(P,Q)=\|\overrightarrow{PQ}\|=\sqrt{\sum_{i=1}^n(q_i-p_i)^2}.
+$$
+
+# Fundamental norm properties
+
+A norm is nonnegative and vanishes only for the zero vector. Factoring $c^2$ out of the sum of squares gives $\|c\mathbf u\|=|c|\|\mathbf u\|$. The remaining fundamental property is the triangle inequality. To prove it, first establish an auxiliary inequality for real components.
+
+For $\mathbf v\ne\mathbf0$, the expression $\sum_i(u_i-tv_i)^2$ is nonnegative for every real $t$. Substituting $t=(\sum_i u_iv_i)/(\sum_i v_i^2)$ yields the following result. For $\mathbf v=\mathbf0$ both sides vanish. This is the Cauchy–Schwarz inequality, a key tool for the dot product in the next lesson.
+
+$$
+\left|\sum_{i=1}^n u_iv_i\right|\le\|\mathbf u\|\,\|\mathbf v\|.
+$$
+
+Use this inequality to bound the squared norm of a sum.
+
+$$
+\begin{aligned}
+\|\mathbf u+\mathbf v\|^2
+&=\|\mathbf u\|^2+2\sum_i u_iv_i+\|\mathbf v\|^2\\
+&\le(\|\mathbf u\|+\|\mathbf v\|)^2.
+\end{aligned}
+$$
+
+Taking nonnegative square roots proves the triangle inequality. Applying it to $\mathbf u=(\mathbf u-\mathbf v)+\mathbf v$ and then interchanging the vectors gives the reverse triangle inequality.
+
+$$
+\begin{aligned}
+\|\mathbf u+\mathbf v\|&\le\|\mathbf u\|+\|\mathbf v\|,\\
+|\|\mathbf u\|-\|\mathbf v\||&\le\|\mathbf u-\mathbf v\|.
+\end{aligned}
+$$
+
+Equality in the triangle inequality holds when one vector is zero or both point in the same direction. Equality in the auxiliary inequality requires linear dependence, and the upper bound for the sum additionally requires a nonnegative component product sum. These inequalities are used later in proofs about vector limits and arc length.
+
+# Normalization and direction cosines
+
+A vector of length one is a unit vector. Removing the magnitude while retaining the direction of a nonzero vector is called normalization.
+
+$$
+\widehat{\mathbf u}=\frac{\mathbf u}{\|\mathbf u\|},\qquad \|\widehat{\mathbf u}\|=1.
+$$
+
+The zero vector cannot be normalized: division by zero is undefined and no distinguished direction exists. In space the components of a unit vector are cosines of its angles with the positive coordinate axes. This follows by taking the signed component along each axis divided by total length. Thus for direction angles $\alpha,\beta,\gamma\in[0,\pi]$,
+
+$$
+\widehat{\mathbf u}=\langle\cos\alpha,\cos\beta,\cos\gamma\rangle,\qquad \cos^2\alpha+\cos^2\beta+\cos^2\gamma=1.
+$$
+
+# Example: distance and direction in space
+
+Find the distance between $P=(1,-1,2)$ and $Q=(3,2,8)$ and the unit vector pointing from $P$ to $Q$.
+
+$$
+\begin{aligned}
+\mathbf d&=\langle2,3,6\rangle,\\
+\|\mathbf d\|&=\sqrt{4+9+36}=7,\\
+\widehat{\mathbf d}&=\langle2/7,3/7,6/7\rangle.
+\end{aligned}
+$$
+
+<img src="/images/calculus/11_Vectors_and_Space/spatial-norm.svg" alt="Spatial displacement (2,3,6), its xy projection and length 7" width={800} height={480} />
+
+The distance 7 carries the same length unit as the coordinates, whereas the unit vector components are dimensionless ratios of lengths. A displacement of length 14 in that direction is $14\widehat{\mathbf d}=\langle4,6,12\rangle$.
+
+# Other norms and dimension
+
+The Euclidean norm is not the only measure of vector magnitude. For instance $\|\mathbf u\|_1=\sum_i|u_i|$ measures shortest distance on a grid when motion is restricted to coordinate directions. The norm $\|\mathbf u\|_\infty=\max_i|u_i|$ measures maximum component error. Unit vectors depend on the chosen norm. The following bounds ensure that in finite dimension small component errors imply small Euclidean error.
+
+$$
+\|\mathbf u\|_\infty\le\|\mathbf u\|\le\sqrt n\,\|\mathbf u\|_\infty.
+$$
+
+The first bound follows because the sum of squares contains the largest square; the second follows by replacing each square with the largest one. In subsequent lessons a norm without a subscript means the Euclidean norm.

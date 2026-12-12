@@ -1,0 +1,70 @@
+---
+title: "Total Differentiability"
+date: 2026-12-12
+category: '12. Partial_Derivatives'
+order: 7
+---
+
+# A precise definition of first-order approximation
+
+Partial differentiation measures change only along coordinate axes. The central question of multivariable differentiation is whether one linear approximation works for every small increment. A function $f:D\to\mathbb R$ on an open set $D\subseteq\mathbb R^n$ is totally differentiable at $\mathbf a$ if a linear map $A:\mathbb R^n\to\mathbb R$ exists with
+
+$$
+f(\mathbf a+\mathbf h)=f(\mathbf a)+A\mathbf h+R(\mathbf h),\qquad \lim_{\mathbf h\to\mathbf0}\frac{|R(\mathbf h)|}{\|\mathbf h\|}=0.
+$$
+
+The remainder condition is also written $R(\mathbf h)=o(\|\mathbf h\|)$. It is stronger than merely requiring the remainder to vanish: its size relative to the input displacement must vanish as well. The map $A$ is the total or Fréchet derivative. By linearity, $A\mathbf h=\sum_i h_i A\mathbf e_i$.
+
+# Necessary consequences and uniqueness
+
+Substitute $\mathbf h=t\mathbf e_i$, divide by nonzero $t$, and take the limit. The remainder quotient tends to zero. Thus every partial derivative exists and $A\mathbf e_i=\partial_i f(\mathbf a)$. Values on a basis determine a linear map uniquely, so the derivative is unique.
+
+$$
+A\mathbf h=\sum_{i=1}^n\partial_i f(\mathbf a)h_i.
+$$
+
+By the Cauchy–Schwarz inequality there is a finite constant $C$ such that $|A\mathbf h|\le C\|\mathbf h\|$. Hence the absolute change is at most $C\|\mathbf h\|+|R(\mathbf h)|$, which tends to zero. Total differentiability implies continuity and existence of all partials. Even satisfying both necessary conditions does not guarantee differentiability.
+
+# Counterexample: continuous with existing partials
+
+Define the following function off the origin and set its value at the origin to zero.
+
+$$
+f(x,y)=\frac{xy}{\sqrt{x^2+y^2}}.
+$$
+
+Since $2|xy|\le x^2+y^2$, we have $|f(x,y)|\le\sqrt{x^2+y^2}/2$. Thus the function is continuous at the origin. Both axes have value zero, so both partials are zero. The only possible total derivative is the zero map. Yet along $x=y=t$,
+
+$$
+\frac{|f(t,t)|}{\|(t,t)\|}=\frac12\qquad(t\ne0).
+$$
+
+The remainder ratio does not vanish, so total differentiability fails. The horizontal plane fitted to the coordinate tangents does not explain first-order change along the diagonal.
+
+<img src="/images/calculus/12_Partial_Derivatives/nondifferentiable.svg" alt="Surface with zero coordinate slopes but first-order diagonal change at the origin" width={800} height={480} />
+
+# A sufficient condition: continuous partial derivatives
+
+If all first partials exist in an open neighborhood of $\mathbf a$ and are continuous at $\mathbf a$, then $f$ is differentiable there. For the two-variable proof write $\mathbf a=(a,b)$ and $\mathbf h=(h,k)$, and split the change coordinate by coordinate.
+
+$$
+\begin{aligned}\Delta f={}&f(a+h,b+k)-f(a,b+k)\\&+f(a,b+k)-f(a,b).\end{aligned}
+$$
+
+The ordinary mean value theorem on each segment gives $\Delta f=f_x(a+\theta h,b+k)h+f_y(a,b+\eta k)k$ for suitable $\theta,\eta$ between 0 and 1. A term with zero increment is simply zero. Subtracting the candidate linear approximation gives
+
+$$
+\frac{|R(h,k)|}{\sqrt{h^2+k^2}}\le |f_x(a+\theta h,b+k)-f_x(a,b)|+|f_y(a,b+\eta k)-f_y(a,b)|.
+$$
+
+The right-hand side tends to zero by continuity of the partials. For $n$ variables change coordinates one by one, sum the $n$ differences, and apply the same argument. Functions whose first partials are continuous everywhere are called $C^1$ functions, and this class guarantees total differentiability.
+
+# Why the sufficient condition is not necessary
+
+Define $g(x,y)=x^2\sin(1/x)$ for $x\ne0$, and $g(0,y)=0$ otherwise. At the origin $|g(x,y)|\le\|(x,y)\|^2$, so the total derivative is zero. But for $x\ne0$,
+
+$$
+g_x(x,y)=2x\sin(1/x)-\cos(1/x).
+$$
+
+At $x=1/(2\pi n)$ the derivative is $-1$, and at $x=1/((2n+1)\pi)$ it is 1. Both sequences approach zero, so $g_x$ is discontinuous there. Continuous partials are a convenient sufficient condition, not the definition of differentiability itself.

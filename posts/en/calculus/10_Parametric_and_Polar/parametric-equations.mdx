@@ -1,0 +1,64 @@
+---
+title: "Parametric Equations"
+date: 2026-12-12
+category: '10. Parametric_and_Polar'
+order: 1
+---
+
+# Letting two coordinates vary together
+
+A graph $y=f(x)$ assigns one height to each horizontal coordinate. A circle or a loop can have several heights at the same horizontal coordinate. Making both coordinates depend on a third variable describes not only such curves but also the direction and timing of a moving point.
+
+As a parameter $t$ varies in an interval $I$, two real functions $f,g:I\to\mathbb R$ specify a point $P(t)$.
+
+$$
+P(t)=(x(t),y(t))=(f(t),g(t)),\qquad t\in I.
+$$
+
+These are parametric equations, and their set of points is called the trace. A parametrization specifies not only the trace but also which point belongs to each $t$. Continuity of both components means that a small change in the parameter produces a small change in both coordinates. The parameter need not be time; when it is, distinguish units of position from units of time.
+
+# Eliminating the parameter
+
+Elimination yields a relation between $x$ and $y$. Consider the following curve.
+
+$$
+x=t^2,\quad y=t+1,\qquad -2\le t\le 1.
+$$
+
+$$
+x=(y-1)^2,\qquad -1\le y\le 2.
+$$
+
+The second relation is equivalent to the first: substituting $t=y-1$ recovers the original parameter interval. The curve starts at $(4,-1)$, passes through $(0,1)$, and ends at $(1,2)$. Dropping the range condition would give the entire parabola. Elimination must preserve restrictions as well as the equation. When squaring is involved, check the converse implication too.
+
+<img src="/images/calculus/10_Parametric_and_Polar/parametric-parabola.svg" alt="Parametric parabola with direction and endpoints" width={800} height={480} />
+
+# One trace, different motions
+
+A circle of radius $R>0$ has the parametrization
+
+$$
+x=R\cos t,\quad y=R\sin t,\qquad 0\le t\le2\pi.
+$$
+
+The identity $\cos^2t+\sin^2t=1$ gives $x^2+y^2=R^2$. Every point on the circle corresponds to an angle, so the trace is the whole circle. Increasing $t$ gives counterclockwise motion. Replacing $t$ by $-t$ reverses the direction; using $2t$ on the same interval traces the circle twice. The set of positions alone cannot distinguish these motions.
+
+More generally, a continuous bijection $\phi:J\to I$ defines a new parametrization $Q(u)=P(\phi(u))$. An increasing $\phi$ preserves orientation, and a decreasing one reverses it. If $\phi$ is not one-to-one, parts of the trace may be repeated.
+
+<img src="/images/calculus/10_Parametric_and_Polar/circle-orientation.svg" alt="Counterclockwise and clockwise parametrizations of one circle" width={800} height={480} />
+
+# Example: the cycloid of a rolling circle
+
+A wheel of radius $R$ rolls to the right without slipping. Find the trajectory of a marked point initially in contact with the ground. After rotation through $t$ radians the center has moved horizontally by $Rt$ and lies at $(Rt,R)$. The displacement from the center to the mark, initially downward, becomes $(-R\sin t,-R\cos t)$ after clockwise rotation. Adding these positions gives the cycloid.
+
+$$
+x=R(t-\sin t),\qquad y=R(1-\cos t).
+$$
+
+On one revolution, $0\le t\le2\pi$, the starting point is $(0,0)$, the highest point is $(\pi R,2R)$, and the endpoint is $(2\pi R,0)$. Since $x'(t)=R(1-\cos t)$ is nonnegative, the mark never moves horizontally backward. At the instant of contact both coordinate rates vanish. This fact matters when finding tangents in the next section.
+
+<img src="/images/calculus/10_Parametric_and_Polar/cycloid.svg" alt="Cycloid and rolling wheel of radius one" width={800} height={480} />
+
+# Choosing a parametrization
+
+The segment from $A=(a,b)$ to $B=(c,d)$ is described by $P(t)=((1-t)a+tc,(1-t)b+td)$ for $0\le t\le1$. This is linear interpolation in each component; if $A=B$, the curve is constant. The parameter interval distinguishes a segment, a ray, and a line. Choosing a parametrization is not merely rewriting an equation but selecting coordinates suitable for differentiation and integration.

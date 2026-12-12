@@ -1,0 +1,68 @@
+---
+title: "The Second Partial Derivative Test"
+date: 2026-12-12
+category: '13. Multivariable_Optimization'
+order: 3
+---
+
+# Reading a surface through its quadratic term
+
+When the gradient vanishes at a stationary point, the linear approximation alone cannot classify it. We use the quadratic approximation derived in the Hessian section of Chapter 12. Assume $f$ is $C^2$ on an open neighborhood of $\mathbf a=(a,b)$ and $\nabla f(\mathbf a)=0$. Set $A=f_{xx}(\mathbf a)$, $B=f_{xy}(\mathbf a)=f_{yx}(\mathbf a)$, and $C=f_{yy}(\mathbf a)$.
+
+$$
+f(a+h,b+k)-f(a,b)=\frac12(Ah^2+2Bhk+Ck^2)+o(h^2+k^2).
+$$
+
+The remainder divided by $h^2+k^2$ tends to zero as $(h,k)\to(0,0)$. Classification depends on whether the quadratic term has a uniform sign across directions. Define the discriminant by
+
+$$
+D=AC-B^2=f_{xx}f_{yy}-(f_{xy})^2\quad\text{at }\mathbf a.
+$$
+
+# Classification theorem and proof
+
+Under these assumptions, $D>0$ and $A>0$ give a strict local minimum; $D>0$ and $A<0$ give a strict local maximum; $D<0$ gives a saddle point. When $D=0$, the test is inconclusive. If $D>0$, then $AC>B^2\ge0$, so $A$ and $C$ are nonzero and have the same sign.
+
+$$
+Q(h,k)=Ah^2+2Bhk+Ck^2=A\left(h+\frac BA k\right)^2+\frac DA k^2\quad(A\ne0).
+$$
+
+If $D>0$ and $A>0$, then $Q>0$ for every nonzero $(h,k)$. The continuous function $Q$ attains a positive minimum $m$ on the unit circle. Homogeneity gives $Q(h,k)\ge m(h^2+k^2)$; sufficiently near the point, the absolute remainder is smaller than $m(h^2+k^2)/4$, leaving a positive total change. This uniform lower bound is crucial. For $D>0$ and $A<0$, apply the argument to $-f$.
+
+If $D<0$ and $A\ne0$, the quadratic form has values $A$ and $D/A$ at $(1,0)$ and $(-B/A,1)$, hence opposite signs. If $A=0$, then $B\ne0$ and $Q(h,1)=2Bh+C$ takes both signs as $h$ varies. Scaling each fixed direction sufficiently close to zero makes the quadratic term dominate the remainder, proving the saddle classification.
+
+# Example: classifying three stationary points
+
+Consider $f(x,y)=x^4-4x^2+2xy+y^2$. The equation $f_y=0$ yields $y=-x$; substitution into $f_x=0$ gives
+
+$$
+\begin{aligned}f_x&=4x^3-8x+2y,\quad f_y=2x+2y,\\4x^3-10x&=2x(2x^2-5)=0.\end{aligned}
+$$
+
+The candidates are the origin, $(\sqrt{5/2},-\sqrt{5/2})$, and $(-\sqrt{5/2},\sqrt{5/2})$. The second partial derivatives and discriminant are
+
+$$
+A=12x^2-8,\quad B=2,\quad C=2,\qquad D=24x^2-20.
+$$
+
+At the origin $D=-20$, so it is a saddle. At the other two points $A=22$ and $D=40$, giving strict local minima. Completing the squares shows more:
+
+$$
+f(x,y)=(x^2-5/2)^2+(y+x)^2-25/4.
+$$
+
+Both are global minimizers with minimum value $-25/4$. This global conclusion follows from the separate sum-of-squares argument, not from the second derivative test alone. No maximum exists.
+
+<img src="/images/calculus/13_Multivariable_Optimization/quartic-contours.svg" alt="Contours showing the two minima and central saddle of the quartic" width={800} height={480} />
+
+# When the discriminant is zero
+
+The following three functions have both gradient and Hessian equal to zero at the origin.
+
+$$
+f_1=x^4+y^4,\qquad f_2=-x^4-y^4,\qquad f_3=x^4-y^4.
+$$
+
+The first has a strict minimum, the second a strict maximum, and the third a saddle. Identical second-order data can lead to different classifications; $D=0$ must not be interpreted as absence of an extremum. Even if both coordinate curvatures are positive, such as $A=C=1$, taking $B=2$ gives $D=-3$ and negative quadratic change along $(1,-1)$. This is why the mixed partial cannot be ignored.
+
+<img src="/images/calculus/13_Multivariable_Optimization/degenerate-tests.svg" alt="Three quartic surfaces with the same zero Hessian and different classifications" width={800} height={480} />

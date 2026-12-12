@@ -1,0 +1,73 @@
+---
+title: "Curve Sketching"
+date: 2026-12-12
+category: '04. Applications_of_Derivatives'
+order: 8
+---
+
+# Combining calculations into a graph
+
+Curve sketching is not merely differentiation. It combines the domain, symmetry, intercepts, limits at boundaries, and first- and second-derivative information to determine a function's shape logically. Numerical plots are useful checks but do not replace analysis. In particular, plotting software may connect branches across an asymptote or miss extrema in a narrow interval.
+
+A typical sequence is to find the domain and discontinuities, check symmetry and intercepts, and then calculate boundary limits and asymptotes. Use the first derivative for monotonicity and extrema, and the second derivative for bending and inflection points. Finally combine all points and intervals in a single picture.
+
+# Example: a complete analysis of a rational function
+
+Analyze the following real-valued function:
+
+$$
+f(x)=\frac{x^2+1}{x-1}=x+1+\frac{2}{x-1}.
+$$
+
+## Domain and intercepts
+
+The domain consists of all real numbers except $x=1$, where the denominator vanishes. The numerator is always positive, so there is no horizontal-axis intercept. Since $f(0)=-1$, the vertical-axis intercept is $(0,-1)$. Setting $u=x-1$ gives the odd function $f(1+u)-2=u+2/u$, so the graph has point symmetry about $(1,2)$.
+
+## Asymptotes and directions of approach
+
+$$
+\begin{aligned}
+\lim_{x\to1^-}f(x)&=-\infty,\\
+\lim_{x\to1^+}f(x)&=+\infty,\\
+\lim_{x\to\pm\infty}[f(x)-(x+1)]&=0.
+\end{aligned}
+$$
+
+The vertical asymptote is $x=1$ and the slant asymptote is $y=x+1$. The graph lies below the slant asymptote for $x<1$ and above it for $x>1$, as follows from the sign of $2/(x-1)$.
+
+## First derivative and extrema
+
+$$
+f'(x)=1-\frac{2}{(x-1)^2}.
+$$
+
+The solutions of $f'=0$ are $x=1\pm\sqrt2$. Write $p=1-\sqrt2$ and $q=1+\sqrt2$.
+
+| Interval | First derivative | Behavior |
+|---|---|---|
+| $(-\infty,p)$ | $+$ | Increasing |
+| $(p,1)$ | $-$ | Decreasing |
+| $(1,q)$ | $-$ | Decreasing |
+| $(q,\infty)$ | $+$ | Increasing |
+
+The local maximum is $f(p)=2-2\sqrt2$ and the local minimum is $f(q)=2+2\sqrt2$. Since $x=1$ is outside the domain, it is not an extremum candidate. Each extremum is absolute on its own branch, but the full function is unbounded above and below.
+
+## Second derivative and bending
+
+$$
+f''(x)=\frac{4}{(x-1)^3}.
+$$
+
+The left branch is concave because the second derivative is negative; the right branch is convex because it is positive. The sign changes across $x=1$, but the function is undefined there, so there is no inflection point.
+
+<img src="/images/calculus/04_Applications_of_Derivatives/curve-sketching.svg" alt="The two branches of the rational function, its vertical and slant asymptotes, two extrema, and vertical-axis intercept" width={800} height={480} />
+
+# Recovering the range from the graph
+
+The continuous left branch tends to negative infinity at both ends and attains its maximum $2-2\sqrt2$. By the intermediate value theorem it takes every smaller real value. The right branch tends to positive infinity at both ends and attains its minimum $2+2\sqrt2$, taking every larger value. Hence the range is
+
+$$
+(-\infty,2-2\sqrt2]\cup[2+2\sqrt2,\infty).
+$$
+
+There is a band of unattained outputs between the branches. We can check this graph-based conclusion algebraically. Rearranging $y(x-1)=x^2+1$ gives $x^2-yx+(y+1)=0$. Real solutions require the discriminant $y^2-4y-4$ to be nonnegative, producing the same range. The equation cannot have $x=1$ as a root, so no extraneous solution is introduced.

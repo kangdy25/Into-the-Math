@@ -1,0 +1,72 @@
+---
+title: "Line Integrals"
+date: 2026-12-12
+category: '15. Vector_Calculus'
+order: 2
+---
+
+# Two ways to accumulate along a curve
+
+To compute the mass of a curved wire, multiply each length element by its linear density and sum. To compute work by a force field along a path, accumulate the component of force along the direction of motion. Both integrals are along curves, but orientation plays a different role in each.
+
+Consider a piecewise $C^1$ parameterized curve $\mathbf r:[a,b]\to\mathbb R^n$. Assume each smooth piece is regular, allowing zero speed at finitely many endpoints. Here $C$ denotes the traversed path, including repeated traversals. Let $f$ and $\mathbf F$ be continuous along it.
+
+
+$$
+\int_C f\,ds=\int_a^b f(\mathbf r(t))\|\mathbf r\,\!\prime(t)\|\,dt.
+$$
+
+
+This is the scalar line integral. Form sums of sample densities times subarc lengths $\Delta s_i$. Since $s(t)=\int_a^t\|\mathbf r\,\!\prime(u)\|du$, the mean value theorem expresses each subarc length as speed at an intermediate point times the time increment. Uniform continuity controls the difference between sample points, and the sums converge to the integral above. Setting $f=1$ gives curve length.
+
+The vector line integral is the limit of sums of dot products of field values with displacements.
+
+
+$$
+\int_C\mathbf F\cdot d\mathbf r=\lim_{\|\mathcal P\|\to0}\sum_i\mathbf F(\mathbf r(t_i^*))\cdot(\mathbf r(t_i)-\mathbf r(t_{i-1}))=\int_a^b\mathbf F(\mathbf r(t))\cdot\mathbf r\,\!\prime(t)\,dt.
+$$
+
+
+For the final equality, express each displacement as $\int_{t_{i-1}}^{t_i}\mathbf r\,\!\prime(t)dt$. Replacing each sample by the actual $\mathbf F(\mathbf r(t))$ incurs error bounded by the maximum field variation times the total curve length, which tends to zero by uniform continuity. In the plane the notation is $P\,dx+Q\,dy$; in space add $R\,dz$. At regular points $\mathbf T=\mathbf r\,\!\prime/\|\mathbf r\,\!\prime\|$, so the integral is the scalar line integral of the tangential component $\mathbf F\cdot\mathbf T$.
+
+<img src="/images/calculus/15_Vector_Calculus/tangent-work.svg" alt="Displacement, tangent, and tangential force along a curve" width={800} height={480} />
+
+# Reparameterization and orientation
+
+An increasing $C^1$ diffeomorphism of parameters preserves both integrals by the chain rule and substitution. A decreasing reparameterization reverses orientation. Because speed contains an absolute value, scalar integrals remain unchanged, but vector integrals change sign. Traversing the same circle twice doubles both integrals. The point set alone does not determine traversal multiplicity.
+
+<Callout title="Orientation in the two line integrals" type="important">
+
+If $-C$ denotes the reversed path, the following relations hold.
+
+</Callout>
+
+
+$$
+\int_{-C}f\,ds=\int_C f\,ds,\qquad \int_{-C}\mathbf F\cdot d\mathbf r=-\int_C\mathbf F\cdot d\mathbf r.
+$$
+
+
+# Example: mass and work along a circular arc
+
+Parameterize the first-quadrant arc of radius 2 by $\mathbf r(t)=(2\cos t,2\sin t)$, $0\le t\le\pi/2$. Let the linear density be $f(x,y)=1+x$ kg/m (coordinate values in m) and the force be $\mathbf F=(-y,x)$ N. Speed is 2 and the dot product is 4.
+
+
+$$
+\begin{aligned}M&=\int_0^{\pi/2}2(1+2\cos t)\,dt=\pi+4\ \mathrm{kg},\\W&=\int_0^{\pi/2}4\,dt=2\pi\ \mathrm{J}.\end{aligned}
+$$
+
+
+Reversing the path leaves mass unchanged but gives work $-2\pi$ J. A force component perpendicular to motion does no work.
+
+# Flux across a planar path
+
+For an oriented plane curve define the right unit normal $\mathbf n=(y\,\!\prime,-x\,\!\prime)/\|\mathbf r\,\!\prime\|$. For a velocity field $\mathbf F=(P,Q)$, signed flux accumulates the normal component of velocity.
+
+
+$$
+\int_C\mathbf F\cdot\mathbf n\,ds=\int_C P\,dy-Q\,dx.
+$$
+
+
+On a counterclockwise simple closed curve the right normal points outward. On the counterclockwise unit circle the outward flux of $\mathbf F=(x,y)$ is $\int_0^{2\pi}1\,dt=2\pi$ and circulation is zero. For $(-y,x)$ the outward flux is zero and circulation is $2\pi$. This distinction motivates the two forms of Green's theorem.

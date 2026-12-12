@@ -1,0 +1,82 @@
+---
+title: "Substitution"
+date: 2026-12-12
+category: '06. Integration_Techniques'
+order: 1
+---
+
+# Reversing the chain rule
+
+The fundamental theorem of calculus allows us to evaluate a definite integral once an antiderivative is known. However, the basic integration formulas do not immediately identify antiderivatives of composite expressions. Integration by substitution simplifies a composition by choosing its inner function as a new variable. It reverses the chain rule rather than merely renaming symbols inside an integral.
+
+For example, multiplying $\cos(x^2)$ by $2x$ introduces the rate of change of the inner function $x^2$. Reading these factors together identifies $\sin(x^2)$ as an antiderivative.
+
+# The substitution formula and its proof
+
+<Callout title="Substitution theorem" type="default">
+
+Suppose $g$ is differentiable on an interval $I$ and $f$ is continuous on an interval $J$ containing $g(I)$. Choose an antiderivative $F$ of $f$ on $J$. Then
+
+$$
+\int f(g(x))g'(x)\,dx=F(g(x))+C.
+$$
+
+</Callout>
+
+The proof is immediate from the chain rule. Differentiating $F(g(x))$ gives $F'(g(x))g'(x)=f(g(x))g'(x)$. Any two antiderivatives on a connected interval differ by a constant.
+
+The differential notation $u=g(x)$, $du=g'(x)\,dx$ expresses the same theorem as an integral $\int f(u)\,du$. It abbreviates the chain rule; the theorem remains valid even at points where $g'(x)=0$. Dividing separately to write $dx=du/g'(x)$, however, is only legitimate where the denominator is nonzero.
+
+## Example: locating the inner derivative
+
+In $\int x(1+x^2)^4\,dx$, set $u=1+x^2$, so $du=2x\,dx$. Replace the factor $x\,dx$ by $du/2$.
+
+$$
+\begin{aligned}\int x(1+x^2)^4\,dx&=\frac12\int u^4\,du\\&=\frac{u^5}{10}+C\\&=\frac{(1+x^2)^5}{10}+C.\end{aligned}
+$$
+
+Differentiating the result gives $5(1+x^2)^4\cdot2x/10$, which is the original integrand. Differentiation provides a direct check on a substitution. In contrast, $\int (1+x^2)^4\,dx$ lacks the necessary factor $x$. The same substitution cannot be applied mechanically; polynomial expansion is simpler.
+
+# Definite integrals and transformed endpoints
+
+If $g$ is continuously differentiable on $[a,b]$ and $f$ is continuous on an interval containing $g([a,b])$, then
+
+$$
+\int_a^b f(g(x))g'(x)\,dx=\int_{g(a)}^{g(b)} f(u)\,du.
+$$
+
+By the fundamental theorem, both sides equal $F(g(b))-F(g(a))$. This form requires neither monotonicity nor injectivity of $g$: the sign of $g'$ accounts for the direction of traversal.
+
+## Example: a decreasing substitution
+
+Evaluate $\int_0^1 2x e^{1-x^2}\,dx$. Let $u=1-x^2$, so $du=-2x\,dx$. At $x=0$, $u=1$, and at $x=1$, $u=0$.
+
+$$
+\int_0^1 2x e^{1-x^2}\,dx=-\int_1^0 e^u\,du=\int_0^1 e^u\,du=e-1.
+$$
+
+<img src="/images/calculus/06_Integration_Techniques/substitution-orientation.svg" alt="Increasing x and decreasing u under the substitution u=1−x²" width={800} height={480} />
+
+Once the limits have been transformed, there is no need to return to the original variable. Retaining the old limits of $x$ while integrating with respect to $u$ incorrectly mixes coordinate systems.
+
+## A non-injective substitution
+
+The map $g(x)=x^2$ is not injective on $[-1,1]$, yet it satisfies the theorem's hypotheses.
+
+$$
+\int_{-1}^1 2x e^{x^2}\,dx=\int_1^1 e^u\,du=0.
+$$
+
+On the left half, $u$ decreases from 1 to 0; on the right half, it increases from 0 to 1. The contributions cancel. This cancellation must not be used unchanged when computing geometric area or an integral of an absolute value.
+
+# Logarithmic substitutions and domains
+
+On a connected interval where $g$ never vanishes, $\int g'(x)/g(x)\,dx=\ln|g(x)|+C$. For example, with $g(x)=x^2-4$,
+
+$$
+\int\frac{x}{x^2-4}\,dx=\frac12\ln|x^2-4|+C.
+$$
+
+The domain has three connected components: $(-\infty,-2)$, $(-2,2)$, and $(2,\infty)$. An independent integration constant may be chosen on each. A definite integral crossing a singularity requires the separate treatment of improper integration.
+
+Substitution simplifies expressions but does not solve every integral. Look for an inner function together with its rate of change, express the entire integral in the new variable, and check the resulting antiderivative or endpoint values.

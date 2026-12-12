@@ -1,0 +1,86 @@
+---
+title: "Arc Length of Parametric Curves"
+date: 2026-12-12
+category: '10. Parametric_and_Polar'
+order: 3
+---
+
+# Polygonal approximation and distance traveled
+
+On a line the distance between two points is the absolute coordinate difference. In the plane both coordinates may vary simultaneously. To define the length of $P(t)=(x(t),y(t))$, $a\le t\le b$, take a partition $a=t_0<t_1<\cdots<t_n=b$ and connect successive points by segments. The polygonal length is
+
+$$
+S=\sum_{i=1}^{n}\sqrt{(x(t_i)-x(t_{i-1}))^2+(y(t_i)-y(t_{i-1}))^2}.
+$$
+
+Arc length is defined as the supremum of $S$ over all finite partitions. By the triangle inequality, inserting a point cannot decrease the polygonal length. A curve with finite supremum is called rectifiable. Continuity alone does not guarantee finite length.
+
+# Length theorem and proof
+
+Suppose both components are continuously differentiable on the closed interval, using one-sided derivatives at the endpoints. Write $v(t)=(x'(t),y'(t))$ and $\|v(t)\|=\sqrt{x'(t)^2+y'(t)^2}$.
+
+<Callout title="Length of a parametric curve" type="default">
+
+$$
+L=\int_a^b\|v(t)\|\,dt=\int_a^b\sqrt{x'(t)^2+y'(t)^2}\,dt.
+$$
+
+</Callout>
+
+The fundamental theorem applied componentwise expresses $P(t_i)-P(t_{i-1})$ as the componentwise integral of $v$. Applying the triangle inequality to Riemann sums and taking the limit gives
+
+$$
+\|P(t_i)-P(t_{i-1})\|\le\int_{t_{i-1}}^{t_i}\|v(t)\|\,dt.
+$$
+
+Thus every polygonal length is bounded above by the integral. Conversely, uniform continuity of $v$ on the closed interval means that for any $\varepsilon>0$, sufficiently small mesh ensures $\|v(t)-v(\xi_i)\|<\varepsilon$ on each subinterval for any sample point $\xi_i$. Writing $\Delta t_i=t_i-t_{i-1}$, we have
+
+$$
+\|P(t_i)-P(t_{i-1})-v(\xi_i)\Delta t_i\|\le\varepsilon\Delta t_i.
+$$
+
+The reverse triangle inequality bounds the difference between each segment length and $\|v(\xi_i)\|\Delta t_i$ by $\varepsilon\Delta t_i$. Summation bounds the error by $\varepsilon(b-a)$, so the polygonal lengths converge to the Riemann integral. Together with the upper bound, this establishes equality of the supremum and the integral. The proof allows simultaneous zeros of $x'$ and $y'$. For a continuous curve that is continuously differentiable on finitely many pieces, add the lengths of the pieces.
+
+# Example: traversing a circle and reparametrization
+
+Let $x=R\cos(kt)$, $y=R\sin(kt)$, $0\le t\le2\pi$, with $R>0$ and nonzero integer $k$.
+
+$$
+\|v(t)\|=R|k|,\qquad L=2\pi R|k|.
+$$
+
+The trace is identical for all such $k$, but distance traveled is proportional to the number of circuits. To obtain the geometric circumference, traverse the circle once. If a differentiable monotone bijection $t=\phi(u)$ has a continuous derivative and covers the whole interval once, the new speed is $\|v(\phi(u))\||\phi'(u)|$. Substitution shows that length is unchanged whether the map is increasing or decreasing. This invariance does not extend directly to a noninjective reparametrization.
+
+# Example: one arch of a cycloid
+
+Apply the length formula to the cycloid of radius $R$ introduced earlier.
+
+$$
+\begin{aligned}
+\|v(t)\|&=R\sqrt{(1-\cos t)^2+\sin^2t}\\
+&=2R|\sin(t/2)|,\\
+L&=\int_0^{2\pi}2R\sin(t/2)\,dt=8R.
+\end{aligned}
+$$
+
+On one arch, $\sin(t/2)\ge0$, so the absolute value can be removed. The integral remains valid even though speed vanishes at both endpoints. The horizontal displacement is $2\pi R$, smaller than the distance $8R$.
+
+<img src="/images/calculus/10_Parametric_and_Polar/arc-polygons.svg" alt="Four-segment and sixteen-segment polygonal approximations to a cycloid" width={800} height={480} />
+
+# Example: an elementary speed integral
+
+Find the length of $x=t^2$, $y=2t^3/3$, $0\le t\le2$. Since $t$ is nonnegative,
+
+$$
+\begin{aligned}
+L&=\int_0^2\sqrt{4t^2+4t^4}\,dt\\
+&=\int_0^2 2t\sqrt{1+t^2}\,dt\\
+&=\frac23(5\sqrt5-1).
+\end{aligned}
+$$
+
+This uses substitution $u=1+t^2$. If negative $t$ were included, the speed would contain $|t|$, requiring a split of the interval.
+
+# Graphs and the arc length parameter
+
+Setting $P(t)=(t,f(t))$ recovers the graph length formula of Chapter 07, $\int_a^b\sqrt{1+f'(t)^2}\,dt$. The accumulated length $s(t)=\int_a^t\|v(u)\|\,du$ satisfies $s'=\|v\|$ by the fundamental theorem. If speed is positive everywhere, $s$ is strictly increasing and has an inverse $t=t(s)$. The chain rule gives unit speed for $P(t(s))$. This arc length parametrization is useful for defining curvature in the next chapter. At zero speed, inverse differentiation cannot be applied automatically.

@@ -1,0 +1,104 @@
+---
+title: "Basic Integration Formulas"
+date: 2026-12-12
+category: '05. Integration'
+order: 3
+---
+
+# Obtaining integration formulas from derivative formulas
+
+Basic integration formulas are obtained by reading the derivative formulas established in Chapter 03 in reverse. An indefinite integral represents all antiderivatives of its integrand, so each formula requires a constant of integration $C$. Interpret the following identities on a single interval where both the integrand and the antiderivative are defined.
+
+## Linearity
+
+If $F'=f$, $G'=g$, and $\alpha,\beta$ are real constants, linearity of differentiation gives $(\alpha F+\beta G)'=\alpha f+\beta g$. Hence
+
+$$
+\int (\alpha f(x)+\beta g(x))\,dx=\alpha F(x)+\beta G(x)+C.
+$$
+
+Constants arising from individual terms can be combined into one final constant. No analogous termwise rule holds for products or quotients. For example, $\int x^2\,dx=x^3/3+C$, but squaring the antiderivative $x^2/2$ of $x$ produces $x^4/4$, which is not an antiderivative of $x^2$.
+
+# Powers and logarithms
+
+For a real number $p\ne-1$, the power rule on $x>0$ gives
+
+$$
+\frac{d}{dx}\left(\frac{x^{p+1}}{p+1}\right)=x^p.
+$$
+
+Therefore
+
+$$
+\int x^p\,dx=\frac{x^{p+1}}{p+1}+C,\qquad p\ne-1.
+$$
+
+For integer exponents this formula also applies on other intervals where both functions are defined and differentiable. Negative integer powers exclude zero. General real powers are interpreted with a positive base. When $p=-1$, the denominator vanishes, so a separate formula is needed:
+
+$$
+\int\frac{1}{x}\,dx=\ln|x|+C,\qquad x\ne0.
+$$
+
+On $x<0$ the chain rule gives $(\ln(-x))'=(-1)/(-x)=1/x$, so the absolute-value expression works on both intervals. The integration constants, however, are independent on the two intervals.
+
+## Example: Simplifying the terms
+
+Integrate $(3x^4-2\sqrt{x}+5)/x$ on $x>0$. First divide term by term to obtain $3x^3-2x^{-1/2}+5/x$, then apply the power and logarithm formulas:
+
+$$
+\int\frac{3x^4-2\sqrt{x}+5}{x}\,dx
+=\frac34x^4-4\sqrt{x}+5\ln x+C.
+$$
+
+Differentiation yields $3x^3-2/\sqrt{x}+5/x$, the original integrand. Simplifying before integrating helps identify the appropriate rules.
+
+# Exponential and trigonometric functions
+
+The derivative of $e^x$ is itself. For a general base $a>0$, $a\ne1$, we have $(a^x)'=a^x\ln a$, so
+
+$$
+\begin{aligned}
+\int e^x\,dx&=e^x+C,\\
+\int a^x\,dx&=\frac{a^x}{\ln a}+C.
+\end{aligned}
+$$
+
+If $a=1$, the integrand is the constant 1 and the result is $x+C$. With angles in radians, the trigonometric formulas are
+
+$$
+\begin{aligned}
+\int\sin x\,dx&=-\cos x+C,\\
+\int\cos x\,dx&=\sin x+C,\\
+\int\sec^2 x\,dx&=\tan x+C,\\
+\int\csc^2 x\,dx&=-\cot x+C,\\
+\int\sec x\tan x\,dx&=\sec x+C,\\
+\int\csc x\cot x\,dx&=-\csc x+C.
+\end{aligned}
+$$
+
+Use secant and tangent on intervals excluding zeros of $\cos x$, and cosecant and cotangent on intervals excluding zeros of $\sin x$. The derivatives of inverse trigonometric functions also give
+
+$$
+\begin{aligned}
+\int\frac{dx}{1+x^2}&=\arctan x+C,\\
+\int\frac{dx}{\sqrt{1-x^2}}&=\arcsin x+C.
+\end{aligned}
+$$
+
+The first holds on the entire real line and the second on $-1<x<1$.
+
+# Linear inner functions
+
+If $F'=f$ and $k\ne0$, the chain rule shows that differentiating $F(kx+b)/k$ gives $f(kx+b)$. Thus
+
+$$
+\int f(kx+b)\,dx=\frac{F(kx+b)}{k}+C.
+$$
+
+This is a special case of substitution, developed in the next chapter. For example,
+
+$$
+\int(4e^{2x}-3\sin(3x))\,dx=2e^{2x}+\cos(3x)+C.
+$$
+
+Differentiating the exponential introduces a factor of 2, and differentiating the cosine introduces a factor of $-3$, recovering the given integrand exactly. When the inner function is nonlinear, such as $x^2$, simply dividing by its derivative does not generally work. Always verify integration formulas by differentiation.

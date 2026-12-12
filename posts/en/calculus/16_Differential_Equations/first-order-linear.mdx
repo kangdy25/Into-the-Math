@@ -1,0 +1,90 @@
+---
+title: "First-Order Linear Differential Equations"
+date: 2026-12-12
+category: '16. Differential_Equations'
+order: 5
+---
+
+# Turning a linear equation into a product derivative
+
+A first-order linear differential equation generally has the form $a(t)y'+b(t)y=c(t)$. Dividing on an interval where $a(t)$ is nonzero gives standard form. Assume throughout that $p,q$ are continuous on an open interval $I$.
+
+
+$$
+y^{\prime}+p(t)y=q(t).
+$$
+
+
+Unlike a separable equation, its right-hand side may mix $y$ and $t$ in a nonseparable way. The product rule, however, can turn the left-hand side into a single derivative. Multiply by a positive function $\mu(t)$ and require
+
+
+$$
+(\mu y)^{\prime}=\mu y^{\prime}+\mu^{\prime} y=\mu(y^{\prime}+py).
+$$
+
+
+The required condition is $\mu'=p\mu$. Choosing $t_0\in I$, define the following integrating factor, which satisfies that condition and equals 1 at the initial point.
+
+
+$$
+\mu(t)=\exp\left(\int_{t_0}^t p(s)\,ds\right).
+$$
+
+
+This function is positive everywhere, so multiplication discards no solutions. Integration yields the solution formula for the initial value problem.
+
+
+$$
+y(t)=\frac{1}{\mu(t)}\left[y_0+\int_{t_0}^t\mu(s)q(s)\,ds\right].
+$$
+
+
+The integral of a continuous integrand is defined and differentiable throughout $I$. In fact, differentiation of $\mu y$ gives $\mu q$, verifying the equation. For the difference $u$ of two solutions, $(\mu u)'=0$, and equal initial data give $u(t_0)=0$. Hence their difference is zero. This directly proves that a linear initial value problem with continuous coefficients has a unique solution throughout $I$. Without initial data, replace $y_0$ by an arbitrary constant.
+
+# Example: time-dependent input
+
+Solve $y'+2y=t$, $y(0)=1$. The integrating factor is $e^{2t}$; integrate $te^{2t}$ by parts.
+
+
+$$
+\begin{aligned}(e^{2t}y)^{\prime}&=te^{2t},\\e^{2t}y&=e^{2t}\left(\frac{t}{2}-\frac14\right)+C,\\y&=\frac t2-\frac14+Ce^{-2t}.\end{aligned}
+$$
+
+
+The initial data determine $C=5/4$. In the result, $y'=1/2-(5/2)e^{-2t}$ and $2y=t-1/2+(5/2)e^{-2t}$, whose sum is $t$. The straight-line component is a particular nonhomogeneous solution; the exponential component is homogeneous. The latter, which carries the effect of the initial condition, decays as the solution approaches the line.
+
+<img src="/images/calculus/16_Differential_Equations/linear-transient.svg" alt="Particular solution for a time-dependent input and transient component" width={800} height={480} />
+
+# Points where the leading coefficient vanishes
+
+Consider $t y'+2y=t^2$, $y(1)=1$. On $t>0$ its standard form is $y'+(2/t)y=t$, with integrating factor $t^2$. The same factor works on $t<0$, but the two intervals must be treated separately.
+
+
+$$
+(t^2y)^{\prime}=t^3,\qquad y=\frac{t^2}4+\frac{3}{4t^2}.
+$$
+
+
+This solution diverges as $t$ approaches zero, so the maximal interval containing the initial point 1 is $(0,\infty)$. The original equation at $t=0$ imposes the algebraic condition $2y(0)=0$. The function $y=t^2/4$ is a global solution of the original equation, so a singular point of standard form need not prevent every solution from extending. The standard-form existence and uniqueness result cannot simply be applied where the leading coefficient vanishes.
+
+# Application: mixing in a tank
+
+A constant-volume 100 L tank receives solution of concentration 0.2 kg/L at 5 L/min, and well-mixed solution leaves at the same rate. Write $M(t)$ kg for the solute mass. The input rate is 1 kg/min and the output rate is $5M/100=M/20$ kg/min. For an initial mass of 0 kg,
+
+
+$$
+M^{\prime}+\frac1{20}M=1,\qquad M(0)=0.
+$$
+
+
+The integrating factor is $e^{t/20}$. Integration gives
+
+
+$$
+M(t)=20(1-e^{-t/20})\ \mathrm{kg}.
+$$
+
+
+<img src="/images/calculus/16_Differential_Equations/mixing-tank.svg" alt="Solute mass approaching 20 kg in the mixing tank" width={800} height={480} />
+
+After 20 minutes the mass is about 12.64 kg; in the long run it approaches 20 kg, where the tank concentration equals the input concentration. In general, $y'+ay=b$ with $a>0$ has an exponential transient approaching the equilibrium $b/a$. The units of $a$ are inverse time, and the time constant $1/a$ is the time for the initial deviation to shrink to $1/e$ of its value. If mixing is not uniform or volume changes, the output rate must be modeled anew.

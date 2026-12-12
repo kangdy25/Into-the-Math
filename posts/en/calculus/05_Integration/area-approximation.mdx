@@ -1,0 +1,80 @@
+---
+title: "Approximating Area"
+date: 2026-12-12
+category: '05. Integration'
+order: 4
+---
+
+# Dividing a curved region into rectangles
+
+Suppose $y=f(x)$ is continuous and nonnegative on a closed interval $[a,b]$. Unlike a rectangle or triangle, the region under this curve generally has no simple geometric area formula. The method of area approximation divides the region into thin vertical strips and approximates each strip by a rectangle.
+
+Divide the interval into $n$ pieces of equal width. The division points and width are
+
+$$
+\Delta x=\frac{b-a}{n},\qquad x_i=a+i\Delta x\quad(0\le i\le n).
+$$
+
+Selecting the height at the left endpoint, right endpoint, or midpoint gives three sums:
+
+$$
+\begin{aligned}
+L_n&=\sum_{i=1}^n f(x_{i-1})\Delta x,\\
+R_n&=\sum_{i=1}^n f(x_i)\Delta x,\\
+M_n&=\sum_{i=1}^n f\left(\frac{x_{i-1}+x_i}{2}\right)\Delta x.
+\end{aligned}
+$$
+
+The symbol $\sum$ instructs us to add the terms over the indicated index. Subtracting the left sum from the right sum cancels the intermediate terms:
+
+$$
+R_n-L_n=\Delta x\,[f(b)-f(a)].
+$$
+
+This identity holds even without an increasing-function hypothesis. However, the two sums are guaranteed to bracket the actual area when the function is monotone. For example, a function with a high peak in the interior of a strip cannot be bounded above using only its endpoint heights.
+
+# Example: Area under a parabola
+
+Consider $f(x)=x^2$ on $[0,1]$. The width is $1/n$ and the right endpoint is $i/n$. Hence
+
+$$
+R_n=\frac{1}{n^3}\sum_{i=1}^n i^2.
+$$
+
+The sum-of-squares formula follows by summing $(i+1)^3-i^3=3i^2+3i+1$ and using $\sum i=n(n+1)/2$. Applying it gives
+
+$$
+\begin{aligned}
+R_n&=\frac{n(n+1)(2n+1)}{6n^3}\\
+&=\frac13+\frac{1}{2n}+\frac{1}{6n^2},\\
+L_n&=\frac13-\frac{1}{2n}+\frac{1}{6n^2}.
+\end{aligned}
+$$
+
+For the midpoint sum, each term is $(i-1/2)^2/n^3$. Expanding the square and summing gives
+
+$$
+M_n=\frac13-\frac{1}{12n^2}.
+$$
+
+| Subdivisions | Left sum | Right sum | Midpoint sum |
+|---:|---:|---:|---:|
+| 4 | 0.218750 | 0.468750 | 0.328125 |
+| 10 | 0.285000 | 0.385000 | 0.332500 |
+| 100 | 0.328350 | 0.338350 | 0.333325 |
+
+<img src="/images/calculus/05_Integration/area-approximation.svg" alt="Four left, right, and midpoint rectangles for x² compared" width={800} height={480} />
+
+Because the function increases, the region lies between the lower and upper rectangles. Both sums converge to $1/3$. The Squeeze Theorem therefore gives an area of $1/3$. This value was obtained from finite sums, not from a previously established integration formula.
+
+# Controlling the error
+
+In the preceding example, the difference between $L_n$ and $R_n$ is $1/n$. The error in either approximation is therefore at most $1/n$. To guarantee an error strictly below 0.001 using only this bound, it is sufficient to take $n>1000$. The midpoint error in this example is $1/(12n^2)$, but such accuracy is not automatic for every function.
+
+More generally, suppose $f$ is continuous on $[a,b]$, differentiable in the interior, and satisfies $|f'(x)|\le K$. By the Mean Value Theorem, the difference between the maximum and minimum on a strip of width $\Delta x$ is at most $K\Delta x$. Adding the differences in the areas of the upper and lower rectangles gives
+
+$$
+U_n-L_n^{\mathrm{low}}\le K\frac{(b-a)^2}{n}.
+$$
+
+Here $U_n$ uses the maximum on each strip and $L_n^{\mathrm{low}}$ uses the minimum. The bound tends to zero, so sufficiently many thin strips make the gap between upper and lower approximations arbitrarily small. For continuous functions that need not be differentiable, a similar conclusion follows from uniform continuity. The next section generalizes this reasoning.

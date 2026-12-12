@@ -1,0 +1,88 @@
+---
+title: "Disk and Washer Methods"
+date: 2026-12-12
+category: '07. Applications_of_Integration'
+order: 3
+---
+
+# Slicing perpendicular to the axis of rotation
+
+Rotating a plane region through a full turn around a line produces a solid of revolution. A section perpendicular to the axis of rotation often forms a disk or a washer, a disk with a central hole. Both methods in this section follow from the volume formula based on sectional areas.
+
+A radius is a distance to the rotation axis, not a coordinate value itself. Special care is needed when the axis does not pass through the origin or when a graph lies below the axis.
+
+# Derivation of the disk method
+
+Rotate the region between a continuous function $f(x)\ge0$ and the horizontal axis over $a\le x\le b$ about that axis. At each fixed $x$, the vertical segment has length $f(x)$ and one endpoint on the axis. Rotation sweeps out a full disk of radius $f(x)$. Its sectional area is $\pi f(x)^2$, so cross-sectional integration gives
+
+$$
+V=\pi\int_a^b f(x)^2\,dx.
+$$
+
+If the region is between a function below the axis and the axis, the radius is $|f(x)|$. Squaring gives the same integral expression, but the disk radius is never negative.
+
+## Example: volume of a paraboloid
+
+Rotate the region between $y=\sqrt x$ and the horizontal axis on $0\le x\le4$ about that axis. A section is a disk of radius $\sqrt x$, giving
+
+$$
+V=\pi\int_0^4 x\,dx=8\pi.
+$$
+
+The final section has area $4\pi$, and the axial length is 4. The area grows linearly from 0 to $4\pi$, so the average sectional area $2\pi$ times length 4 also gives $8\pi$.
+
+# Washers and the inner radius
+
+Suppose $0\le g(x)\le f(x)$ and the region between them is rotated about the horizontal axis. The vertical segment is separated from the axis and does not fill radii smaller than $g(x)$. The sectional area is the outer disk area minus the inner disk area.
+
+<Callout title="Washer method" type="default">
+
+$$
+V=\pi\int_a^b [R(x)^2-r(x)^2]\,dx,\qquad R(x)\ge r(x)\ge0.
+$$
+
+</Callout>
+
+Here $R$ is the outer radius and $r$ the inner radius. The expression $\pi(R-r)^2$ is incorrect: rings of the same radial thickness have larger areas farther from the axis. The disk method is the special case $r=0$.
+
+<img src="/images/calculus/07_Applications_of_Integration/washer-section.svg" alt="Solid formed by rotating the region between y=x and y=x² about the x-axis, with a washer section" width={800} height={480} />
+
+## Example: a solid with a central cavity
+
+Rotate the region $x^2\le y\le x$ for $0\le x\le1$ about the horizontal axis. The radii are $R(x)=x$ and $r(x)=x^2$.
+
+$$
+V=\pi\int_0^1(x^2-x^4)\,dx=\pi\left(\frac13-\frac15\right)=\frac{2\pi}{15}.
+$$
+
+If the same region is rotated about $y=-1$, both boundaries lie above the axis and the radii are $R=x+1$ and $r=x^2+1$. Moving the axis leaves the area of the generating region unchanged but changes the radii and the resulting volume.
+
+$$
+V=\pi\int_0^1[(x+1)^2-(x^2+1)^2]\,dx=\frac{7\pi}{15}.
+$$
+
+# Regions crossing the axis
+
+When a vertical segment $g(x)\le y\le f(x)$ rotates around the horizontal line $y=c$, the outer radius is the greater of the distances from the two endpoints to the axis. The inner radius is the minimum distance from the entire segment to the axis.
+
+$$
+\begin{aligned}R(x)&=\max(|f(x)-c|,|g(x)-c|),\\r(x)&=\begin{cases}0,&g(x)\le c\le f(x),\\\min(|f(x)-c|,|g(x)-c|),&\text{otherwise}.\end{cases}\end{aligned}
+$$
+
+For example, rotate the rectangle $-1\le y\le2$ for $x\in[0,2]$ about the horizontal axis. The result is a cylinder of radius 2. The region swept by the negative part of the segment is already covered by the positive part and must not be counted twice.
+
+$$
+V=\pi\int_0^2 2^2\,dx=8\pi.
+$$
+
+<img src="/images/calculus/07_Applications_of_Integration/axis-crossing.svg" alt="Segment crossing the rotation axis and its disk of radius 2" width={800} height={480} />
+
+# Rotation about a vertical axis
+
+If the axis is the vertical line $x=c$, disks and washers use horizontal sections and integrate with respect to $y$. For instance, rotating the triangle $0\le x\le2$, $0\le y\le x$ about the vertical axis gives the horizontal segment $y\le x\le2$. The outer radius is 2 and the inner radius is $y$.
+
+$$
+V=\pi\int_0^2(4-y^2)\,dy=\frac{16\pi}{3}.
+$$
+
+Disks and washers share the principle of slicing perpendicular to the axis. If a section consists of several disjoint segments, one must take the union of their radial intervals after rotation to avoid overlap. The next section develops cylindrical shells, which slice parallel to the axis instead.

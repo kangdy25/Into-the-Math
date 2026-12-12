@@ -1,0 +1,82 @@
+---
+title: 'Composition and Inverse Functions'
+date: 2026-12-11
+category: '01. Functions'
+order: 6
+---
+
+# Connecting mappings into a single operation
+
+One function's output can become another function's input, as when a Celsius temperature is converted to Fahrenheit and then to a sensor reading calibrated in Fahrenheit. For functions $g:A\to B$ and $f:B\to C$, define the composition by
+
+$$
+(f\circ g)(x)=f(g(x))
+$$
+
+The notation is evaluated from right to left, and $f\circ g:A\to C$. Even if the intermediate sets do not coincide exactly, composition can be defined at inputs for which $g(x)$ belongs to the domain of $f$.
+
+$$
+D_{f\circ g}=\{x\in D_g:g(x)\in D_f\}.
+$$
+
+## Example: order and domain
+
+Let $f(x)=\sqrt{x}$ have domain $[0,\infty)$ and $g(x)=x-2$ have domain $\mathbb R$. Then
+
+$$
+\begin{aligned}
+(f\circ g)(x)&=\sqrt{x-2},\quad x\ge2,\\
+(g\circ f)(x)&=\sqrt{x}-2,\quad x\ge0.
+\end{aligned}
+$$
+
+The formulas have different values and different domains. At $x=2$, for example, the first gives zero while the second gives $\sqrt2-2$. Composition is not generally commutative. It is associative, however, when three functions have appropriately connected domains and codomains: both groupings evaluate to $f(g(h(x)))$.
+
+# What it means for an inverse to exist
+
+An inverse function $f^{-1}:B\to A$ of $f:A\to B$ must satisfy both composition identities:
+
+$$
+\begin{aligned}
+f^{-1}(f(x))&=x &&(x\in A),\\
+f(f^{-1}(y))&=y &&(y\in B).
+\end{aligned}
+$$
+
+The first identity shows that $f$ must be injective. Indeed, if $f(x_1)=f(x_2)$, applying the inverse to both sides gives $x_1=x_2$. The second identity shows that $f$ must be surjective because every $y\in B$ is the image of $f^{-1}(y)$.
+
+Conversely, if $f$ is bijective, then for every $y\in B$ there is exactly one $x\in A$ satisfying $f(x)=y$. Defining $f^{-1}(y)$ as that unique $x$ establishes both composition identities. Thus bijectivity is necessary and sufficient for an inverse defined on the entire declared codomain. An injective function that is not surjective acquires an inverse when its codomain is restricted to its actual range.
+
+<Callout title="Inverse function versus reciprocal" type="warning">
+
+The notation $f^{-1}(x)$ denotes the inverse under composition, not $1/f(x)$. A reciprocal denotes the multiplicative inverse of a nonzero function value.
+
+</Callout>
+
+## Example: inverse of a rational function
+
+Consider $f(x)=(2x+1)/(x-3)$ for $x\ne3$. If $f(x)=2$, we obtain the contradiction $2x+1=2x-6$, so output 2 is impossible. For $y\ne2$, solve
+
+$$
+\begin{aligned}
+y(x-3)&=2x+1,\\
+(y-2)x&=3y+1,\\
+x&=\frac{3y+1}{y-2}.
+\end{aligned}
+$$
+
+This value cannot equal 3, and it is the unique solution for every $y\ne2$. Hence the function is bijective with codomain $\mathbb R\setminus\{2\}$, and
+
+$$
+f^{-1}(x)=\frac{3x+1}{x-2},\quad x\ne2.
+$$
+
+Substitution verifies that $f^{-1}(f(x))=x$ for $x\ne3$ and $f(f^{-1}(y))=y$ for $y\ne2$. The domain of the inverse is the range of the original function, and the range of the inverse is the original domain.
+
+# Domain restrictions and reflection of graphs
+
+The squaring function $f(x)=x^2$ on all reals has no inverse because $f(-x)=f(x)$. Restricting its domain to $[0,\infty)$ gives inverse $\sqrt x$, whereas restricting it to $(-\infty,0]$ gives inverse $-\sqrt x$. In particular, $\sqrt{x^2}=|x|$ rather than $x$ for every real number.
+
+<img src="/images/calculus/01_Functions/inverse-reflection.svg" alt="Nonnegative squaring and square root graphs reflected across the line y=x" width={800} height={480} />
+
+A point $(x,y)$ on a function's graph corresponds to $(y,x)$ on its inverse graph. With equal axis scales, the graphs are reflections across $y=x$. The horizontal line test checks injectivity of the original graph: every horizontal line must meet it at most once. This geometric property will also help us derive the derivative of an inverse function.

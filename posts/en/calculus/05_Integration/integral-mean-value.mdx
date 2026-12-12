@@ -1,0 +1,76 @@
+---
+title: "The Mean Value Theorem for Integrals"
+date: 2026-12-12
+category: '05. Integration'
+order: 8
+---
+
+# Replacing accumulation with a constant-height rectangle
+
+Suppose we want a representative value of a varying function such as a flow rate or temperature over $[a,b]$. An arithmetic mean of observations is useful when they are sampled uniformly, but the average of an entire continuous range must be defined relative to the interval length.
+
+For $a<b$ and integrable $f$, the average value of the function is
+
+$$
+f_{\mathrm{avg}}=\frac{1}{b-a}\int_a^b f(x)\,dx.
+$$
+
+It is the height of a rectangle of width $b-a$ with the same signed area as the integral. The units of the integral are the units of the function times the units of the input, so dividing by the interval length restores the units of the function.
+
+# Existence of a point attaining the average
+
+<Callout title="Mean Value Theorem for Integrals" type="default">
+
+If $f$ is continuous on $[a,b]$ and $a<b$, then at least one $c\in[a,b]$ exists such that
+
+$$
+\int_a^b f(x)\,dx=f(c)(b-a)
+$$
+
+holds.
+
+</Callout>
+
+The Extreme Value Theorem ensures a minimum $m$ and maximum $M$ on the interval. By order preservation of integrals,
+
+$$
+m(b-a)\le\int_a^b f(x)\,dx\le M(b-a).
+$$
+
+Dividing by the positive length $b-a$ places the average between $m$ and $M$. A continuous function takes every intermediate value between its minimum and maximum points. The Intermediate Value Theorem therefore supplies a point satisfying $f(c)=f_{\mathrm{avg}}$. This proof uses neither antiderivatives nor the Fundamental Theorem of Calculus.
+
+If the function is not constant, its average lies strictly between its minimum and maximum. For example, if the average were $m$, the function $f-m$ would be nonnegative and positive at some point. By continuity it would have a positive lower bound on a short interval of positive length, giving a positive integral. This contradicts the assumed average $m$. The argument for the maximum is analogous. Thus an interior $c$ may also be chosen for nonconstant functions. For a constant function, every interior point works.
+
+# Example: Average height of a square function
+
+Consider $f(x)=x^2$ on $[0,2]$. The earlier Riemann-sum calculation gave an integral of $8/3$. The average height is therefore
+
+$$
+f_{\mathrm{avg}}=\frac12\cdot\frac83=\frac43.
+$$
+
+The mean value theorem requires $c^2=4/3$, so the solution in the interval is
+
+$$
+c=\frac{2}{\sqrt3}.
+$$
+
+<img src="/images/calculus/05_Integration/integral-mean-value.svg" alt="Area beneath x², a rectangle of equal area with height 4/3, and their intersection" width={800} height={480} />
+
+The midpoint of the interval is 1, whereas the point attaining the average is approximately 1.155. The average also differs from 2, the arithmetic mean of the endpoint values. The average of a nonlinear function depends on its heights throughout the interval.
+
+## A counterexample without continuity
+
+The step function equal to 0 on the left half of $[0,1]$ and 2 on the right half has integral 1 and hence average 1. However, it never takes the value 1. Integrability suffices to define the average, but continuity is important for guaranteeing a point that attains it.
+
+# Weighted mean value theorem
+
+Suppose $f$ is continuous on $[a,b]$, $g$ is nonnegative and integrable, and $\int_a^b g(x)\,dx>0$. Then there is some $c\in[a,b]$ such that
+
+$$
+\int_a^b f(x)g(x)\,dx=f(c)\int_a^b g(x)\,dx.
+$$
+
+Integrability of $fg$ follows from the fact that the product of two bounded integrable functions is integrable. Indeed, if $|f|\le B_f$ and $|g|\le B_g$, the oscillation of the product on any subinterval is bounded by $B_f$ times the oscillation of $g$ plus $B_g$ times the oscillation of $f$. A common refinement makes both upper-minus-lower gaps arbitrarily small, so the product is integrable.
+
+If $m,M$ are the minimum and maximum of $f$, then $mg\le fg\le Mg$. Integrating and dividing by the positive value $\int_a^b g$ places the weighted average between $m$ and $M$. The Intermediate Value Theorem completes the proof. Taking $g=1$ recovers the original theorem. When $g$ represents density, the average reflects differing contributions of mass at different locations. If the weight changes sign, the order inequalities above are no longer guaranteed.

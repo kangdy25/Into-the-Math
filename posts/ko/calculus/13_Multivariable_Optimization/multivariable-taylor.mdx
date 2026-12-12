@@ -1,0 +1,74 @@
+---
+title: "다변수 테일러 정리"
+date: 2026-12-12
+category: '13. Multivariable_Optimization'
+order: 7
+---
+
+# 직선 위의 단변수 함수로 환원
+
+Chapter 09의 테일러 정리는 함수의 값을 도함수로 구성한 다항식으로 근사했습니다. 여러 변수에서는 증분이 벡터이므로 좌표별 변화와 혼합 변화가 함께 나타납니다. 열린 영역 $U\subseteq\mathbb R^n$에서 $\mathbf a$와 $\mathbf a+\mathbf h$를 잇는 선분 전체가 $U$ 안에 있다고 가정합니다. $f$가 이 선분의 근방에서 $C^{m+1}$이면 단변수 함수
+
+$$
+\phi(t)=f(\mathbf a+t\mathbf h)\qquad(0\le t\le1)
+$$
+
+에 단변수 테일러 정리를 적용할 수 있습니다. 연쇄법칙에 의해 $\phi\prime(t)=\nabla f(\mathbf a+t\mathbf h)^T\mathbf h$이고 $\phi\prime\prime(t)=\mathbf h^T H_f(\mathbf a+t\mathbf h)\mathbf h$입니다. 증분 $\mathbf h$는 미분할 때 고정되어 있으므로 이계식에는 경로 가속도 항이 없습니다. 적분형 나머지항을 갖는 이차 테일러 정리는
+
+$$
+\begin{aligned}f(\mathbf a+\mathbf h)={}&f(\mathbf a)+\nabla f(\mathbf a)^T\mathbf h\\&+\tfrac12\mathbf h^TH_f(\mathbf a)\mathbf h+R_2,\\ R_2={}&\frac12\int_0^1(1-t)^2\phi^{(3)}(t)\,dt.\end{aligned}
+$$
+
+$C^2$만 가정할 때에도 이차 근사는 성립합니다. 이때는 $\phi$의 일차 테일러 공식의 적분형 나머지를 사용하고 그 안에 있는 헤시안에서 $H_f(\mathbf a)$를 분리합니다.
+
+$$
+R_2=\int_0^1(1-t)\mathbf h^T[H_f(\mathbf a+t\mathbf h)-H_f(\mathbf a)]\mathbf h\,dt=o(\|\mathbf h\|^2).
+$$
+
+헤시안의 연속성은 경로 위 모든 $t$에서 차이를 동시에 작게 만듭니다. 연산자 노름 $\|A\|_{\mathrm{op}}=\sup_{\|\mathbf v\|=1}\|A\mathbf v\|$를 사용하면 이차형식의 절댓값은 $\|A\|_{\mathrm{op}}\|\mathbf h\|^2$ 이하입니다. 적분의 가중치의 합이 $1/2$이므로 위 오차를 정당화할 수 있습니다. 작은 오 표기는 근방 전체에서 성립하는 극한이며 방향별로만 성립하는 근사보다 강합니다.
+
+# 혼합항의 계수와 일반 차수
+
+두 변수에서 $\mathbf h=(h,k)$이면 이차항에는 $f_{xy}hk$가 나타납니다. 행렬 곱에서 두 혼합항이 생기고 앞의 $1/2$와 상쇄하기 때문입니다. 삼차 방향 변화율은 혼합편도함수의 교환에 의해 다음과 같습니다.
+
+$$
+\phi^{(3)}(t)=f_{xxx}h^3+3f_{xxy}h^2k+3f_{xyy}hk^2+f_{yyy}k^3
+$$
+
+여기서 편도함수는 모두 $\mathbf a+t\mathbf h$에서 평가합니다. 일반적으로 다중지표(multi-index) $\alpha=(\alpha_1,\ldots,\alpha_n)$의 각 성분을 음이 아닌 정수라 하고 $|\alpha|=\sum_i\alpha_i$, $\alpha!=\prod_i\alpha_i!$, $\mathbf h^\alpha=\prod_i h_i^{\alpha_i}$, $\partial^\alpha f=\partial_1^{\alpha_1}\cdots\partial_n^{\alpha_n}f$로 정의합니다. 고정 증분에서 $\phi$를 반복 미분하면 $j$번 미분의 각 순서가 하나의 항을 만듭니다. 같은 다중지표를 갖는 순서는 $j!/\alpha!$개이고 $C^j$ 가정에서 혼합편도함수의 순서를 교환할 수 있습니다. 따라서
+
+$$
+\phi^{(j)}(t)=\sum_{|\alpha|=j}\frac{j!}{\alpha!}\partial^\alpha f(\mathbf a+t\mathbf h)\mathbf h^\alpha.
+$$
+
+이를 단변수 테일러 정리에 대입하고 $j$별 합을 합치면 $m$차 테일러 다항식을 얻습니다. $C^{m+1}$ 가정 아래 나머지항의 절댓값은 선분 위 $|\phi^{(m+1)}|$의 최대값을 $(m+1)!$로 나눈 값 이하입니다.
+
+$$
+T_m(\mathbf a+\mathbf h)=\sum_{|\alpha|\le m}\frac{\partial^\alpha f(\mathbf a)}{\alpha!}\mathbf h^\alpha,\qquad |R_m|\le\frac{\max_{0\le t\le1}|\phi^{(m+1)}(t)|}{(m+1)!}.
+$$
+
+모든 $m+1$계 편도함수의 절댓값이 선분 위에서 $M$ 이하라면 다항정리에 의해 $|\phi^{(m+1)}|\le M(\sum_i|h_i|)^{m+1}$입니다. $\sum_i |h_i|\le\sqrt n\|\mathbf h\|$이므로 유계 도함수 아래에서 나머지는 $O(\|\mathbf h\|^{m+1})$입니다. 이는 오차를 일정 상수와 증분의 거듭제곱으로 제어한다는 뜻입니다. 이 결과가 무한 테일러 급수와 함수의 일치까지 보장하는 것은 아닙니다.
+
+# 예제: 지수함수와 곱의 근사
+
+$f(x,y)=e^x\cos y$를 원점 근처에서 근사합니다. $f(0,0)=1$, 그래디언트는 $(1,0)$이고 헤시안은 $\operatorname{diag}(1,-1)$입니다. 삼계편도함수 중 원점에서 $f_{xxx}=1$, $f_{xyy}=-1$이고 나머지는 0입니다.
+
+$$
+T_2=1+x+\frac{x^2-y^2}{2},\qquad T_3=T_2+\frac{x^3-3xy^2}{6}.
+$$
+
+$(x,y)=(0.1,0.2)$에서 $T_2=1.085$, $T_3=1.0831666\ldots$입니다. 실제 함수값은 약 $1.0831411$입니다. 선분 위 모든 삼계편도함수의 절댓값은 $e^{0.1}$ 이하이므로 이차 근사의 절대오차는 다음 상계로 보장됩니다.
+
+$$
+|R_2|\le\frac{e^{0.1}(0.1+0.2)^3}{6}<0.005.
+$$
+
+상계는 실제 오차와 같을 필요가 없습니다. 아래 그림은 방향 $y=2x$를 따라 원래 함수와 일차·이차·삼차 다항식을 비교합니다. 근사 중심에서 일치하는 도함수의 차수가 증가할수록 충분히 가까운 곳에서 오차의 차수가 높아집니다.
+
+<img src="/images/calculus/13_Multivariable_Optimization/taylor-trace.svg" alt="y=2x 방향에서 지수 코사인 함수의 일차 이차 삼차 근사" width={800} height={480} />
+
+# 최적화와 고차항
+
+정지점에서는 일차항이 사라집니다. 양의 정부호 이차항은 모든 방향을 동시에 통제하여 엄격한 최소를 보장합니다. 이차항이 퇴화하면 고차항이 필요합니다. 처음으로 0이 아닌 동차항이 홀수 차수라면 $\mathbf h$와 $-\mathbf h$에서 부호가 반대이므로 극값이 될 수 없습니다. 짝수 차수 동차항이 모든 영벡터 아닌 방향에서 양수이면 단위구면의 양의 최소를 이용해 엄격한 최소를 증명할 수 있습니다. 단, 해당 차수보다 작은 모든 항이 사라지고 나머지가 그 차수보다 작다는 가정이 필요합니다.
+
+이러한 근사는 반복 최적화 알고리즘의 설계에도 사용됩니다. 일차항을 이용하면 감소 방향을 얻고, 이차항을 이용하면 방향에 따라 다른 굽음에 맞추어 이동량을 조정할 수 있습니다. 테일러 근사의 유효 범위는 국소적이므로 큰 이동에서 근사 다항식이 원래 목적함수를 정확하게 예측한다고 보장할 수 없습니다.

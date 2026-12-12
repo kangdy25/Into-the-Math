@@ -1,0 +1,121 @@
+---
+title: "Area and Arc Length in Polar Coordinates"
+date: 2026-12-12
+category: '10. Parametric_and_Polar'
+order: 8
+---
+
+# Area from circular sectors
+
+Suppose the polar curve $r=f(\theta)$ is continuous and nonnegative on $[\alpha,\beta]$, with $0<\beta-\alpha\le2\pi$. Consider the region extending from the pole to the curve along each ray. A sector of radius $R$ and angular width $\Delta\theta$ has area equal to the disk area $\pi R^2$ multiplied by the angular fraction $\Delta\theta/(2\pi)$.
+
+$$
+\Delta A=\frac12 R^2\Delta\theta.
+$$
+
+On each partition subinterval, let $m_i,M_i$ be the minimum and maximum of $f$. Its area lies between those of the corresponding sectors. Because the full angle spans at most one turn, distinct subinterval interiors do not overlap.
+
+$$
+\frac12\sum_i m_i^2\Delta\theta_i\le A\le\frac12\sum_i M_i^2\Delta\theta_i.
+$$
+
+Continuity of $f^2$ makes both bounds converge to the same Riemann integral. The matching inner and outer sector approximations establish the existence of the area and give
+
+<Callout title="Polar area formula" type="default">
+
+$$
+A=\frac12\int_\alpha^\beta f(\theta)^2\,d\theta.
+$$
+
+</Callout>
+
+<img src="/images/calculus/10_Parametric_and_Polar/sector-approximation.svg" alt="Inner and outer sector approximations to a polar region" width={800} height={480} />
+
+The squared radius supplies units of length squared. For a negative-radius portion, remember that its actual ray direction is $\theta+\pi$. On a fixed-sign interval one can convert to positive radius and apply the formula, provided areas generated at different angles are checked for overlap.
+
+# Example: a cardioid and a rose
+
+Find the area inside $r=a(1+\cos\theta)$ with $a>0$. On $[0,2\pi]$ the radius is nonnegative and every direction occurs once, hence
+
+$$
+\begin{aligned}
+A&=\frac{a^2}{2}\int_0^{2\pi}(1+2\cos\theta+\cos^2\theta)\,d\theta\\
+&=\frac{3\pi a^2}{2}.
+\end{aligned}
+$$
+
+The full-period integral of $\cos\theta$ is zero, and that of $\cos^2\theta$ is $\pi$. Next compute one petal of $r=a\cos3\theta$. On $[-\pi/6,\pi/6]$ the radius is nonnegative and traces one petal directed along the positive horizontal axis.
+
+$$
+A_1=\frac{a^2}{2}\int_{-\pi/6}^{\pi/6}\cos^2(3\theta)\,d\theta=\frac{\pi a^2}{12}.
+$$
+
+The three petal interiors are disjoint, sharing the pole only on their boundaries, so the total is $3A_1=\pi a^2/4$. Integrating mechanically from zero to $2\pi$ gives $\pi a^2/2$, because every petal is traced twice. A full turn of the angle does not guarantee a single traversal for a signed-radius curve.
+
+<img src="/images/calculus/10_Parametric_and_Polar/rose-area.svg" alt="Integration region for one petal and all three petals of a rose" width={800} height={480} />
+
+# Area between two curves
+
+Suppose $0\le g(\theta)\le f(\theta)$ along the same rays, with both functions continuous. Subtract inner sectors from outer sectors and pass to the limit to obtain
+
+$$
+A=\frac12\int_\alpha^\beta\left(f(\theta)^2-g(\theta)^2\right)d\theta.
+$$
+
+This formula applies when each direction is included once and the inner and outer radii are actual distances. To find intersections it may not suffice to solve $f(\theta)=g(\theta)$: different angles or negative radii may represent the same point, and the two curves may reach the pole at different angles.
+
+For example, find the region inside the circle $r=2\cos\theta$ and outside $r=1$. Using positive radii, the directions with $2\cos\theta\ge1$ form $[-\pi/3,\pi/3]$, with inner radius 1.
+
+$$
+\begin{aligned}
+A&=\frac12\int_{-\pi/3}^{\pi/3}(4\cos^2\theta-1)\,d\theta\\
+&=\frac12[\theta+\sin2\theta]_{-\pi/3}^{\pi/3}\\
+&=\frac\pi3+\frac{\sqrt3}{2}.
+\end{aligned}
+$$
+
+The intersection points are $(1/2,\pm\sqrt3/2)$. The integrand is the difference of squared radii, not the square of their difference, as follows directly from subtracting the two sector areas.
+
+<img src="/images/calculus/10_Parametric_and_Polar/between-polar-circles.svg" alt="Specified region between two circles and its inner and outer radii" width={800} height={480} />
+
+# Arc length of a polar curve
+
+Suppose $r=f(\theta)$ is continuously differentiable on the closed interval. Apply the parametric length theorem to $x=r\cos\theta$, $y=r\sin\theta$. The perpendicular decomposition from the preceding section gives $x'^2+y'^2=r'^2+r^2$, hence
+
+$$
+L=\int_\alpha^\beta\sqrt{f(\theta)^2+f'(\theta)^2}\,d\theta.
+$$
+
+The length theorem does not restrict the sign of $f$. Even at a point where $r=r'=0$, the integral remains valid under continuous differentiability. For a continuous piecewise smooth curve, apply the formula on each of its finitely many smooth pieces. The integral measures distance traveled and counts repeated portions with multiplicity.
+
+## Example: perimeter of a cardioid
+
+For $r=a(1+\cos\theta)$ with $a>0$,
+
+$$
+\begin{aligned}
+\sqrt{r^2+(r')^2}&=a\sqrt{2+2\cos\theta}\\
+&=2a|\cos(\theta/2)|,\\
+L&=2a\left(\int_0^\pi\cos(\theta/2)d\theta-\int_\pi^{2\pi}\cos(\theta/2)d\theta\right)\\
+&=8a.
+\end{aligned}
+$$
+
+Speed vanishes at $\theta=\pi$, across which $\cos(\theta/2)$ changes sign. Dropping the absolute value and integrating in one piece gives the incorrect value zero, so the split is essential.
+
+## Example: an Archimedean spiral
+
+For $r=a\theta$, $a>0$, $0\le\theta\le b$ ($b>0$), we have $r'=a$. Using the trigonometric substitution of Chapter 06, or an antiderivative verified by differentiation, gives
+
+$$
+\begin{aligned}
+L&=a\int_0^b\sqrt{1+\theta^2}\,d\theta\\
+&=\frac a2\left(b\sqrt{1+b^2}+\ln(b+\sqrt{1+b^2})\right).
+\end{aligned}
+$$
+
+For $b=1$, $L=a(\sqrt2+\ln(1+\sqrt2))/2$. The length exceeds the radial increase $a$ because angular motion contributes as well.
+
+# Different overlap issues for area and length
+
+Area integration must account for overlapping regions, whereas length integration must account for repeated paths. Even if a spiral does not retrace itself, the sectors generated over more than one turn can overlap earlier sectors. For example, consider the union of sectors from the pole generated by $r=\theta$, $0\le\theta\le4\pi$. In each direction the larger radius belongs to the last turn $[2\pi,4\pi]$. The union area is therefore $\frac12\int_{2\pi}^{4\pi}\theta^2d\theta=28\pi^3/3$, different from the full angular integral $32\pi^3/3$. In contrast, the length of the spiral itself requires integration over the entire interval. Clarify the geometric definition of the quantity before choosing integration limits.

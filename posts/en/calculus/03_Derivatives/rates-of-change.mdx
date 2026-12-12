@@ -1,0 +1,61 @@
+---
+title: 'Average and Instantaneous Rates of Change'
+date: 2026-12-11
+category: '03. Derivatives'
+order: 1
+---
+
+# Why divide a change by the input increment?
+
+Measured quantities such as distance, temperature, and electric charge frequently depend on another variable. Two cars may travel the same 100 m in different amounts of time. The change alone cannot describe how rapidly it occurred. For a function $y=f(x)$, as the input moves from $a$ to $b$, the input increment is $\Delta x=b-a$ and the output increment is $\Delta y=f(b)-f(a)$. For $a\ne b$, define the average rate of change by
+
+$$
+\frac{\Delta y}{\Delta x}=\frac{f(b)-f(a)}{b-a}.
+$$
+
+This is the slope of the secant line through the two points on the graph. If the output is measured in m and the input in s, the rate is measured in m/s. Its sign indicates the direction of net change as the input increases. Because it uses only the two endpoints, total distance and displacement may differ if motion reverses in between.
+
+# Change at a single instant
+
+Suppose a particle has position $s(t)=t^2$ m, where numerical time is measured in seconds. Its average velocity from $t=2$ to $2+h$, for $h\ne0$, is
+
+$$
+\frac{(2+h)^2-4}{h}=4+h.
+$$
+
+| Time increment (s) | Average velocity (m/s) |
+|---:|---:|
+| 1 | 5 |
+| 0.1 | 4.1 |
+| -0.1 | 3.9 |
+| -0.01 | 3.99 |
+
+Shrinking the interval from either side makes the average velocity approach 4 m/s. Setting the two times equal immediately gives the undefined expression $0/0$. A limit is therefore essential.
+
+<Callout title="Instantaneous rate of change" type="default">
+
+If $f$ is defined on an open interval containing $a$ and the following limit exists as a finite real number, it is the instantaneous rate of change at $a$.
+
+$$
+\lim_{h\to0}\frac{f(a+h)-f(a)}{h}.
+$$
+
+</Callout>
+
+<img src="/images/calculus/03_Derivatives/rates-of-change.svg" alt="The position function t squared, with a tangent at t=2 and secants from both sides" width={800} height={480} />
+
+Approach from one direction is not enough. The two one-sided limits must agree at a finite value for the ordinary instantaneous rate to exist. For a position function it is instantaneous velocity, whose absolute value is instantaneous speed.
+
+# Example: reversing motion
+
+Suppose a particle has position $s(t)=(t-2)^2$ m with time measured in seconds. Its average velocity from $t=1$ to $t=3$ is $(1-1)/2=0$ m/s. Yet its instantaneous velocity at each time is
+
+$$
+\lim_{h\to0}\frac{(t+h-2)^2-(t-2)^2}{h}=2(t-2).
+$$
+
+Thus the velocities at $t=1$ and $t=3$ are -2 m/s and 2 m/s. The particle reverses at $t=2$, travels a total distance of 2 m, and has average speed 1 m/s. A zero average velocity does not mean it remained at rest.
+
+# When a rate fails to exist
+
+For $f(x)=|x|$ at $a=0$, the difference quotient is $|h|/h$. It equals 1 on the right and -1 on the left, so the two limits disagree. Continuous change does not guarantee an instantaneous rate of change. The next section connects this limit to the tangent of a graph.

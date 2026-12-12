@@ -1,0 +1,62 @@
+---
+title: "Critical Points and Saddle Points"
+date: 2026-12-12
+category: '13. Multivariable_Optimization'
+order: 2
+---
+
+# Points with vanishing first-order change
+
+Consider a differentiable function $f$ on an open set $U\subseteq\mathbb R^n$. An interior point with $\nabla f(\mathbf a)=\mathbf0$ is stationary. In this section, a critical point means either a stationary point or an interior point where total differentiability fails. Some texts use critical point only for stationary points. Boundary points form a separate class of candidates here. At a stationary point the tangent plane is horizontal and first-order change vanishes in every direction, but the function need not actually be constant.
+
+# The multivariable Fermat theorem
+
+Hypotheses: $\mathbf a$ is interior to the domain, $f$ is differentiable there, and it has a local extremum there. Conclusion: $\nabla f(\mathbf a)=\mathbf0$. For the proof, let $\mathbf e_i$ be the $i$th standard basis vector and define the single-variable restriction
+
+$$
+\phi_i(t)=f(\mathbf a+t\mathbf e_i).
+$$
+
+Interiority allows sufficiently small positive and negative $t$. Since $\phi_i$ has an extremum at zero, the one-variable Fermat theorem gives $\phi_i\prime(0)=0$. By the chain rule this equals $\partial_i f(\mathbf a)$. Doing this for every $i$ proves the claim. In fact, existence of all partial derivatives already forces them to be zero at such an extremum, but that does not ensure total differentiability. For example, the origin of $f(x,y)=\sqrt{x^2+y^2}$ is a strict global minimum where differentiability fails. At a boundary, both signs of a direction may not be allowed, so the theorem need not apply.
+
+# Saddle points and the importance of paths
+
+In this chapter a stationary point is called a saddle point if every neighborhood contains both larger and smaller function values. For instance, the origin of $f(x,y)=x^2-y^2$ satisfies $\nabla f=0$, yet two paths give opposite signs.
+
+$$
+f(t,0)=t^2,\qquad f(0,t)=-t^2.
+$$
+
+<img src="/images/calculus/13_Multivariable_Optimization/saddle-and-traces.svg" alt="Saddle surface and coordinate traces bending in opposite directions" width={800} height={480} />
+
+Even a minimum along every straight-line trace does not necessarily establish a full extremum. The following polynomial gives a stronger counterexample.
+
+$$
+g(x,y)=(y-x^2)(y-2x^2),\qquad g(t,mt)=t^2(m-t)(m-2t).
+$$
+
+For fixed $m\ne0$ and sufficiently small nonzero $t$, both factors have the same sign, giving a positive value. For $m=0$ the value is $2t^4>0$, and on the vertical line $g(0,t)=t^2>0$. However, along the curve $y=3x^2/2$,
+
+$$
+g(t,3t^2/2)=-\frac{t^4}{4}<0\quad(t\ne0).
+$$
+
+The gradient vanishes at the origin, which is therefore a saddle point. The size of the positive neighborhood can depend on the line, so the line tests do not yield one neighborhood controlling all directions simultaneously.
+
+<img src="/images/calculus/13_Multivariable_Optimization/curved-saddle.svg" alt="Degenerate saddle with negative values between two parabolas" width={800} height={480} />
+
+# Example: solving the stationary equations
+
+For $f(x,y)=x^3-3x+y^2$, solve the simultaneous equations
+
+$$
+f_x=3x^2-3=0,\qquad f_y=2y=0.
+$$
+
+The two candidates are $(1,0)$ and $(-1,0)$, with values $-2$ and $2$, respectively. Substituting $x=1+h$, $y=k$ or $x=-1+h$, $y=k$ gives the exact changes
+
+$$
+\begin{aligned}f(1+h,k)-f(1,0)&=h^2(3+h)+k^2,\\ f(-1+h,k)-f(-1,0)&=h^2(-3+h)+k^2.\end{aligned}
+$$
+
+The first expression is positive for $|h|<1$ and $(h,k)\ne(0,0)$, establishing a strict local minimum. In the second expression, points arbitrarily near the origin with $k=0$ give negative values, while those with $h=0$ give positive values, so it is a saddle. The function is unbounded above and below along the $x$-axis and has no global extrema. This calculation proves the classifications directly, even before introducing a second-order test.

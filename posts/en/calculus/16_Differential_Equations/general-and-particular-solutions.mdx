@@ -1,0 +1,72 @@
+---
+title: "General and Particular Solutions"
+date: 2026-12-12
+category: '16. Differential_Equations'
+order: 2
+---
+
+# Solution sets and arbitrary constants
+
+The equation $y'=2t$ prescribes the derivative but not the height of the function. By the fundamental theorem of calculus and the mean value theorem, two functions having the same derivative on an interval differ by a constant. Hence every solution can be written as follows.
+
+
+$$
+y(t)=t^2+C,\qquad C\in\mathbb R.
+$$
+
+
+<img src="/images/calculus/16_Differential_Equations/solution-family.svg" alt="Family of vertically translated parabolic solutions" width={800} height={480} />
+
+A general solution is an expression describing all solutions of a specified equation, usually with arbitrary constants. Selecting specific constants produces a particular solution. For example, imposing $y(1)=4$ determines $C=3$ and gives $y=t^2+3$. A single function satisfying the equation may be called a particular solution even without a prescribed initial condition.
+
+The number of constants does not automatically guarantee completeness. A regular equation of order $n$ typically determines a local solution from $n$ initial values, but nonlinear or singular equations need not admit a simple formula with $n$ constants representing all solutions.
+
+# Explicit and implicit solutions
+
+A solution written as $y=g(t)$ is explicit. A relation such as $H(t,y)=C$ describes an implicit solution. Its entire locus need not be the graph of one differentiable function. Consider the following equation.
+
+
+$$
+y^{\prime}=-\frac{t}{y},\qquad t^2+y^2=C.
+$$
+
+
+The first equation is defined only where $y\ne0$. Differentiating the second gives $2t+2yy'=0$, yielding the first. For $C>0$, the upper and lower branches $y=\pm\sqrt{C-t^2}$ are solutions on $(-\sqrt C,\sqrt C)$. The whole circle is not a single-valued function, and the original equation is undefined at the endpoints. The condition $y(0)=-2$ selects $C=4$ and the negative branch.
+
+# Structure of solutions to linear equations
+
+Let $L$ be a linear differential operator. Linearity means $L[au+bv]=aL[u]+bL[v]$ for constants $a,b$. Any linear combination of two solutions of $L[y]=0$ is also a solution. This is the superposition principle. For a nonhomogeneous equation $L[y]=g$, once one particular solution $y_p$ is known, all solutions have the following structure.
+
+
+$$
+y=y_p+y_h,\qquad L[y_h]=0.
+$$
+
+
+Indeed, $L[y_p+y_h]=g+0=g$. Conversely, for any solution $y$, we have $L[y-y_p]=g-g=0$, so the representation exhausts the solutions. Here a particular nonhomogeneous solution need not satisfy the initial data. Those data determine the constants in the homogeneous solution.
+
+For example, $y_p=2$ is a particular solution of $y'+y=2$. Multiplying the homogeneous equation $u'+u=0$ by $e^t$ gives $(e^tu)'=0$, so $u=Ce^{-t}$. Thus
+
+
+$$
+y=2+Ce^{-t}.
+$$
+
+
+If $y(0)=5$, then $C=3$. Since $y\to2$ as $t\to\infty$, the influence of the initial value decays. Superposition generally fails for nonlinear equations. For $y'=y^2$, the functions $u=v=-1/(t+1)$ are both solutions, but the derivative of $u+v$ is $2/(t+1)^2$ while its square is $4/(t+1)^2$.
+
+# Missing solutions and maximal intervals
+
+Dividing by an unknown function during algebraic manipulation may discard solutions. For $y'=y^2$, assuming $y\ne0$ on an interval gives
+
+
+$$
+\left(-\frac1y\right)^{\prime}=1,\qquad y(t)=-\frac1{t+C}.
+$$
+
+
+The equilibrium $y=0$ is absent from this expression and must be added separately. The condition $y(0)=1$ gives $C=-1$ and $y=1/(1-t)$. The maximal solution interval containing 0 is $(-\infty,1)$. The same algebraic formula satisfies the equation on $(1,\infty)$, but the intervals cannot be joined into one continuous solution, since the solution diverges as $t\to1^-$.
+
+<img src="/images/calculus/16_Differential_Equations/finite-blowup.svg" alt="Solution with initial value 1, finite-time blow-up, and a separate branch" width={800} height={480} />
+
+A solution must be specified with its interval and exceptional cases, not merely a formula. Choices of constants, signs, and singular points of the equation may change the solution set. The next section examines when an initial value actually guarantees existence and uniqueness.

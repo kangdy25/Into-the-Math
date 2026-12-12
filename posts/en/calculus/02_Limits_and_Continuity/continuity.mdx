@@ -1,0 +1,49 @@
+---
+title: 'Continuity of Functions'
+date: 2026-12-11
+category: '02. Limits_and_Continuity'
+order: 7
+---
+
+# Agreement between a value and neighboring behavior
+
+A function $f:D\to\mathbb R$ is continuous at $a\in D$ if restricting inputs sufficiently close to $a$ makes outputs arbitrarily close to $f(a)$. If $a$ is an accumulation point from both sides, this is equivalent to three conditions.
+
+1. The value $f(a)$ is defined.
+2. The finite limit $\lim_{x\to a}f(x)$ exists.
+3. That limit equals $f(a)$.
+
+The more general domain-relative definition requires that for every $\varepsilon>0$ there exist $\delta>0$ such that for all $x\in D$,
+
+$$
+|x-a|<\delta\implies |f(x)-f(a)|<\varepsilon.
+$$
+
+We need not exclude $x=a$ here because the output error is zero at that point. At a domain endpoint, the relevant one-sided limit must equal the function value. At an isolated domain point, continuity follows automatically from this definition.
+
+# Arithmetic and composition of continuous functions
+
+If $f,g$ are continuous at $a$, the limit laws imply continuity of $f+g$, $f-g$, $fg$, and $cf$ there. If $g(a)\ne0$, then $f/g$ is also continuous. Constants and the identity function are continuous, so every polynomial is continuous on the reals, and rational functions are continuous on their natural domains.
+
+Suppose $g$ is continuous at $a$, $f$ is continuous at $g(a)$, and the composition is defined on the relevant inputs near $a$. Then $f\circ g$ is continuous at $a$. To prove this, start with an arbitrary output tolerance $\varepsilon>0$. Continuity of $f$ supplies an intermediate input tolerance $\eta>0$: if $|u-g(a)|<\eta$, then $|f(u)-f(g(a))|<\varepsilon$. Next, continuity of $g$ supplies $\delta$ such that $|x-a|<\delta$ implies $|g(x)-g(a)|<\eta$. Combining the conditions proves continuity of the composition.
+
+Square roots, exponentials, logarithms, and trigonometric functions are continuous on their respective natural domains. For square roots, continuity follows from $|\sqrt x-\sqrt a|\le\sqrt{|x-a|}$ when $x,a\ge0$. For instance, if $x\ge a$, then $(\sqrt x-\sqrt a)^2=x+a-2\sqrt{xa}\le x-a$. Continuity of exponentials and logarithms follows from the continuous extension described in the previous chapter and the inverse-function property of strictly monotone continuous functions. Continuity of trigonometric functions is justified using unit-circle geometry and the fundamental trigonometric limits developed later.
+
+## Example: choosing a parameter for continuity
+
+$$
+f(x)=\begin{cases}
+x^2+1&x<2,\\
+cx-1&x\ge2.
+\end{cases}
+$$
+
+Inside each interval the formula is polynomial and hence continuous. At the boundary $x=2$, the left-hand limit is 5, whereas both the right-hand limit and function value equal $2c-1$. The necessary and sufficient condition for continuity is therefore $5=2c-1$, or $c=3$. This condition matches both directions of approach, not merely a value at one point.
+
+<img src="/images/calculus/02_Limits_and_Continuity/continuous-join.svg" alt="Two polynomial pieces joining at (2,5) when c=3" width={800} height={480} />
+
+# Continuity on intervals
+
+Continuity on an open interval $(a,b)$ means continuity at every point of that interval. On a closed interval $[a,b]$, continuity at interior points must be accompanied by $\lim_{x\to a^+}f(x)=f(a)$ and $\lim_{x\to b^-}f(x)=f(b)$. Thus $\sqrt{x}$ is continuous on $[0,1]$.
+
+Continuity is not the same as differentiability. The function $f(x)=|x|$ is continuous on all reals because $\bigl||x|-|a|\bigr|\le|x-a|$, but its left and right slopes at zero differ. Studying how rapidly continuous functions change requires the new concept of differentiation. Before that, we examine existence of intermediate values, maxima, and minima guaranteed by continuity.

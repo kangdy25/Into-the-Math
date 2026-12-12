@@ -1,0 +1,124 @@
+---
+title: "Improper Integrals"
+date: 2026-12-12
+category: '06. Integration_Techniques'
+order: 6
+---
+
+# Extending the finite Riemann integral
+
+The preceding chapter defined the Riemann integral of a bounded function on a closed bounded interval. That definition cannot be used unchanged for an infinite interval or a function unbounded near an endpoint or an interior point. An improper integral is defined as a limit of appropriate finite definite integrals. Infinity indicates a limiting direction, not a real number to substitute for the integration variable.
+
+# Integration over an infinite interval
+
+Suppose $f$ is continuous on $[a,\infty)$. The improper integral is said to converge if the following limit exists as a finite real number.
+
+$$
+\int_a^\infty f(x)\,dx=\lim_{R\to\infty}\int_a^R f(x)\,dx.
+$$
+
+If the limit is infinite or does not exist, for example because of oscillation, the integral diverges. The definition for a left-infinite interval is analogous.
+
+$$
+\int_{-\infty}^b f(x)\,dx=\lim_{L\to-\infty}\int_L^b f(x)\,dx.
+$$
+
+For a function continuous on the entire real line, split at an arbitrary finite point $c$ and require convergence of each integral separately.
+
+$$
+\int_{-\infty}^{\infty}f(x)\,dx=\int_{-\infty}^{c}f(x)\,dx+\int_c^\infty f(x)\,dx.
+$$
+
+If both limits exist, changing the splitting point leaves the sum unchanged by finite-interval additivity. If either side diverges, cancellation with the other side cannot define the integral.
+
+## Example: convergence of powers
+
+For a real exponent $p$, consider $\int_1^\infty x^{-p}\,dx$. If $p\ne1$, then
+
+$$
+\int_1^R x^{-p}\,dx=\frac{R^{1-p}-1}{1-p}.
+$$
+
+For $p>1$, $R^{1-p}\to0$ and the integral converges to $1/(p-1)$. For $p<1$ it diverges to positive infinity. At $p=1$, $\ln R\to\infty$, so divergence also occurs. Thus
+
+$$
+\int_1^\infty x^{-p}\,dx\text{ converges}\quad\Longleftrightarrow\quad p>1.
+$$
+
+<img src="/images/calculus/06_Integration_Techniques/improper-tail.svg" alt="Comparison of accumulated integrals ln R and 1−1/R for 1/x and 1/x²" width={800} height={480} />
+
+Both $1/x$ and $1/x^2$ approach zero, but their accumulated integrals behave differently. Decay of the integrand to zero alone does not guarantee convergence.
+
+# Singularities on finite intervals
+
+If $f$ is continuous on $(a,b]$ but may be unbounded near $a$, use the following limit. A singularity at the right endpoint is handled analogously.
+
+$$
+\int_a^b f(x)\,dx=\lim_{t\to a^+}\int_t^b f(x)\,dx.
+$$
+
+If an interior point $c\in(a,b)$ is singular, define $\int_a^c f$ and $\int_c^b f$ using separate one-sided limits. Multiple singularities must be separated individually. If both endpoints are singular, split at a regular interior point.
+
+## Example: powers near the origin
+
+For $p\ne1$,
+
+$$
+\int_\varepsilon^1 x^{-p}\,dx=\frac{1-\varepsilon^{1-p}}{1-p}.
+$$
+
+As $\varepsilon\to0^+$, the limit is $1/(1-p)$ for $p<1$ and diverges for $p>1$. For $p=1$, $-\ln\varepsilon\to\infty$. Therefore
+
+$$
+\int_0^1 x^{-p}\,dx\text{ converges}\quad\Longleftrightarrow\quad p<1.
+$$
+
+For example, $\int_0^1 dx/\sqrt{x}=2$. The function grows without bound near the origin, yet the accumulated area is finite. The convergence criteria at infinity and near the origin are opposite because changing $p$ in $x^{-p}$ has different effects for $x$ above and below 1.
+
+# Cancellation versus the Cauchy principal value
+
+For $\int_{-1}^{1} dx/x$, the left integral has limit $\ln\varepsilon\to-\infty$ and the right integral has limit $-\ln\varepsilon\to\infty$. The improper integral diverges. Excluding a symmetric interval instead gives
+
+$$
+\lim_{\varepsilon\to0^+}\left(\int_{-1}^{-\varepsilon}\frac{dx}{x}+\int_{\varepsilon}^{1}\frac{dx}{x}\right)=0.
+$$
+
+This value is the Cauchy principal value, a different notion from the ordinary improper integral. Using a left cutoff distance $\varepsilon$ and a right cutoff distance $2\varepsilon$ gives $-\ln2$. Different linked approaches can give different values, demonstrating why the independent limits are necessary.
+
+<img src="/images/calculus/06_Integration_Techniques/principal-value.svg" alt="Signs of 1/x on both sides of zero and symmetric cutoff intervals" width={800} height={480} />
+
+# Convergence by comparison
+
+<Callout title="Comparison test" type="default">
+
+Suppose continuous functions on $[a,\infty)$ satisfy $0\le f(x)\le g(x)$. If $\int_a^\infty g$ converges, then so does $\int_a^\infty f$. If $\int_a^\infty f$ diverges, then so does $\int_a^\infty g$.
+
+</Callout>
+
+The proof uses the inequality for finite cutoff integrals and completeness of the reals. The function $F(R)=\int_a^R f$ is nondecreasing because $f\ge0$. If $\int_a^\infty g$ converges, its value bounds $F$ above. The limit at infinity of a nondecreasing bounded function exists as the supremum of its range. The second conclusion is the contrapositive of the first. The same argument works near a singular endpoint, in the direction in which the nonnegative accumulated integral increases.
+
+For example, $0<1/(1+x^2)\le1/x^2$ for $x\ge1$, so $\int_1^\infty dx/(1+x^2)$ converges. Its exact value is
+
+$$
+\lim_{R\to\infty}[\arctan x]_1^R=\frac\pi4.
+$$
+
+Conversely, $1/(x+1)\ge1/(2x)$ for $x\ge1$, so its integral diverges. Moreover, if $f,g$ are positive and $f(x)/g(x)\to L$ with $0<L<\infty$, then $(L/2)g(x)\le f(x)\le(3L/2)g(x)$ for sufficiently large $x$. Thus their improper integrals have the same convergence behavior. This is the basis of limit comparison.
+
+# Absolute and conditional convergence
+
+If $\int_a^\infty |f(x)|\,dx$ converges, then $\int_a^\infty f(x)\,dx$ also converges. This is called absolute convergence. Both nonnegative parts $f_+=(|f|+f)/2$ and $f_-=(|f|-f)/2$ are bounded above by $|f|$, so each converges and their difference gives the original integral.
+
+The converse fails. For example, integrating $\int_1^\infty \sin x/x\,dx$ by parts on a finite interval gives
+
+$$
+\int_1^R\frac{\sin x}{x}\,dx=\left[-\frac{\cos x}{x}\right]_1^R-\int_1^R\frac{\cos x}{x^2}\,dx.
+$$
+
+The boundary term converges, and the final integral converges absolutely since $|\cos x|/x^2\le1/x^2$. In contrast, on $[k\pi,(k+1)\pi]$ for a positive integer $k$, we have $1/x\ge1/((k+1)\pi)$ and the integral of $|\sin x|$ equals 2. The absolute integral therefore has the lower bound
+
+$$
+\int_\pi^{(N+1)\pi}\frac{|\sin x|}{x}\,dx\ge\frac2\pi\sum_{k=1}^N\frac1{k+1}.
+$$
+
+The right side grows without bound since $\sum_{k=1}^N1/(k+1)\ge\int_2^{N+2}dt/t$. The original integral therefore converges without being absolutely convergent, an example of conditional convergence. In evaluating improper integrals, set up all independent limits, check convergence, and combine only finite results.

@@ -1,0 +1,62 @@
+---
+title: "The Gradient"
+date: 2026-12-12
+category: '12. Partial_Derivatives'
+order: 10
+---
+
+# Collecting first-order rates into a vector
+
+The gradient of a scalar-valued function is the column vector of its partial derivatives in coordinate order. At a point where all first partial derivatives exist,
+
+$$
+\nabla f(\mathbf a)=\begin{pmatrix}\partial_1 f(\mathbf a)\\\vdots\\\partial_n f(\mathbf a)\end{pmatrix}.
+$$
+
+The definition of the gradient itself requires only the partials. Its interpretation as a complete description of directional rates requires total differentiability. At a differentiable point the first-order change is the inner product of the gradient and the increment. In matrix form the derivative $Df$ of a scalar output is the row vector obtained by transposing the gradient.
+
+$$
+df_{\mathbf a}(\mathbf h)=\nabla f(\mathbf a)\cdot\mathbf h,\qquad Df(\mathbf a)=\nabla f(\mathbf a)^T.
+$$
+
+# Proof of the direction of steepest ascent
+
+Assume $f$ is differentiable and $\mathbf g=\nabla f(\mathbf a)\ne\mathbf0$. For a unit vector $\mathbf u$, Cauchy–Schwarz gives
+
+$$
+-\|\mathbf g\|\le D_{\mathbf u}f(\mathbf a)=\mathbf g\cdot\mathbf u\le\|\mathbf g\|.
+$$
+
+The upper equality occurs at $\mathbf u=\mathbf g/\|\mathbf g\|$ and the lower at its opposite. The gradient thus points in the direction of greatest first-order increase per Euclidean unit distance, with magnitude equal to that rate. When the gradient vanishes, every directional first-order rate is zero, but this does not classify the point as a maximum, minimum, or saddle. The origin for $x^2-y^2$ is stationary but not an extremum.
+
+# Orthogonality to level sets
+
+Let a differentiable curve $\mathbf r(t)$ lie on the level set $f(\mathbf r(t))=c$, with $f$ differentiable along the curve. Differentiating the constant using the chain rule gives
+
+$$
+0=\frac d{dt}f(\mathbf r(t))=\nabla f(\mathbf r(t))\cdot\mathbf r\prime(t).
+$$
+
+A nonzero gradient is therefore perpendicular to every tangent to the level set. The fact that a level set of a $C^1$ function is a smooth curve or surface at a regular point follows from the implicit function theorem. Our argument directly establishes orthogonality to existing tangents. When the gradient is zero, this formula does not determine a normal direction.
+
+# Example: normals to elliptic contours
+
+For $f(x,y)=x^2+2y^2$ at $(1,1)$, the gradient is $(2,4)$ with magnitude $2\sqrt5$. The unit direction of maximum increase is $(1,2)/\sqrt5$. The tangent to the level curve $f=3$ is parallel to $(2,-1)$; indeed
+
+$$
+(2,4)\cdot(2,-1)=0,\qquad 2(x-1)+4(y-1)=0.
+$$
+
+<img src="/images/calculus/12_Partial_Derivatives/gradient-contours.svg" alt="Gradient and perpendicular tangent on elliptic level curves" width={800} height={480} />
+
+For a three-variable example, consider $(1,2,2)$ on the sphere $F=x^2+y^2+z^2=9$. The gradient $(2,4,4)$ is normal to the sphere, giving the tangent plane $2(x-1)+4(y-2)+4(z-2)=0$, or $x+2y+2z=9$. Unlike the graph tangent-plane formula, this method also applies to surfaces not globally expressible as one function of $x,y$.
+
+# Local implications for optimization
+
+Moving a small positive distance opposite the gradient decreases the first-order approximation. For a differentiable function with $\mathbf g\ne0$,
+
+$$
+f(\mathbf a-\alpha\mathbf g)-f(\mathbf a)=-\alpha\|\mathbf g\|^2+o(\alpha)\qquad(\alpha\to0^+).
+$$
+
+For sufficiently small positive $\alpha$ the true function decreases as well. This does not imply that arbitrarily large learning rates decrease the function or that iterates converge to a global minimum. The steepest-direction statement also uses Euclidean distance and the given coordinate scaling. Rescaling variables can alter the distance assigned to the same physical change. Chapter 13 analyzes the conditions for gradient descent.

@@ -1,0 +1,120 @@
+---
+title: "Euler’s Method"
+date: 2026-12-12
+category: '16. Differential_Equations'
+order: 9
+---
+
+# Iterating tangent approximations
+
+A differential equation may possess a solution without an elementary expression for it. A numerical method computes approximate values at finitely many points. Suppose the solution of $y'=f(t,y)$, $y(t_0)=y_0$ is sufficiently smooth. Linear approximation from Chapter 04 and Taylor's theorem from Chapter 09 give, for a small positive step $h$,
+
+
+$$
+y(t+h)=y(t)+hf(t,y(t))+O(h^2).
+$$
+
+
+Dropping the remainder and using the slope at the current approximation produces the forward Euler method. Write $t_n=t_0+nh$ and denote the approximation by $Y_n$.
+
+
+$$
+Y_0=y_0,\qquad Y_{n+1}=Y_n+hf(t_n,Y_n).
+$$
+
+
+The first step moves along the tangent from the exact initial point. Later steps use slopes at earlier approximations, not on the true solution curve. Small errors from one step therefore propagate to later steps. Units agree: if $f$ has units of dependent variable per time and $h$ has units of time, $hf$ has the units of the dependent variable.
+
+# Example: approximating exponential growth
+
+The exact solution of $y'=y$, $y(0)=1$ is $e^t$. Take four steps of size $h=0.25$ to reach $t=1$. In this case $Y_{n+1}=1.25Y_n$.
+
+| $n$ | $t_n$ | $Y_n$ |
+|---:|---:|---:|
+| 0 | 0 | 1 |
+| 1 | 0.25 | 1.25 |
+| 2 | 0.50 | 1.5625 |
+| 3 | 0.75 | 1.953125 |
+| 4 | 1 | 2.44140625 |
+
+The result is about 0.276876 below the exact value $e\approx2.718282$. Reducing the step to $h=0.125$ gives eight steps and $(1.125)^8\approx2.565785$, with error about 0.152497. Increasing the number of steps decreases the error, but it need not halve exactly on a single refinement. An error order describes behavior as $h\to0$.
+
+<img src="/images/calculus/16_Differential_Equations/euler-approximation.svg" alt="Exact exponential solution and Euler polygons with two step sizes" width={800} height={480} />
+
+# Local truncation and global error
+
+Define the unnormalized local truncation error $\tau_{n+1}$ as the one-step error obtained by starting at the exact solution. Some references instead call this quantity divided by $h$ the local truncation error, so the convention matters.
+
+
+$$
+\tau_{n+1}=y(t_{n+1})-y(t_n)-hf(t_n,y(t_n)).
+$$
+
+
+If the exact solution satisfies $|y''(t)|\le M$, Taylor's theorem gives $|\tau_{n+1}|\le Mh^2/2$. This is local error $O(h^2)$. The global error $e_n=y(t_n)-Y_n$ is the accumulated result. Assume that $f$ has Lipschitz constant $L\ge0$ in the dependent variable on a region containing the exact and approximate values. Subtracting the updates yields
+
+
+$$
+\begin{aligned}e_{n+1}&=e_n+h\bigl[f(t_n,y(t_n))-f(t_n,Y_n)\bigr]+\tau_{n+1},\\|e_{n+1}|&\le(1+hL)|e_n|+\frac{Mh^2}{2}.\end{aligned}
+$$
+
+
+With exact initial data, $e_0=0$. For $L>0$, summing a geometric series and using $1+hL\le e^{hL}$ gives, with $T=t_N-t_0=Nh$,
+
+
+$$
+\begin{aligned}|e_N|&\le\frac{Mh}{2L}\bigl((1+hL)^N-1\bigr)\\&\le\frac{Mh}{2L}(e^{LT}-1).\end{aligned}
+$$
+
+
+For $L=0$, direct summation gives $|e_N|\le MTh/2$. On a fixed time interval, sufficient smoothness and Lipschitz control therefore yield global error $O(h)$. This is why Euler's method is called first-order accurate. A large $L$ or long time interval increases the bound. This analysis excludes rounding error, and its hypotheses can fail when a step leaves the domain.
+
+For the exponential example, we may take $T=1$, $L=1$, and $M=e$, giving $|e_N|\le eh(e-1)/2$. At $h=0.25$ this bound is about 0.584, larger than the actual error 0.277. A bound controls a worst case, not the exact error.
+
+# Stability: approximating a decaying solution
+
+A decaying exact solution does not guarantee a decaying or stable numerical solution. Consider the test equation $y'=-ay$, $a>0$. Euler's method gives
+
+
+$$
+Y_{n+1}=(1-ah)Y_n,\qquad Y_n=(1-ah)^nY_0.
+$$
+
+
+The exact solution $y_0e^{-at}$ tends to zero. For the numerical solution to converge to zero under iteration, the absolute value of the amplification factor must be less than one.
+
+
+$$
+|1-ah|<1\quad\Longleftrightarrow\quad 0<ah<2.
+$$
+
+
+For $0<ah<1$, positive initial data give monotone decay; at $ah=1$ the result reaches zero in one step. For $1<ah<2$ the signs alternate as the magnitude decays. At $ah=2$ the signs alternate at constant magnitude, and for $ah>2$ the iterates diverge. Stability does not imply high accuracy. For example, with $a=4$ and $h=0.4$, the factor is $-0.6$, stable but alternating in sign unlike the exact positive solution. With $h=0.6$, the factor is $-1.4$, producing numerical divergence.
+
+<img src="/images/calculus/16_Differential_Equations/euler-stability.svg" alt="Monotone decay, alternating decay, and numerical divergence for a decaying equation" width={800} height={480} />
+
+In stiff problems, where fast decaying modes coexist with slow changes, stability may require steps smaller than accuracy alone would demand. Implicit numerical methods can be advantageous in such cases; their general analysis belongs to a course on numerical differential equations.
+
+# Extension to systems
+
+The same formula applies to a first-order system $\mathbf z'=\mathbf F(t,\mathbf z)$ with vector state $\mathbf z$. Splitting $y''=-y$ into position and velocity gives
+
+
+$$
+Y_{n+1}=Y_n+hV_n,\qquad V_{n+1}=V_n-hY_n.
+$$
+
+
+Both updates must use the previous step's values. For $Y_0=1,V_0=0,h=0.1$, the results are $Y_1=1,V_1=-0.1$ and $Y_2=0.99,V_2=-0.2$. Although $y^2+v^2$, proportional to the exact energy, is constant, Euler iteration gives
+
+
+$$
+Y_{n+1}^2+V_{n+1}^2=(1+h^2)(Y_n^2+V_n^2).
+$$
+
+
+Thus numerical energy increases. This is a concrete example of a numerical method failing to preserve an invariant of the actual system. Reducing $h$ decreases error over a fixed finite time interval, but a different integration method may be preferable for long-time oscillation.
+
+# Interpreting numerical results
+
+Check initial data and the domain of the equation first, then choose steps reaching the desired final time. Compare computations with different step sizes to examine convergence and directly measure error when an analytic solution is available. Check whether numerical results respect model properties such as equilibria, positivity, and energy. Existence and uniqueness of the exact solution, convergence of the numerical method, and stability of the method are distinct questions. Distinguishing them is a starting point for reliable use of differential equations in science and engineering.

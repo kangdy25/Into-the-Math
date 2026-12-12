@@ -1,0 +1,76 @@
+---
+title: "The Intuitive Meaning of Integration"
+date: 2026-12-12
+category: '05. Integration'
+order: 1
+---
+
+# From rates to accumulated quantities
+
+Differentiation determines an instantaneous rate of change. Integration, in contrast, determines an accumulated quantity by adding small contributions throughout an interval. For example, water entering a tank at 3 L/s for 4 seconds contributes 12 L. If the rate varies with time, multiplying a single rate by the entire duration is generally not valid.
+
+Suppose the flow rate at time $t$ is $r(t)$ L/s. Divide the time interval into pieces and approximate the flow as nearly constant on each piece. The amount entering during a piece is approximately the rate times its duration. Adding these amounts gives an approximation to the total influx.
+
+$$
+\Delta V\approx\sum_{i=1}^{n}r(t_i^*)\Delta t_i.
+$$
+
+Here $\Delta t_i$ is the duration of the $i$th piece and $t_i^*$ is a selected time within it. Each product has units L/s times s, or L. Simply adding values that have the units of flow rate would not calculate an accumulated volume.
+
+# Area under a curve
+
+The horizontal axis of the flow graph represents time, while the vertical axis represents flow rate. When the rate is nonnegative, the area of a small rectangle represents the amount of water entering over a short period. Since the two axes have different units, the area in the graph represents volume rather than physical square metres.
+
+For example, let $r(t)=2+t$ L/s for $0\le t\le4$. In this formula, the constant 2 has units L/s and the coefficient 1 of $t$ has units L/s². Using the left endpoints of four one-second pieces gives
+
+$$
+L_4=2+3+4+5=14.
+$$
+
+Using the right endpoints gives
+
+$$
+R_4=3+4+5+6=18.
+$$
+
+Since the rate increases, the left rectangles underestimate the area and the right rectangles overestimate it. Here the graph is a line, so the actual influx can be obtained from the area of a trapezoid:
+
+$$
+V=\frac{2+6}{2}\cdot4=16\ \mathrm{L}.
+$$
+
+<img src="/images/calculus/05_Integration/flow-area.svg" alt="Trapezoidal region under the flow rate 2+t and four left-endpoint rectangles" width={800} height={480} />
+
+For a curved graph, the same idea can be extended by taking a limit as rectangles become finer. The precise definition and conditions for existence will be developed in the sections on area approximation, Riemann sums, and the definite integral.
+
+# Accumulation with direction
+
+A negative flow rate can represent water leaving the tank. Likewise, positive and negative velocities describe movement in opposite directions. Integration therefore does not always calculate a positive area.
+
+Consider an object with velocity $v(t)=t-2$ m/s for $0\le t\le4$. During the first two seconds the velocity graph lies below the time axis; afterward it lies above it. Both triangles have geometric area 2. The signed accumulation is
+
+$$
+\Delta s=-2+2=0\ \mathrm{m}
+$$
+
+Yet the object has not remained stationary. Its total distance traveled is the sum of the magnitudes of the two areas, or 4 m.
+
+<img src="/images/calculus/05_Integration/signed-area.svg" alt="Negative and positive contributions of velocity t−2 cancel over the interval" width={800} height={480} />
+
+<Callout title="Definite integrals versus geometric area" type="important">
+
+A definite integral represents signed accumulation. To obtain the total area between a graph and the horizontal axis, integrate the absolute value of the function. The two quantities coincide, in particular, when the function is nonnegative throughout the interval.
+
+</Callout>
+
+# Integral notation
+
+The integral of a function $f$ over an interval $[a,b]$ is written
+
+$$
+\int_a^b f(x)\,dx.
+$$
+
+The numbers $a,b$ are the lower and upper limits of integration, $f$ is the integrand, and $x$ is the variable of integration. The symbol $dx$ identifies the variable along which the sum is formed. At this stage it is not assumed to be an independent infinitesimal real number. The precise mathematical meaning comes from the limit of finite sums.
+
+The existence of an integral does not follow merely from being able to draw a graph. Continuous functions can be shown to be integrable, but arbitrary functions require additional conditions. Moreover, recovering a function from its derivative and computing accumulation over an interval begin with distinct definitions. The Fundamental Theorem of Calculus will unite these ideas.

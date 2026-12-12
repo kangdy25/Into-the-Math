@@ -1,0 +1,96 @@
+---
+title: "Trigonometric Integrals"
+date: 2026-12-12
+category: '06. Integration_Techniques'
+order: 3
+---
+
+# Transforming an integrand with identities
+
+The previous chapters established derivatives and elementary antiderivatives of trigonometric functions. Powers and products at different frequencies, however, rarely match those formulas immediately. The key to trigonometric integrals is to rewrite the integrand using identities and obtain the differential factor needed for substitution. Angles throughout this section are in radians, and power exponents are nonnegative integers unless stated otherwise.
+
+# Powers of sine and cosine
+
+When $m$ is odd in $\sin^m x\cos^n x$, reserve one sine factor for the differential of $u=\cos x$. Writing $m=2k+1$ gives $\sin^{2k}x=(1-\cos^2 x)^k$, hence
+
+$$
+\int\sin^{2k+1}x\cos^n x\,dx=-\int(1-u^2)^k u^n\,du.
+$$
+
+Conversely, when $n$ is odd, reserve one cosine factor and use $u=\sin x$. If both exponents are odd, either choice is valid; prefer the one giving the shorter expansion.
+
+## Example: an odd power
+
+For $\int\sin^3 x\cos^2 x\,dx$, set $u=\cos x$ and $du=-\sin x\,dx$.
+
+$$
+\begin{aligned}\int\sin^3 x\cos^2 x\,dx&=-\int(1-u^2)u^2\,du\\&=-\frac{u^3}{3}+\frac{u^5}{5}+C\\&=-\frac{\cos^3 x}{3}+\frac{\cos^5 x}{5}+C.\end{aligned}
+$$
+
+Differentiation gives $\sin x\cos^2 x(1-\cos^2 x)$, recovering the original integrand.
+
+## When both exponents are even
+
+With no odd factor to reserve, reduce the powers using identities obtained from the double-angle formulas.
+
+$$
+\sin^2 x=\frac{1-\cos 2x}{2},\qquad \cos^2 x=\frac{1+\cos 2x}{2}.
+$$
+
+For example, $\sin^2 x\cos^2 x=\sin^2(2x)/4=(1-\cos4x)/8$, so
+
+$$
+\int\sin^2 x\cos^2 x\,dx=\frac{x}{8}-\frac{\sin4x}{32}+C.
+$$
+
+Over $[0,\pi/2]$, the integral equals $\pi/16$. The integrand is nonnegative and reaches its maximum $1/4$ at $\pi/4$. Repeated power reduction lowers the exponent, even as it increases the frequency.
+
+<img src="/images/calculus/06_Integration_Techniques/trig-power.svg" alt="The graph of sin²x cos²x and its integration interval from 0 to π/2" width={800} height={480} />
+
+# Powers of tangent and secant
+
+Treat $\sec^n x\tan^m x$ on a connected interval where $\cos x\ne0$. The following derivatives and identity guide the choice.
+
+$$
+\frac{d}{dx}\tan x=\sec^2 x,\quad \frac{d}{dx}\sec x=\sec x\tan x,\quad \sec^2 x=1+\tan^2 x.
+$$
+
+When $n$ is positive and even, reserve $\sec^2 x$ and convert the remaining secants to tangents. When $m$ is odd and $n\ge1$, reserve $\sec x\tan x$ and convert the remaining even powers of tangent to secants.
+
+For example, the first strategy with $u=\tan x$ gives
+
+$$
+\begin{aligned}\int\tan^2 x\sec^4 x\,dx&=\int u^2(1+u^2)\,du\\&=\frac{\tan^3 x}{3}+\frac{\tan^5 x}{5}+C.\end{aligned}
+$$
+
+When neither strategy fits, try reducing powers or using integration by parts. In particular, $\int\sec^3 x\,dx$ occurs frequently in trigonometric substitution. Integration by parts with $u=\sec x$ and $dv=\sec^2 x\,dx$ gives
+
+$$
+\begin{aligned}I&=\sec x\tan x-\int\sec x\tan^2 x\,dx\\&=\sec x\tan x-I+\int\sec x\,dx.\end{aligned}
+$$
+
+The expression $\sec x+\tan x$ never vanishes on such an interval, and its derivative is $\sec x(\sec x+\tan x)$. Consequently, $\int\sec x\,dx=\ln|\sec x+\tan x|+C$, and
+
+$$
+\int\sec^3 x\,dx=\frac12\left(\sec x\tan x+\ln|\sec x+\tan x|\right)+C.
+$$
+
+Analogous strategies apply to cotangent and cosecant, but the signs differ because $\frac{d}{dx}\cot x=-\csc^2 x$ and $\frac{d}{dx}\csc x=-\csc x\cot x$.
+
+# Products at different frequencies
+
+The angle-addition identities give product-to-sum formulas.
+
+$$
+\begin{aligned}\sin A\cos B&=\tfrac12[\sin(A+B)+\sin(A-B)],\\\cos A\cos B&=\tfrac12[\cos(A-B)+\cos(A+B)],\\\sin A\sin B&=\tfrac12[\cos(A-B)-\cos(A+B)].\end{aligned}
+$$
+
+For example, using $A=3x$, $B=x$ in the second identity,
+
+$$
+\int\cos3x\cos x\,dx=\frac{\sin2x}{4}+\frac{\sin4x}{8}+C.
+$$
+
+On $[0,2\pi]$, the endpoint difference is zero. Cancellation over a full period for cosines of distinct positive integer frequencies underlies orthogonality in Fourier analysis. If the two frequencies coincide, $\cos(A-B)=1$ leaves a constant term, so the same conclusion no longer applies.
+
+Rather than memorizing isolated formulas, identify the purpose of an identity: reserving an odd factor for differentiation, reducing powers, or turning a product of frequencies into a sum are distinct routes back to elementary integrals.

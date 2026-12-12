@@ -1,0 +1,68 @@
+---
+title: "The Divergence Test"
+date: 2026-12-12
+category: '08. Sequences_and_Series'
+order: 7
+---
+
+# A necessary condition from changes in partial sums
+
+Series convergence is defined through the limit of partial sums rather than terms. Nevertheless, stabilization of the partial sums requires each new contribution to become small. With $S_N=\sum_{n=1}^N a_n$, we have $a_N=S_N-S_{N-1}$. If $S_N\to S$, the shifted sequence also tends to $S$, and the limit law for differences gives
+
+$$
+\lim_{N\to\infty}a_N=\lim_{N\to\infty}(S_N-S_{N-1})=S-S=0.
+$$
+
+<Callout title="The divergence test" type="default">
+
+If the terms have no limit or have a limit other than zero, the series diverges. This is the contrapositive of a necessary condition for convergence.
+
+</Callout>
+
+The divergence test, also called the nth-term test, applies to positive, negative, and mixed-sign terms. A term limit of zero does not establish convergence. That is why this test is called a divergence test rather than a convergence test.
+
+# Representative types of divergence
+
+## Example: a nonzero finite limit
+
+Consider $\sum_{n=1}^{\infty}(3n+1)/(4n-2)$. Dividing numerator and denominator by $n$ gives
+
+$$
+\lim_{n\to\infty}\frac{3n+1}{4n-2}=\lim_{n\to\infty}\frac{3+1/n}{4-2/n}=\frac34\ne0.
+$$
+
+The series therefore diverges. Since its terms are positive, a stronger conclusion follows: eventually every term exceeds $1/2$, so the partial sums increase without bound by accumulating a fixed positive amount.
+
+## Example: oscillating terms
+
+Let $a_n=(-1)^n n/(n+1)$. Even terms approach 1 and odd terms approach -1. The terms have no limit, so the series diverges. Sign changes do not guarantee convergence by cancellation. In a convergent series, every new contribution to a partial sum must eventually be close to zero.
+
+## Example: growing terms
+
+The terms of $\sum_{n=1}^{\infty} n^2/(n+1)$ simplify to $n-1+1/(n+1)$. They tend to positive infinity, so the series diverges. There is no need for an integral or a comparison series here.
+
+# An inconclusive test is not convergence
+
+The terms of both of the following series tend to zero.
+
+$$
+\sum_{n=1}^{\infty}\frac1n,
+\qquad
+\sum_{n=1}^{\infty}\frac1{n^2}.
+$$
+
+As proved in the preceding section, the left series diverges and the right series converges. Term limits alone cannot distinguish them. From the Cauchy viewpoint, every sufficiently late finite block must have a small sum. The divergence test checks only blocks of length one. For the harmonic series,
+
+$$
+\sum_{k=n+1}^{2n}\frac1k\ge\frac12.
+$$
+
+No matter how large $n$ becomes, blocks of this length do not have small sums. In contrast, tails of $1/n^2$ become small uniformly in the block length once the starting point is sufficiently large. The distinction is between an individual term and the total contribution of a tail.
+
+<img src="/images/calculus/08_Sequences_and_Series/harmonic-block.svg" alt="Harmonic tail blocks for n=8, 16, 32 and the lower bound 1/2 for each sum" width={800} height={480} />
+
+# A practical testing order
+
+First ensure that the terms are defined for every sufficiently large index and examine their limit. If the limit is nonzero or nonexistent, conclude divergence immediately. If the limit is zero, another test is needed. Recognizable geometric or p-series admit their standard classification; other positive series may call for integral or comparison tests. For changing signs, investigate the absolute-value series and alternating-series conditions.
+
+An inconclusive test does not mean that the series itself has some special indeterminate status. Another theorem or a direct argument about partial sums must decide convergence.

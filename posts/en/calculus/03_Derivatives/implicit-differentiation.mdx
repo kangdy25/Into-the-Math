@@ -1,0 +1,62 @@
+---
+title: 'Implicit Differentiation'
+date: 2026-12-11
+category: '03. Derivatives'
+order: 11
+---
+
+# Slopes of curves defined by relations
+
+An equation such as $y=f(x)$, which specifies the output directly, is an explicit function representation. The circle $x^2+y^2=1$, however, cannot be represented by a single real-valued function. On portions of the circle we can still regard $y$ as a function of $x$. Implicit differentiation interprets a relation using $y=y(x)$, differentiates both sides with respect to $x$, and solves for the slope.
+
+# Differentiating a circle
+
+On the circle $x^2+y^2=r^2$ of radius $r>0$, assume there is a locally differentiable branch $y(x)$. The chain rule gives
+
+$$
+2x+2y\frac{dy}{dx}=0.
+$$
+
+When $y\ne0$,
+
+$$
+\frac{dy}{dx}=-\frac{x}{y}.
+$$
+
+The derivative of the constant $r^2$ is zero. The derivative of $y^2$ is not merely $2y$: because $x$ is the independent variable, it must include $y'$. This formula applies to both the upper branch $y=\sqrt{r^2-x^2}$ and the lower branch $y=-\sqrt{r^2-x^2}$, with the slope depending on the sign of $y$.
+
+# Example: two branches and their tangents
+
+On the circle with $r=5$, the derivative at $(3,4)$ is $-3/4$, giving the tangent
+
+$$
+y-4=-\frac34(x-3).
+$$
+
+Rearranging gives $3x+4y=25$. At the lower point $(3,-4)$ with the same $x=3$, the slope is $3/4$ and the tangent is $3x-4y=25$. At $(5,0)$, the denominator vanishes and $y'$ cannot be evaluated. Treating $x$ as a function of $y$ instead gives $dx/dy=-y/x=0$, so the tangent is the vertical line $x=5$.
+
+<img src="/images/calculus/03_Derivatives/implicit-circle.svg" alt="Circle of radius 5 with distinct tangents at (3,4), (3,-4), and (5,0)" width={800} height={480} />
+
+# A relation involving products and compositions
+
+Find the slope of $xy+y^2=6$ at $(1,2)$. Substitution gives $1\cdot2+4=6$, confirming that the point lies on the curve. The product and chain rules yield
+
+$$
+\begin{aligned}
+y+xy'+2yy'&=0,\\
+(x+2y)y'&=-y,\\
+y'&=-\frac{y}{x+2y}.
+\end{aligned}
+$$
+
+Thus $y'=-2/5$ at $(1,2)$. To obtain the second derivative, treat $y'$ itself as a function of $x$ and differentiate the original differentiated equation again.
+
+$$
+2y'+2(y')^2+(x+2y)y''=0.
+$$
+
+At the point this gives $y''=12/125$. We can recover not only the slope but also its rate of change directly from the relation.
+
+# Logical limits of implicit differentiation
+
+The procedure assumes the existence of a differentiable local function and derives an equation it must satisfy. The algebra alone does not establish existence. In general, for $F(x,y)=0$, if $F$ has continuous first partial derivatives and $F_y(a,b)\ne0$, the implicit function theorem guarantees a unique differentiable local branch $y(x)$ near $(a,b)$, assuming that point satisfies the relation. Partial derivatives and a rigorous proof of the theorem require multivariable calculus and analysis, so we state it only as a sufficient condition here. For example, the origin of $y^2=x^2$ is an intersection of two lines, and a unique branch cannot automatically be selected. Specify the point and branch as well as the relation and slope formula.

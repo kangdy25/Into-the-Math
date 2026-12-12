@@ -1,0 +1,65 @@
+---
+title: "The Second Derivative Test"
+date: 2026-12-12
+category: '04. Applications_of_Derivatives'
+order: 6
+---
+
+# Classifying extrema by changes of slope
+
+The first derivative test compares slopes on both sides of a critical point. The second derivative test instead classifies the point when its slope is zero and the rate of change of that slope is known. It is particularly convenient for twice differentiable functions.
+
+<Callout title="The second derivative test" type="default">
+
+Suppose $f$ is differentiable on an open neighborhood of $c$, $f'(c)=0$, and $f''(c)$ exists.
+
+- If $f''(c)>0$, then $f(c)$ is a strict local minimum.
+- If $f''(c)<0$, then $f(c)$ is a strict local maximum.
+- If $f''(c)=0$, the test is inconclusive.
+
+</Callout>
+
+Continuity of $f''$ is not required. In many applications an additional continuity assumption also helps describe the bending of the graph.
+
+# Proof from the difference quotient of the derivative
+
+By definition and $f'(c)=0$,
+
+$$
+f''(c)=\lim_{h\to0}\frac{f'(c+h)}{h}.
+$$
+
+If $f''(c)>0$, the definition of a limit implies that this quotient is positive for every sufficiently small nonzero $h$. Hence $f'(c+h)<0$ for $h<0$ and $f'(c+h)>0$ for $h>0$. Differentiability implies continuity, so the first derivative test gives a strict local minimum. If $f''(c)<0$, both signs reverse, giving a strict local maximum.
+
+The condition $f'(c)=0$ is essential. For instance, $f(x)=e^x$ has positive second derivative everywhere but also positive first derivative everywhere, so it has no local minimum.
+
+# Example: a quartic polynomial
+
+Consider $f(x)=x^4-4x^2$.
+
+$$
+\begin{aligned}
+f'(x)&=4x(x^2-2),\\
+f''(x)&=12x^2-8.
+\end{aligned}
+$$
+
+The critical numbers are $0,\pm\sqrt2$. Since $f''(0)=-8<0$, zero is a local maximum point with value zero. Since $f''(\pm\sqrt2)=16>0$, both points are local minima with value negative four. To establish that the latter are also absolute minima, observe separately that
+
+$$
+f(x)=(x^2-2)^2-4\ge-4.
+$$
+
+The second derivative test alone does not establish an absolute minimum.
+
+<img src="/images/calculus/04_Applications_of_Derivatives/second-derivative-test.svg" alt="Two local minima and a central local maximum of x⁴−4x²" width={800} height={480} />
+
+# Three possibilities when the second derivative vanishes
+
+The functions $x^4$, $-x^4$, and $x^3$ all have first and second derivatives equal to zero at zero. Yet the first has a strict local minimum, the second a strict local maximum, and the third no extremum. Comparing function values directly establishes each conclusion. A constant function also illustrates non-strict extrema.
+
+A zero second derivative does not imply absence of an extremum. Return to the first derivative test or the definition. Taylor's theorem will later provide another method using the order and sign of the first nonzero higher derivative.
+
+# Choosing a test
+
+The first derivative test is useful when the first derivative factors easily or the candidate is nondifferentiable. The second derivative test is efficient when its value at a critical number is easy to compute and nonzero. Both tests yield local conclusions, so optimization problems require separate consideration of endpoints and boundary behavior.

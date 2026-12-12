@@ -1,0 +1,98 @@
+---
+title: "Initial Value Problems"
+date: 2026-12-12
+category: '16. Differential_Equations'
+order: 3
+---
+
+# Mathematical conditions specifying an initial state
+
+A first-order ordinary differential equation $y'=f(t,y)$ together with a prescribed value of the function at one point is called an initial value problem (IVP). The initial time need not be zero, and the same terminology applies to independent variables other than time.
+
+
+$$
+y^{\prime}=f(t,y),\qquad y(t_0)=y_0.
+$$
+
+
+A solution must satisfy both the differential equation and the initial condition on an interval containing $t_0$. A second-order normal form $y''=F(t,y,y')$ generally requires $y(t_0)$ and $y'(t_0)$. In contrast, a boundary value problem prescribes values at different points. For instance, $y''+y=0$, $y(0)=y(\pi)=0$ admits every function $C\sin t$, so two conditions do not guarantee uniqueness.
+
+# Integral equations and existence
+
+When $f$ is continuous, the fundamental theorem of calculus establishes equivalence between the initial value problem and the integral equation
+
+
+$$
+y(t)=y_0+\int_{t_0}^{t}f(s,y(s))\,ds.
+$$
+
+
+Integrating the derivative gives this formula. Conversely, if a continuous function satisfies it, differentiating the integral recovers the equation and evaluating at the initial point recovers the data. It is not simply a quadrature formula, since the unknown $y(s)$ still appears inside the integral. Instead, it allows us to construct a solution as a fixed point.
+
+Peano's existence theorem states that continuity of $f$ on an open set guarantees at least one solution locally near each initial point. This is a local existence result, not a guarantee of uniqueness or existence for all time. Its general proof uses compactness of families of functions, such as the Arzelà–Ascoli theorem. Here we prove existence and uniqueness together under stronger hypotheses.
+
+# The Picard–Lindelöf theorem
+
+Assume that $f$ is continuous on a closed rectangle around the initial point and uniformly Lipschitz in the dependent variable. That is, for every common $t$ and admissible $u,v$, assume
+
+
+$$
+|f(t,u)-f(t,v)|\le L|u-v|.
+$$
+
+
+This must hold for some finite constant $L\ge0$. In particular, continuity of $\partial f/\partial y$ on the rectangle implies the Lipschitz condition by the extreme value and mean value theorems. A continuous partial derivative is sufficient, not necessary. For example, $f(t,y)=|y|$ is not differentiable at $y=0$ but has Lipschitz constant 1.
+
+Write the rectangle as $|t-t_0|\le a$, $|y-y_0|\le b$ and let $M=\max|f|$. Choose a sufficiently small positive $h\le a$ with $Mh\le b$ and $Lh<1$. On $I=[t_0-h,t_0+h]$, consider continuous functions with $|u(t)-y_0|\le b$, and define the integral operator $T$.
+
+
+$$
+(Tu)(t)=y_0+\int_{t_0}^t f(s,u(s))\,ds.
+$$
+
+
+The integral has absolute value at most $Mh$, so $T$ maps this set of functions into itself. Using the supremum norm $\|u\|_\infty=\max_{t\in I}|u(t)|$ gives
+
+
+$$
+\|Tu-Tv\|_\infty\le hL\|u-v\|_\infty.
+$$
+
+
+Define Picard iteration by $u_0(t)=y_0$ and $u_{n+1}=Tu_n$. With $q=hL<1$, differences between successive iterates shrink geometrically. For $m>n$, the triangle inequality and geometric series give
+
+
+$$
+\|u_m-u_n\|_\infty\le\frac{q^n}{1-q}\|u_1-u_0\|_\infty.
+$$
+
+
+The iterates are therefore uniformly Cauchy. Completeness of the real numbers gives a pointwise limit, and the displayed bound gives uniform convergence. A uniform limit of continuous functions is continuous and preserves the range restriction. The Lipschitz bound for $T$ then implies $Tu=u$ for the limit $u$. Equivalence with the integral equation proves existence. Two fixed points $u,v$ satisfy $\|u-v\|_\infty\le q\|u-v\|_\infty$ and must coincide. Any other local solution remains in the rectangle on a sufficiently small interval about the initial point, so the same argument makes it agree there. This is local uniqueness.
+
+# Iteration and failure of uniqueness
+
+For $y'=y$, $y(0)=1$, iteration of the integral operator gives $u_0=1$, $u_1=1+t$, and $u_2=1+t+t^2/2$. By induction,
+
+
+$$
+u_n(t)=\sum_{k=0}^n\frac{t^k}{k!},\qquad \lim_{n\to\infty}u_n(t)=e^t.
+$$
+
+
+<img src="/images/calculus/16_Differential_Equations/picard-iterates.svg" alt="Picard iterates approaching the exponential solution" width={800} height={480} />
+
+Continuity alone can fail to guarantee uniqueness. For $y'=2\sqrt{|y|}$, $y(0)=0$, the right-hand side is continuous but not Lipschitz in $y$ near zero. For every $a\ge0$, the following function solves the equation on the real line.
+
+
+$$
+y_a(t)=\begin{cases}0,&t\le a,\\(t-a)^2,&t>a.\end{cases}
+$$
+
+
+At the joining point $a$, both one-sided derivatives equal zero, and the equation holds elsewhere as well. The constant solution $y=0$ is another possibility. Thus solutions with the same initial value may remain at rest for arbitrary times before growing. Without uniqueness hypotheses, intersecting solution curves in a direction field cannot be ruled out.
+
+<img src="/images/calculus/16_Differential_Equations/nonunique-ivp.svg" alt="Solutions with different waiting times through the same initial point" width={800} height={480} />
+
+# Local and maximal solutions
+
+The Lipschitz condition guarantees a solution near the initial point. Yet for $y'=y^2$, $y(0)=1$, the right-hand side is smooth everywhere while the solution $1/(1-t)$ blows up at $t=1$. Local uniqueness is therefore distinct from global existence. Also, $y'=1/t$ with $t_0=0$ has no solution to the initial value problem because the equation is undefined there. In applying a model, check the domain of the equation, the initial point, and the maximal interval of the solution.

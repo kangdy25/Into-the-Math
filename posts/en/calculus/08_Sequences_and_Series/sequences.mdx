@@ -1,0 +1,69 @@
+---
+title: "Sequences and Their Limits"
+date: 2026-12-12
+category: '08. Sequences_and_Series'
+order: 1
+---
+
+# Discrete inputs and infinitely many terms
+
+Recording a state by iteration count rather than continuous time produces a function on the natural numbers. Newton iterates, approximations obtained by refining a partition, and a quantity reduced by a fixed proportion each month are examples of sequences. This chapter considers real sequences, normally starting at index 1. Indexing may also begin at zero or another integer when specified.
+
+A sequence is a function $a:\mathbb N\to\mathbb R$, written $a(n)=a_n$. Distinguish the entire sequence $(a_n)$ from its individual term $a_n$. Unlike a set, a sequence retains order and repetition. For example, $1,-1,1,-1,\ldots$ has infinitely many terms despite taking only two values.
+
+# Explicit formulas and recurrences
+
+An explicit formula computes a term directly from its index. A recurrence relation specifies subsequent terms using earlier terms and also requires initial data. For example, the initial value $a_1=3$ and the recurrence $a_{n+1}=a_n/2$ determine the explicit expression
+
+$$
+a_n=3\left(\frac12\right)^{n-1}.
+$$
+
+Induction verifies the formula: the first term is 3, and division by 2 carries the proposed formula for term $n$ to term $n+1$. The recurrence alone, without the initial value, does not specify a unique sequence.
+
+# The precise meaning of a limit
+
+A sequence approaching $L$ means more than having a few terms near $L$. Every sufficiently late term must lie within any prescribed positive tolerance.
+
+<Callout title="Sequence limit: the epsilon-N definition" type="default">
+
+$$
+\lim_{n\to\infty}a_n=L
+\iff
+\forall\varepsilon>0\ \exists N\in\mathbb N:\ n\ge N\Rightarrow |a_n-L|<\varepsilon.
+$$
+
+</Callout>
+
+Here $N$ may depend on $\varepsilon$, but once chosen it must work for every $n$ beyond the threshold. A convergent sequence need never attain its limit. For instance, $a_n=2+1/n$ is always greater than 2 yet converges to 2.
+
+## Example: selecting a tolerance threshold
+
+Prove that $a_n=(2n+3)/(n+1)$ tends to 2. First simplify its error.
+
+$$
+|a_n-2|=\frac1{n+1}.
+$$
+
+For arbitrary $\varepsilon>0$, choose $N=\lceil1/\varepsilon\rceil$. If $n\ge N$, then $n+1>1/\varepsilon$, making the error smaller than $\varepsilon$. Thus the limit is 2 by definition. For tolerance 0.1, $N=10$ suffices. In general, a convergence proof need not establish that the chosen threshold is minimal.
+
+<img src="/images/calculus/08_Sequences_and_Series/epsilon-band.svg" alt="The sequence (2n+3)/(n+1), limit 2, and tolerance band 0.1" width={800} height={480} />
+
+# Connecting sequence and function limits
+
+If $f$ is defined for all sufficiently large real inputs, $f(x)\to L$ as $x\to\infty$, and $a_n=f(n)$ for all sufficiently large integers, then $a_n\to L$. Choose an integer $N$ above the real threshold $M$ in the function-limit definition. Consequently, function limit laws and L'Hôpital's rule may be applied to a real-variable extension before restricting to integers.
+
+The converse fails. The function $f(x)=\sin(2\pi x)$ is zero at every integer, so $f(n)\to0$, yet it oscillates indefinitely on the real line. A sequence graph consists of discrete points, not a continuous curve.
+
+## Example: rational expressions and exponential decay
+
+Evaluate the following two limits.
+
+$$
+\begin{aligned}
+\lim_{n\to\infty}\frac{3n^2-1}{2n^2+n}&=\lim_{n\to\infty}\frac{3-1/n^2}{2+1/n}=\frac32,\\
+\lim_{n\to\infty}\frac{n}{2^n}&=\lim_{x\to\infty}\frac{x}{e^{x\ln2}}=0.
+\end{aligned}
+$$
+
+For the second expression, L'Hôpital's rule applies to the real-variable indeterminate form $\infty/\infty$, giving numerator 1 and denominator $(\ln2)e^{x\ln2}$. The dominance of exponential growth over linear growth will help explain rates of series convergence.

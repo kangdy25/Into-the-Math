@@ -1,0 +1,69 @@
+---
+title: "Termwise Differentiation and Integration"
+date: 2026-12-12
+category: '09. Power_and_Taylor_Series'
+order: 4
+---
+
+# Exchanging Infinite Summation and Calculus
+
+Finite polynomials can be differentiated and integrated term by term. For an infinite sum the corresponding interchange with a limit requires justification. For example, $f_n(x)=\sin(nx)/n$ converges uniformly to zero on the real line, but $f_n'(0)=1$. The limit of derivatives need not be the derivative of the limit. Power series possess stronger convergence properties inside their radius, making the interchange valid there.
+
+# The Termwise Calculus Theorem
+
+<Callout title="Differentiation and integration inside the radius" type="default">
+
+If $f(x)=\sum_{n=0}^{\infty}c_n(x-a)^n$ has radius $R>0$, then for $|x-a|<R$,
+
+$$
+\begin{aligned}
+f'(x)&=\sum_{n=1}^{\infty}nc_n(x-a)^{n-1},\\
+\int_a^x f(t)\,dt&=\sum_{n=0}^{\infty}\frac{c_n}{n+1}(x-a)^{n+1}.
+\end{aligned}
+$$
+
+Both new series have radius $R$. Convergence at endpoints must be checked separately.
+
+</Callout>
+
+## Uniform Convergence and Proof
+
+Choose $0<r<s<R$. Absolute convergence at distance $s$ implies a bound $|c_n|s^n\le M$. Set $q=r/s<1$. For every $|x-a|\le r$,
+
+$$
+|c_n(x-a)^n|\le Mq^n,\qquad |nc_n(x-a)^{n-1}|\le\frac{M}{s}nq^{n-1}.
+$$
+
+Both bounding series converge; the ratio test verifies the second. The tails of the partial sums and their derivatives are thus dominated by tails independent of $x$. Both sequences converge uniformly on the closed interval. A uniform limit of continuous functions is continuous: fix a partial sum within one third of a prescribed tolerance, apply continuity of that sum, and use the triangle inequality.
+
+Apply the fundamental theorem to the partial sum $S_N$, writing $g$ for the uniform limit of the derivatives:
+
+$$
+S_N(x)=c_0+\int_a^x S_N'(t)\,dt.
+$$
+
+The integration error is at most $r\sup_{|t-a|\le r}|S_N'(t)-g(t)|$, which tends to zero. Thus $f(x)=c_0+\int_a^x g(t)\,dt$, and continuity of $g$ and the fundamental theorem imply $f'=g$. The integral formula follows from uniform convergence of $S_N$ by the same estimate. Every interior point belongs to a suitable closed interval, proving the formulas throughout the interior.
+
+To see why the radii are unchanged, differentiation multiplies coefficients by $n$ and lowers the degree by one. Since $n^{1/n}\to1$, the root limit superior is unchanged. More precisely, for $x\ne a$ convergence of the derivative series is equivalent to convergence of $\sum nc_n(x-a)^n$, which has the same radius by the root test. Integration divides coefficients by $n+1$ and raises the degree by one, giving the same conclusion.
+
+# Examples: Logarithm and Arctangent
+
+Replace the argument of the geometric series by $-t$ and integrate from zero to $x$:
+
+$$
+\ln(1+x)=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^n}{n},\qquad |x|<1.
+$$
+
+Integrating the expansion of $1/(1+t^2)$ likewise gives
+
+$$
+\arctan x=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{2n+1},\qquad |x|<1.
+$$
+
+At $x=1/2$, the cubic partial sum for arctangent equals $11/24$. The alternating-series error bound gives error at most $1/160$. The exact value, approximately 0.463648, lies within that tolerance. Both expansions were derived in the interior, so equality to the function at endpoints requires additional justification.
+
+<img src="/images/calculus/09_Power_and_Taylor_Series/arctan-partials.svg" alt="Arctangent and its degree-one, degree-three, and degree-seven approximations" width={800} height={480} />
+
+# How Endpoints Can Change
+
+The series $\sum_{n=1}^{\infty}x^n/n^2$ converges absolutely at both endpoints. Its first derivative series $\sum_{n=1}^{\infty}x^{n-1}/n$ converges conditionally at $x=-1$ and diverges at $x=1$. Differentiating again gives terms whose magnitudes $(n-1)/n$ fail to tend to zero at either endpoint. All three radii are one, but their convergence intervals differ. Use the termwise formulas in the open interval and treat differentiability at boundary points as a separate analytical question.

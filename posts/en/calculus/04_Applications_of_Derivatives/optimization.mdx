@@ -1,0 +1,68 @@
+---
+title: "Optimization Problems"
+date: 2026-12-12
+category: '04. Applications_of_Derivatives'
+order: 12
+---
+
+# Objective functions and feasible inputs
+
+Optimization seeks to maximize or minimize a quantity subject to constraints. Differentiation identifies and classifies candidates, but first the problem must be modeled as a mathematical function. To maximize a container's volume given limited material, for instance, the volume function must incorporate the constraints on its dimensions.
+
+The objective function is the quantity to maximize or minimize; the feasible set contains inputs satisfying the constraints. An optimizer is an input giving the best objective value over the entire feasible set. Local extrema are only candidates and do not guarantee global optimality.
+
+# Example: fencing a rectangle
+
+A rectangular enclosure adjoins a straight wall. A 60 m length of fencing encloses only the remaining three sides. Let $x$ m be the side perpendicular to the wall and $y$ m the parallel side. The constraint and objective are
+
+$$
+2x+y=60,\qquad A=xy.
+$$
+
+Eliminating $y$ using $y=60-2x$ gives
+
+$$
+A(x)=60x-2x^2,\qquad 0\le x\le30.
+$$
+
+A genuine rectangle requires $0<x<30$, but a continuous extension admitting degenerate zero-area endpoints allows use of the extreme value theorem. The critical number satisfies
+
+$$
+A'(x)=60-4x=0\quad\Longrightarrow\quad x=15.
+$$
+
+Then $y=30$ m and $A(15)=450$ m². Both endpoint areas are zero and there is only one interior candidate, so this is the absolute maximum. Also $A''=-4<0$, confirming a strict local maximum. The optimal ratio of dimensions is 1:2 because only three sides, not four, consume fencing.
+
+# Example: an open box from a square sheet
+
+Cut squares of side $x$ cm from all four corners of a square sheet with side 12 cm, then fold to make an open-top box. Neglect material thickness and folding allowances. Its height is $x$, and its square base has side $12-2x$, giving
+
+$$
+V(x)=x(12-2x)^2,\qquad 0\le x\le6.
+$$
+
+<img src="/images/calculus/04_Applications_of_Derivatives/optimization.svg" alt="A 12 cm square with four corner squares of side x removed, and the volume function with maximum at x=2" width={800} height={480} />
+
+The product rule gives
+
+$$
+V'(x)=(12-2x)(12-6x).
+$$
+
+The only critical number in the open interval is $x=2$; $x=6$ is an endpoint. We have $V(0)=V(6)=0$ and $V(2)=2\cdot8^2=128$ cm³. Since $V'>0$ for $0<x<2$ and $V'<0$ for $2<x<6$, the unique absolute maximum occurs at $x=2$. The resulting box has an 8 cm by 8 cm base and a height of 2 cm.
+
+# Existence on unbounded domains and at boundaries
+
+An optimum may exist without a closed bounded interval, but its existence needs a separate argument. Suppose we minimize $C(x)=x+9/x$ for positive $x$.
+
+$$
+C'(x)=1-\frac9{x^2}.
+$$
+
+The derivative is negative before $x=3$ and positive afterward, so $C(3)=6$ is the global minimum. As $x\to0^+$ and $x\to\infty$, the cost grows without bound. In contrast, minimizing $C(x)=1/x$ on the same domain gives infimum zero but no finite input attaining it. Having no critical numbers does not imply that no optimum exists: on a closed interval an endpoint may be optimal.
+
+# Interpretation and limitations of models
+
+Begin by assigning variables and units, formulate the objective and constraints, and determine the feasible set. Examine interior critical points, nondifferentiable points, endpoints, and limits at infinite boundaries to select the absolute optimum. Translate the result back into the original variables and verify that it satisfies the constraints.
+
+Real designs may impose additional restrictions on integer dimensions, material thickness, or manufacturing cost. If the box cut length must be an integer, compare allowed integer candidates rather than relying only on the continuous optimizer. Here two is an integer and gives the same optimum, but rounding a continuous optimizer is not sufficient in general.

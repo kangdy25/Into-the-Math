@@ -1,0 +1,63 @@
+---
+title: 'One-Sided Limits'
+date: 2026-12-11
+category: '02. Limits_and_Continuity'
+order: 2
+---
+
+# Why direction of approach matters
+
+On the real line, inputs may approach a point from the left or from the right. We must distinguish these directions for piecewise-defined functions and at endpoints of a domain. The limit as inputs $x<a$ approach $a$ is called the left-hand limit, and the limit as inputs $x>a$ approach $a$ is called the right-hand limit.
+
+$$
+\lim_{x\to a^-}f(x)=L_-,\qquad
+\lim_{x\to a^+}f(x)=L_+.
+$$
+
+The superscripts $-$ and $+$ specify the direction of the input, not the sign of the output. To discuss a limit from a given side, there must be domain points on that side arbitrarily close to $a$. Otherwise we do not discuss a limit from that direction in the usual sense.
+
+# Conditions for a two-sided limit
+
+Suppose $a$ is an accumulation point of the domain from both sides, meaning that domain points lie arbitrarily close to it on either side. Then the finite two-sided limit $\lim_{x\to a}f(x)=L$ exists if and only if both one-sided limits exist and equal the same number $L$.
+
+Necessity follows because error control valid for approach from both directions also applies to either side separately. For sufficiency, obtain input distance restrictions on each side that make the output error as small as desired. Choosing the smaller distance restriction works for both sides. This reasoning can be expressed rigorously using the epsilon-delta definition introduced later.
+
+## Example: a piecewise jump
+
+$$
+f(x)=\begin{cases}
+x+1&x<2,\\
+5&x=2,\\
+2x-3&x>2.
+\end{cases}
+$$
+
+For $x<2$, we use the line $x+1$, whose values approach 3 as $x$ approaches 2. On the right, we use the line $2x-3$, whose values approach 1. Thus
+
+$$
+\lim_{x\to2^-}f(x)=3,\qquad
+\lim_{x\to2^+}f(x)=1.
+$$
+
+Because the two values differ, $\lim_{x\to2}f(x)$ does not exist. Changing $f(2)=5$ to either 1 or 3 would not create a two-sided limit.
+
+<img src="/images/calculus/02_Limits_and_Continuity/one-sided-jump.svg" alt="Piecewise function with left limit 3, right limit 1, and function value 5 at x=2" width={800} height={480} />
+
+## Example: signs on either side
+
+Let $g(x)=|x|/x$ for $x\ne0$. If $x<0$, then $|x|=-x$, so $g(x)=-1$; if $x>0$, then $g(x)=1$. Therefore,
+
+$$
+\lim_{x\to0^-}g(x)=-1,\qquad
+\lim_{x\to0^+}g(x)=1.
+$$
+
+The two-sided limit does not exist. A numerator and denominator both approaching zero do not imply that their quotient approaches zero. The signs on each side must be investigated separately.
+
+# Limits at domain endpoints
+
+The natural domain of $f(x)=\sqrt{x}$ is $[0,\infty)$. As $x\to0^+$, the output approaches zero. Indeed, for any desired output tolerance $\varepsilon>0$, the inequality $0<x<\varepsilon^2$ implies $0<\sqrt{x}<\varepsilon$. There are no domain points to the left of zero, so a left-hand limit of this real-valued function is not considered.
+
+In this text we distinguish limits at two-sided accumulation points from limits at one-sided accumulation points, explicitly writing a direction such as $x\to0^+$ at an endpoint. In the more general domain-relative convention of analysis, one may write $\lim_{x\to0}\sqrt{x}=0$ even at the domain endpoint. The notations are not contradictory; their conventions about the input set differ.
+
+One-sided limits are necessary to describe continuity at endpoints, discontinuities of piecewise functions, and the directions of vertical asymptotes. In differentiation, we will likewise examine whether left-hand and right-hand difference quotients have the same limit.

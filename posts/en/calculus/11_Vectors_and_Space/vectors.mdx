@@ -1,0 +1,83 @@
+---
+title: "Vectors and Vector Operations"
+date: 2026-12-12
+category: '11. Vectors_and_Space'
+order: 1
+---
+
+# Position and displacement
+
+Temperature and mass can be expressed by a single real number, but describing a displacement requires both magnitude and direction. A quantity with these two attributes is a vector; a single real-valued quantity is a scalar. Throughout this chapter the axes of Euclidean space are mutually perpendicular and use the same length unit.
+
+A point $P=(p_1,p_2,p_3)$ specifies a location. The displacement from $P$ to $Q=(q_1,q_2,q_3)$ is determined by coordinate differences. Displacements with identical components are treated as the same free vector even if their starting points differ. With origin $O$, the position vector $\overrightarrow{OP}$ corresponds uniquely to $P$, but a location and a displacement play different roles.
+
+$$
+\overrightarrow{PQ}=\langle q_1-p_1,q_2-p_2,q_3-p_3\rangle.
+$$
+
+# Components and the standard basis
+
+A vector is defined as an ordered pair or triple of real numbers. More generally, $\mathbb R^n$ is the space of ordered lists of $n$ real numbers. Two vectors are equal exactly when all corresponding components are equal. In three dimensions the standard basis $\mathbf i,\mathbf j,\mathbf k$ gives a unique representation of every vector.
+
+$$
+\begin{aligned}
+\mathbf i&=\langle1,0,0\rangle,\quad \mathbf j=\langle0,1,0\rangle,\quad \mathbf k=\langle0,0,1\rangle,\\
+\mathbf u&=\langle u_1,u_2,u_3\rangle=u_1\mathbf i+u_2\mathbf j+u_3\mathbf k.
+\end{aligned}
+$$
+
+We use a right-handed coordinate system: curling the fingers of the right hand from the positive $x$-axis toward the positive $y$-axis makes the thumb point along positive $z$. This orientation matters for the cross product later.
+
+# Addition and scalar multiplication
+
+For $\mathbf u,\mathbf v\in\mathbb R^n$ and a real number $c$, addition and scalar multiplication are defined componentwise.
+
+$$
+(\mathbf u+\mathbf v)_i=u_i+v_i,\qquad (c\mathbf u)_i=cu_i\quad (1\le i\le n).
+$$
+
+Geometrically addition is represented by placing the tail of the second arrow at the head of the first, or by taking the diagonal of the parallelogram. Indeed $\overrightarrow{PQ}+\overrightarrow{QR}=\overrightarrow{PR}$ because the coordinates of the intermediate point cancel. A positive multiplier changes magnitude without reversing direction; a negative multiplier reverses direction as well. A zero multiplier produces the zero vector.
+
+Since each component follows real arithmetic, vector addition is commutative and associative, and scalar multiplication distributes over addition. For example $[c(\mathbf u+\mathbf v)]_i=c(u_i+v_i)=cu_i+cv_i$ proves distributivity in every component.
+
+$$
+\begin{aligned}
+\mathbf u+\mathbf v&=\mathbf v+\mathbf u,\\
+\mathbf u+(\mathbf v+\mathbf w)&=(\mathbf u+\mathbf v)+\mathbf w,\\
+c(\mathbf u+\mathbf v)&=c\mathbf u+c\mathbf v,\\
+(c+d)\mathbf u&=c\mathbf u+d\mathbf u,\\
+c(d\mathbf u)&=(cd)\mathbf u.
+\end{aligned}
+$$
+
+# Example: sum and difference
+
+Let $\mathbf u=\langle3,1\rangle$ and $\mathbf v=\langle-1,2\rangle$. Then
+
+$$
+\begin{aligned}
+\mathbf u+\mathbf v&=\langle2,3\rangle,\\
+\mathbf u-\mathbf v&=\langle4,-1\rangle,\\
+2\mathbf u-\mathbf v&=\langle7,0\rangle.
+\end{aligned}
+$$
+
+The difference $\mathbf u-\mathbf v$ points from the tip of $\mathbf v$ to the tip of $\mathbf u$ when both tails are placed at the origin. Do not confuse that direction with the diagonal for the sum.
+
+<img src="/images/calculus/11_Vectors_and_Space/vector-addition.svg" alt="Parallelogram for vector addition and difference between the tips" width={800} height={480} />
+
+# Example: linear combinations and interpolation
+
+A sum of scalar multiples is a linear combination. Find the point $R$ on the segment from $P=(1,2,-1)$ to $Q=(5,0,3)$ at three quarters of the distance from $P$. Add the corresponding fraction of the displacement to the position vector of $P$.
+
+$$
+\begin{aligned}
+\overrightarrow{PQ}&=\langle4,-2,4\rangle,\\
+\overrightarrow{OR}&=\overrightarrow{OP}+\tfrac34\overrightarrow{PQ}\\
+&=\langle4,1/2,2\rangle.
+\end{aligned}
+$$
+
+In general $(1-t)\overrightarrow{OP}+t\overrightarrow{OQ}$ describes the segment for $0\le t\le1$ and the entire line for all real $t$ when the points are distinct. Since the coefficients sum to one, changing the origin leaves the geometric point unchanged. This representation is used in linear interpolation in computer graphics and in parametrizing lines.
+
+The zero vector is the unique vector whose components are all zero and has no distinguished direction. Two displacements may cancel to produce it. When adding physical quantities, as in combining forces, their dimensions and units must agree. Equal numbers of components alone do not make physically different quantities compatible.

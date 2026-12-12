@@ -1,0 +1,68 @@
+---
+title: '삼각함수와 역삼각함수'
+date: 2026-12-11
+category: '01. Functions'
+order: 9
+---
+
+# 각도와 라디안
+
+삼각함수(trigonometric function)는 회전과 주기적 변화를 나타냅니다. 미적분학에서는 각을 라디안(radian)으로 측정합니다. 반지름 $r>0$인 원에서 중심각에 대응하는 부호 있는 호의 길이를 $s$라 하면 각의 라디안 측정값은 $\theta=s/r$입니다. 반시계 방향을 양으로 정합니다. 한 바퀴의 호 길이가 $2\pi r$이므로 한 바퀴는 $2\pi$ 라디안입니다.
+
+$$
+180^\circ=\pi\ \text{rad}.
+$$
+
+예를 들어 $60^\circ=\pi/3$ 라디안입니다. 반지름이 2m이면 이 각의 호 길이는 $2\pi/3$m입니다. 라디안은 길이의 비이므로 무차원입니다. 삼각함수 미분 공식에 추가적인 단위 변환 계수가 나타나지 않으려면 입력 각을 라디안으로 해석해야 합니다.
+
+# 단위원에서의 정의
+
+원점 중심, 반지름 1인 원에서 양의 $x$축을 시작으로 각 $\theta$만큼 회전한 점을 $(x,y)$라고 합시다. 코사인과 사인을 각각 $\cos\theta=x$, $\sin\theta=y$로 정의합니다. 따라서
+
+$$
+\sin^2\theta+\cos^2\theta=1
+$$
+
+입니다. 이는 단위원의 방정식에서 직접 따릅니다. 탄젠트는 $\cos\theta\ne0$인 곳에서 $\tan\theta=\sin\theta/\cos\theta$로 정의합니다. 역수로 정의되는 함수는 $\sec\theta=1/\cos\theta$, $\csc\theta=1/\sin\theta$, $\cot\theta=\cos\theta/\sin\theta$이며 각 분모가 0인 곳은 제외합니다.
+
+<img src="/images/calculus/01_Functions/unit-circle.svg" alt="단위원에서 파이 나누기 3의 각에 해당하는 점과 좌표 및 호" width={800} height={480} />
+
+예를 들어 $\theta=\pi/3$일 때 $(x,y)=(1/2,\sqrt3/2)$입니다. 따라서 $\cos(\pi/3)=1/2$, $\sin(\pi/3)=\sqrt3/2$, $\tan(\pi/3)=\sqrt3$입니다. 사인과 코사인의 치역은 $[-1,1]$, 탄젠트의 치역은 $\mathbb R$이며 탄젠트의 정의역에서 $\pi/2+k\pi$ ($k\in\mathbb Z$)를 제외합니다.
+
+## 덧셈정리와 주기성
+
+각 $\alpha$의 회전은 점 $(x,y)$를 $(x\cos\alpha-y\sin\alpha,x\sin\alpha+y\cos\alpha)$로 옮깁니다. 단위원 위의 각 $\beta$에 해당하는 점 $(\cos\beta,\sin\beta)$에 이 변환을 적용하면
+
+$$
+\begin{aligned}
+\cos(\alpha+\beta)&=\cos\alpha\cos\beta-\sin\alpha\sin\beta,\\
+\sin(\alpha+\beta)&=\sin\alpha\cos\beta+\cos\alpha\sin\beta.
+\end{aligned}
+$$
+
+이 회전 공식은 회전된 두 단위 좌표축의 성분을 각각 계산하여 얻습니다. $\beta=\alpha$를 대입하면 $\sin(2\alpha)=2\sin\alpha\cos\alpha$, $\cos(2\alpha)=\cos^2\alpha-\sin^2\alpha$입니다. 또 한 바퀴 회전해도 같은 점으로 돌아오므로 사인과 코사인의 기본주기는 $2\pi$이며 탄젠트의 기본주기는 $\pi$입니다. 사인은 기함수, 코사인은 우함수입니다.
+
+<img src="/images/calculus/01_Functions/trigonometric-graphs.svg" alt="마이너스 2파이부터 2파이까지 사인과 코사인 그래프" width={800} height={480} />
+
+# 역삼각함수와 주값
+
+사인, 코사인, 탄젠트는 자연 정의역 전체에서 단사가 아니므로 적절한 구간으로 정의역을 제한하여 역함수를 정의합니다. 역삼각함수(inverse trigonometric function)는 입력 비율에 해당하는 하나의 주값 각도를 반환합니다.
+
+| 역함수 | 정의역 | 치역 |
+|---|---|---|
+| $\arcsin x$ | $[-1,1]$ | $[-\pi/2,\pi/2]$ |
+| $\arccos x$ | $[-1,1]$ | $[0,\pi]$ |
+| $\arctan x$ | $\mathbb R$ | $(-\pi/2,\pi/2)$ |
+
+예를 들어 $\sin(5\pi/6)=1/2$이지만 $\arcsin(1/2)=\pi/6$입니다. 일반적으로 $\arcsin(\sin\theta)=\theta$는 $\theta\in[-\pi/2,\pi/2]$일 때에만 성립합니다. 반면 $\sin(\arcsin x)=x$는 모든 $x\in[-1,1]$에서 성립합니다. $\sin^{-1}x$는 문맥상 $\arcsin x$를 뜻할 수 있으나 $1/\sin x$는 $\csc x$로 구별합니다.
+
+## 예제: 역삼각함수의 합성
+
+$u\in\mathbb R$에 대해 $\theta=\arctan u$라고 합시다. 정의에 따라 $\tan\theta=u$, $-\pi/2<\theta<\pi/2$이므로 $\cos\theta>0$입니다. 피타고라스 항등식을 $\cos^2\theta$로 나누면 $1+\tan^2\theta=1/\cos^2\theta$입니다. 따라서
+
+$$
+\cos(\arctan u)=\frac1{\sqrt{1+u^2}},\qquad
+\sin(\arctan u)=\frac{u}{\sqrt{1+u^2}}.
+$$
+
+양의 제곱근을 선택한 이유는 주값 구간에서 코사인이 양수이기 때문입니다. 예를 들어 $u=-3/4$일 때 사인은 $-3/5$, 코사인은 $4/5$입니다. 이러한 합성은 각도를 직접 계산하지 않고도 삼각치환적분을 단순화하는 데 활용됩니다.

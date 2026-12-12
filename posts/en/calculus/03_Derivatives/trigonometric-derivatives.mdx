@@ -1,0 +1,71 @@
+---
+title: 'Derivatives of Trigonometric Functions'
+date: 2026-12-11
+category: '03. Derivatives'
+order: 8
+---
+
+# Radians and two fundamental limits
+
+Trigonometric differentiation is simplest when angles are measured in radians. For a unit circle and $0<h<\pi/2$, comparing the areas of an inscribed triangle, a sector, and a tangent triangle gives $\sin h<h<\tan h$. Dividing by positive quantities yields $\cos h<\sin h/h<1$. Since $\cos h\to1$ and $\sin h/h$ is even, the squeeze theorem provides the two-sided limit.
+
+<img src="/images/calculus/03_Derivatives/trig-limit.svg" alt="Area comparison of an inscribed triangle, a sector, and a tangent triangle in the unit circle" width={800} height={480} />
+
+$$
+\lim_{h\to0}\frac{\sin h}{h}=1.
+$$
+
+The second limit follows from the identity $1-\cos h=2\sin^2(h/2)$.
+
+$$
+\lim_{h\to0}\frac{\cos h-1}{h}
+=-\lim_{h\to0}\sin(h/2)\frac{\sin(h/2)}{h/2}=0.
+$$
+
+# Derivatives of sine and cosine
+
+The angle-addition identity gives
+
+$$
+\begin{aligned}
+\frac{\sin(x+h)-\sin x}{h}
+&=\sin x\frac{\cos h-1}{h}\\
+&\quad+\cos x\frac{\sin h}{h}.
+\end{aligned}
+$$
+
+The two fundamental limits yield $D(\sin x)=\cos x$. Apply the cosine addition identity in the same way.
+
+$$
+\begin{aligned}
+\frac{\cos(x+h)-\cos x}{h}
+&=\cos x\frac{\cos h-1}{h}\\
+&\quad-\sin x\frac{\sin h}{h}.
+\end{aligned}
+$$
+
+Hence $D(\cos x)=-\sin x$. Both functions are differentiable on the entire real line.
+
+# The remaining trigonometric functions
+
+Applying the quotient rule to $\tan x=\sin x/\cos x$ gives
+
+$$
+D(\tan x)=\frac{\cos^2x+\sin^2x}{\cos^2x}=\sec^2x.
+$$
+
+The same quotient and reciprocal rules give the following results.
+
+| Function | Derivative |
+|---|---|
+| $\cot x$ | $-\csc^2x$ |
+| $\sec x$ | $\sec x\tan x$ |
+| $\csc x$ | $-\csc x\cot x$ |
+
+Tangent and secant require $\cos x\ne0$; cotangent and cosecant require $\sin x\ne0$. The derivative formula does not extend beyond the domain of the original function.
+
+# Example: oscillation and frequency
+
+Suppose a particle has displacement $s(t)=0.2\cos(5t)$ m, with $t$ in seconds and angular frequency 5 in rad/s. By the chain rule its velocity is $v(t)=-\sin(5t)$ m/s. Differentiating again gives acceleration $a(t)=-5\cos(5t)$ m/s². At $t=0$ the displacement is 0.2 m, the velocity is zero, and the acceleration is -5 m/s². At maximum displacement, instantaneous velocity may be zero without acceleration being zero.
+
+If the angle is expressed numerically in degrees as $d$, differentiate $\sin(\pi d/180)$ instead. The degree-based formula is $\frac{d}{dd}\sin(\pi d/180)=(\pi/180)\cos(\pi d/180)$. The radian convention is part of the differentiation formula.

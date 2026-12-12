@@ -1,0 +1,77 @@
+---
+title: "Cylindrical Coordinates"
+date: 2026-12-12
+category: '14. Multiple_Integrals'
+order: 6
+---
+
+
+# Adding height to polar coordinates
+
+Cylindrical coordinates describe a spatial point by its distance $r$ from the $z$-axis, its azimuth $\theta$ in the $xy$-plane, and its height $z$. Take $r\ge0$ and measure angles in radians, usually with $0\le\theta<2\pi$. The Cartesian transformation is
+
+
+
+$$
+x=r\cos\theta,\quad y=r\sin\theta,\quad z=z,\qquad r=\sqrt{x^2+y^2}.
+$$
+
+When $r>0$, determine $\theta$ using the quadrant-aware inverse tangent of Chapter 10. On the axis, $r=0$ and every angle represents the same point. The surfaces $r=c>0$, $\theta=c$, and $z=c$ are respectively a cylinder, a half-plane bounded by the axis, and a horizontal plane. For example, $(-1,\sqrt3,4)$ has coordinates $(2,2\pi/3,4)$. Note that $r$ is distance from the axis, not spatial distance from the origin.
+
+<img src="/images/calculus/14_Multiple_Integrals/cylindrical-point.svg" alt="Cylindrical coordinates of a point and its xy projection" width={800} height={480} />
+
+# Derivation of the volume element
+
+Extrude an annular sector over a height $\Delta z$ to obtain a small cylindrical wedge. By the calculation in Section 4 its exact volume is
+
+
+
+$$
+\Delta V=\left(r+\frac{\Delta r}{2}\right)\Delta r\Delta\theta\Delta z.
+$$
+
+<img src="/images/calculus/14_Multiple_Integrals/cylindrical-cell.svg" alt="Volume element formed by extruding an annular sector" width={800} height={480} />
+
+As the actual cell diameters tend to zero, continuity guarantees convergence of the sampled sums. Taking midpoint radii in the formula yields the volume element $dV=r\,dr\,d\theta\,dz$. This factor remains regardless of integration order. For a general solid described by $\theta\in[\alpha,\beta]$, $r\in[a(\theta),b(\theta)]$, and $z\in[g_1(r,\theta),g_2(r,\theta)]$,
+
+
+
+$$
+\iiint_E f\,dV=\int_\alpha^\beta\int_{a(\theta)}^{b(\theta)}\int_{g_1}^{g_2} f(r\cos\theta,r\sin\theta,z)\,r\,dz\,dr\,d\theta.
+$$
+
+Here radii are nonnegative, the angular span is at most $2\pi$, and we assume continuous boundaries and a bounded solid. Duplication on the axis or the starting and ending half-planes has zero volume. The general change-of-variables theorem gives the same result, but here we have started with exact wedge volumes.
+
+# Example: a solid between a paraboloid and a plane
+
+Find the volume above $z=x^2+y^2$ and below $z=4$. The surfaces intersect along the circle $r=2$, $z=4$. The projection is the disk of radius 2, and each vertical line has $r^2\le z\le4$.
+
+<img src="/images/calculus/14_Multiple_Integrals/paraboloid-solid.svg" alt="Solid above a paraboloid and below a plane with circular projection" width={800} height={480} />
+
+
+
+$$
+\begin{aligned}V&=\int_0^{2\pi}\int_0^2\int_{r^2}^4 r\,dz\,dr\,d\theta\\&=2\pi\int_0^2(4-r^2)r\,dr=8\pi.\end{aligned}
+$$
+
+Reversing the order gives $0\le z\le4$, $0\le r\le\sqrt z$. Each horizontal section has area $\pi z$, confirming the volume as $\int_0^4\pi z\,dz=8\pi$. For uniform density the mean height is
+
+
+
+$$
+\bar z=\frac{\int_0^4 z\cdot\pi z\,dz}{8\pi}=\frac83.
+$$
+
+The centroid is above the midpoint 2 because upper sections are wider. If density is proportional to height, computing mass also introduces a $z$-dependent integrand. The choice of coordinates and the choice of physical density are independent.
+
+# Example: mass of a hollow cylinder
+
+Consider a hollow cylinder with inner radius 1 m, outer radius 2 m, and height 3 m, with density $\rho=kr^2$ kg/m³. The constant $k$ has units kg/m⁵. The region has $1\le r\le2$, $0\le z\le3$, and one full turn in angle.
+
+
+
+$$
+M=\int_0^{2\pi}\int_1^2\int_0^3 kr^3\,dz\,dr\,d\theta=\frac{45\pi k}{2}.
+$$
+
+Numerical lengths here are substituted in meters. Dividing by the cylinder volume $9\pi$ gives mean density $5k/2$ in this numerical unit system. It lies between the inner density $k$ and the outer density $4k$, consistent with the comparison property. Cylindrical coordinates exploit axial symmetry, but spherical coordinates are more natural for surfaces at constant distance from the origin.

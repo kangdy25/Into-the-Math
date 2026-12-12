@@ -1,0 +1,90 @@
+---
+title: "Euler's Formula"
+date: 2026-12-12
+category: '09. Power_and_Taylor_Series'
+order: 10
+---
+
+# Extending the Exponential to Complex Numbers
+
+On the real line, exponential and trigonometric functions have very different graphs. Combining their Maclaurin coefficients with powers of the imaginary unit reveals sine and cosine within a single exponential. This relationship simplifies the description of rotations, oscillations, waves, and linear differential equations.
+
+# Basic Complex Arithmetic
+
+The imaginary unit $i$ satisfies $i^2=-1$. A complex number has the form $z=a+ib$, where $a,b$ are real. Its real and imaginary parts are $a,b$, and it is represented by the point $(a,b)$ in the complex plane. Multiplication uses distributivity and the rule $i^2=-1$.
+
+$$
+(a+ib)(c+id)=(ac-bd)+i(ad+bc).
+$$
+
+The conjugate is $\bar z=a-ib$, and the modulus is $|z|=\sqrt{a^2+b^2}$. Since $z\bar z=|z|^2$, a nonzero number has reciprocal $\bar z/|z|^2$. The identity $|zw|=|z||w|$ follows from $(zw)\overline{zw}=|z|^2|w|^2$.
+
+Convergence of complex sequences is defined by distance in modulus and is equivalent to convergence of both components. If $\sum |z_n|$ converges, the absolute series of each component converges by comparison, so the complex series $\sum z_n$ converges. Absolute convergence therefore permits the same tail estimates and rearrangement arguments as in the real case.
+
+# Defining the Complex Exponential and Proving the Formula
+
+Extend the real exponential series to complex arguments by defining
+
+$$
+\exp z=\sum_{n=0}^{\infty}\frac{z^n}{n!}.
+$$
+
+The absolute-term ratio is $|z|/(n+1)$, tending to zero, so the expansion converges absolutely for every complex argument (at zero only the constant term remains). On the real line it agrees with the exponential already established. The exponential law follows by the Cauchy product and binomial theorem:
+
+$$
+\begin{aligned}
+\exp z\exp w&=\sum_{n=0}^{\infty}\sum_{k=0}^n\frac{z^kw^{n-k}}{k!(n-k)!}\\
+&=\sum_{n=0}^{\infty}\frac{(z+w)^n}{n!}=\exp(z+w).
+\end{aligned}
+$$
+
+We may accordingly write $\exp z$ as $e^z$. For a real angle $\theta$, set $z=i\theta$ and separate the even and odd terms, justified by absolute convergence. Since $i^{2n}=(-1)^n$ and $i^{2n+1}=i(-1)^n$,
+
+$$
+\begin{aligned}
+e^{i\theta}&=\sum_{n=0}^{\infty}\frac{(-1)^n\theta^{2n}}{(2n)!}\\
+&\quad+i\sum_{n=0}^{\infty}\frac{(-1)^n\theta^{2n+1}}{(2n+1)!}.
+\end{aligned}
+$$
+
+Comparing with the two Maclaurin expansions proved in the preceding sections yields
+
+<Callout title="Euler's formula" type="default">
+
+$$
+e^{i\theta}=\cos\theta+i\sin\theta\qquad(\theta\in\mathbb R).
+$$
+
+</Callout>
+
+The angle is measured in radians. Taking $\theta=\pi$ gives $e^{i\pi}=-1$ and the celebrated Euler identity $e^{i\pi}+1=0$. Euler's formula holds for every real angle, whereas Euler's identity is a special case.
+
+# Rotation in the Complex Plane
+
+Euler's formula gives $|e^{i\theta}|=1$. Thus $e^{i\theta}$ is a point on the unit circle, moving counterclockwise as $\theta$ increases. Multiplication of any $z=a+ib$ by this point gives
+
+$$
+ze^{i\theta}=(a\cos\theta-b\sin\theta)+i(a\sin\theta+b\cos\theta).
+$$
+
+These are precisely the coordinates of rotation through $\theta$ about the origin, preserving magnitude. For example, multiplying $z=1+i$ by $e^{i\pi/2}=i$ gives $-1+i$. Both points lie at distance $\sqrt2$ from the origin and their directions differ by $\pi/2$.
+
+<img src="/images/calculus/09_Power_and_Taylor_Series/complex-rotation.svg" alt="Rotation of 1+i by 90 degrees about the origin to -1+i" width={800} height={480} />
+
+Every nonzero complex number can be written $z=re^{i\theta}$, with $r=|z|>0$ and angles differing by integer multiples of $2\pi$ representing the same point. Multiplication multiplies magnitudes and adds angles. The general complex exponential $e^{a+ib}=e^a(\cos b+i\sin b)$ encodes magnitude $e^a$ and direction $b$ simultaneously.
+
+# Oscillations and Differentiation
+
+Adding and subtracting Euler's formula evaluated at $\theta$ and $-\theta$ gives
+
+$$
+\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2,\qquad \sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}.
+$$
+
+For real time $t$, put $z(t)=e^{i\omega t}$ and differentiate the real and imaginary parts separately. The constant $\omega$ is angular frequency, in radians per second if time is measured in seconds.
+
+$$
+z'(t)=i\omega z(t),\qquad z''(t)=-\omega^2 z(t).
+$$
+
+Thus both components satisfy $y''+\omega^2y=0$. For example, when $\omega=2$, the real component $\cos(2t)$ satisfies $y''+4y=0$, $y(0)=1$, and $y'(0)=0$. This constructs a solution of an oscillator equation; it does not establish a general existence or uniqueness theorem. Chapter 16 studies second-order linear differential equations systematically.

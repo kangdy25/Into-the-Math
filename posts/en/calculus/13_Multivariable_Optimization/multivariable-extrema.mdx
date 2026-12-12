@@ -1,0 +1,54 @@
+---
+title: "Extrema of Multivariable Functions"
+date: 2026-12-12
+category: '13. Multivariable_Optimization'
+order: 1
+---
+
+# Extrema depend on the admissible points
+
+Chapter 04 compared function values along a line. We now consider scalar-valued functions $f:D\to\mathbb R$ with inputs $\mathbf x\in\mathbb R^n$. Finding an extremum resembles locating a summit or valley, except that the quantity compared is an objective value, not necessarily physical height. Changing the domain $D$ can change the extrema even when the formula stays fixed. For example, $f(x,y)=x^2+y^2$ attains its minimum at the origin on the entire plane, but has no minimum on the punctured plane.
+
+# Local and global extrema
+
+For $\mathbf a\in D$, we call $\mathbf a$ a local minimizer if there is a $\delta>0$ such that
+
+$$
+f(\mathbf a)\le f(\mathbf x)\quad(\mathbf x\in D,\ \|\mathbf x-\mathbf a\|<\delta).
+$$
+
+Reversing the inequality defines a local maximizer. If the inequality is strict at every other admissible point of the neighborhood, the extremum is strict. An extremal value is an output, whereas an extremizer is the input attaining it. A global minimizer satisfies the inequality for every point of $D$, without the neighborhood restriction. A global extremizer is local, but not conversely. A constant function has both a local minimum and a local maximum at every point, neither strict. At boundaries, only points belonging to the domain enter the comparison.
+
+For example, on the closed unit disk, $f(x,y)=x$ has a global minimum at $(-1,0)$ and a global maximum at $(1,0)$. The gradient is $(1,0)$ at both points, not zero. Extending the domain to the entire plane eliminates both extrema.
+
+<img src="/images/calculus/13_Multivariable_Optimization/disk-boundary-extrema.svg" alt="Boundary extrema of a linear function on the unit disk" width={800} height={480} />
+
+# Existence of extrema and completeness
+
+A continuous function on a nonempty closed bounded set $D\subseteq\mathbb R^n$ attains both a global maximum and a global minimum. This is the multivariable extreme value theorem. Closedness preserves limits of convergent sequences in the domain, while boundedness prevents points from escaping to infinity. Applying the Bolzano–Weierstrass theorem from Chapter 08 successively to the coordinates gives a convergent subsequence of every bounded vector sequence. Closedness puts its limit in $D$.
+
+Suppose first that $f$ is not bounded above. Choose points with $f(\mathbf x_k)>k$. A convergent subsequence $\mathbf x_{k_j}\to\mathbf a\in D$ would have values converging to the finite value $f(\mathbf a)$ by continuity, a contradiction. Applying the same argument to $-f$ gives a lower bound. Now put $M=\sup f(D)$ and use the defining property of the supremum to choose a sequence satisfying
+
+$$
+M-\frac1k<f(\mathbf x_k)\le M.
+$$
+
+A convergent subsequence and continuity then yield $f(\mathbf a)=M$. Applying the argument to $-f$ proves attainment of the minimum. These are sufficient, not necessary, hypotheses: squared distance on the whole plane has a minimum despite an unbounded domain. Conversely, on the open unit disk the supremum 1 of $f(x,y)=x$ is not attained. Even on the closed disk, the discontinuous function defined by $f(0,0)=0$ and $f=1/\sqrt{x^2+y^2}$ elsewhere is unbounded above.
+
+# Example: comparing two valleys
+
+The following function illustrates how local and global minima can differ.
+
+$$
+f(x,y)=\frac{x^4}{4}-\frac{x^3}{3}-x^2+y^2,\qquad f_x=x(x-2)(x+1),\quad f_y=2y.
+$$
+
+Along the $x$-trace, the signs of $f_x$ on $(-\infty,-1),(-1,0),(0,2),(2,\infty)$ are respectively negative, positive, negative, and positive. Thus the trace has strict local minima at $x=-1$ and $x=2$. Since $y^2$ is nonnegative and vanishes only at $y=0$, $(-1,0)$ and $(2,0)$ are strict local minimizers of the full function.
+
+$$
+f(-1,0)=-\frac5{12},\qquad f(2,0)=-\frac83.
+$$
+
+The positive quartic leading term sends the trace to positive infinity as $|x|$ grows. Combining the monotonicity intervals with $y^2\ge0$ proves that $(2,0)$ is the unique global minimizer. At $(0,0)$ the value decreases along the $x$-axis and increases along the $y$-axis, so it is not an extremum. There is no global maximum. Finding one local minimum is not the same as certifying the best value over the entire space.
+
+<img src="/images/calculus/13_Multivariable_Optimization/two-valleys.svg" alt="Two local minima of unequal depth with a saddle between them" width={800} height={480} />

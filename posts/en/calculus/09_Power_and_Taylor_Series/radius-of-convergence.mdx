@@ -1,0 +1,80 @@
+---
+title: "Radius and Interval of Convergence"
+date: 2026-12-12
+category: '09. Power_and_Taylor_Series'
+order: 2
+---
+
+# Distance from the Center
+
+In a power series, the variable occurs in successive powers. Convergence at one point thus implies absolute convergence at points closer to the center. Suppose the series converges at a point $b\ne a$. Its terms tend to zero and are therefore bounded. For some $M>0$,
+
+$$
+|c_n(b-a)^n|\le M\quad(n\ge0).
+$$
+
+If $|x-a|<|b-a|$, the following comparison holds:
+
+$$
+|c_n(x-a)^n|\le M\left(\frac{|x-a|}{|b-a|}\right)^n.
+$$
+
+The right-hand side is a convergent geometric series, proving absolute convergence. By contraposition, divergence at one point implies divergence at every point farther from the center.
+
+# The Radius Theorem
+
+<Callout title="Cauchy–Hadamard formula" type="default">
+
+$$
+L=\limsup_{n\to\infty}|c_n|^{1/n},\qquad R=\frac1L.
+$$
+
+Use the conventions $1/0=\infty$ and $1/\infty=0$. The series converges absolutely for $|x-a|<R$ and diverges for $|x-a|>R$. For finite positive $R$, the boundary points $a-R$ and $a+R$ must be examined separately.
+
+</Callout>
+
+The proof follows directly from the root test. For $x\ne a$, the limit superior of the roots of the absolute terms is
+
+$$
+\limsup_{n\to\infty}|c_n(x-a)^n|^{1/n}=|x-a|L.
+$$
+
+A value below 1 gives absolute convergence, a value above 1 gives divergence, and equality gives no conclusion. The center always converges, so radius zero means convergence only at the center, while infinite radius means convergence at every real argument. If the coefficients are eventually nonzero and their ratio limit exists, the ratio test also gives the radius:
+
+$$
+R=\lim_{n\to\infty}\left|\frac{c_n}{c_{n+1}}\right|.
+$$
+
+This ratio formula cannot be applied directly when zeros occur repeatedly among the coefficients. The root formulation remains valid in that case.
+
+# Example: Endpoint-Dependent Intervals
+
+The following series is centered at 2:
+
+$$
+\sum_{n=1}^{\infty}\frac{(x-2)^n}{n3^n}.
+$$
+
+The absolute ratio tends to $|x-2|/3$, so the radius is 3. The interior is $-1<x<5$. At the left endpoint $x=-1$ the series becomes alternating harmonic, while at the right endpoint $x=5$ it becomes harmonic:
+
+$$
+\begin{aligned}
+x=-1 &: \sum_{n=1}^{\infty}\frac{(-1)^n}{n},\\
+x=5 &: \sum_{n=1}^{\infty}\frac1n.
+\end{aligned}
+$$
+
+The left endpoint converges conditionally and the right diverges, giving the interval $[-1,5)$. Changing the coefficients can change endpoint behavior without changing the center or radius.
+
+| Series (center 0) | Radius | Interval |
+|---|---|---|
+| $\sum_{n\ge1}x^n$ | 1 | $(-1,1)$ |
+| $\sum_{n\ge1}x^n/n$ | 1 | $[-1,1)$ |
+| $\sum_{n\ge1}(-x)^n/n$ | 1 | $(-1,1]$ |
+| $\sum_{n\ge1}x^n/n^2$ | 1 | $[-1,1]$ |
+
+<img src="/images/calculus/09_Power_and_Taylor_Series/convergence-intervals.svg" alt="Open and closed endpoints for four series of radius one" width={800} height={480} />
+
+# Two Extreme Cases
+
+For $\sum n!x^n$, the adjacent-term ratio is $(n+1)|x|$, so divergence occurs for every nonzero $x$. For $\sum x^n/n!$, the ratio $|x|/(n+1)$ tends to zero, giving convergence everywhere. Their radii are zero and infinity, respectively. The difference reflects the competition between coefficient growth and the growth or decay of powers. The radius is a distance; the interval is a set that also specifies endpoint inclusion.

@@ -1,0 +1,56 @@
+---
+title: 'Types of Discontinuity'
+date: 2026-12-11
+category: '02. Limits_and_Continuity'
+order: 8
+---
+
+# Which condition fails?
+
+Continuity at $a$ requires a defined function value, a finite neighboring limit, and agreement between the two. Different failures produce different types of discontinuity. Strictly speaking, domain-relative continuity is not defined at points $a\notin D$. In elementary calculus, however, the language of removable and infinite discontinuities conventionally includes behavior at excluded accumulation points of the domain.
+
+# Removable discontinuities
+
+A removable discontinuity occurs when a finite limit $L$ exists but $f(a)$ is undefined or $f(a)\ne L$. Assigning $f(a)=L$ yields a continuous extension or a corrected function at the point.
+
+For instance,
+
+$$
+f(x)=\frac{x^2-1}{x-1},\qquad x\ne1
+$$
+
+has limit 2 at 1. The new function $\tilde f(x)=x+1$ agrees with $f$ on its original domain and has $\tilde f(1)=2$. This is a continuous extension filling the omitted point. Uniqueness of the limit makes 2 the only possible value of a continuous extension there.
+
+# Jump and infinite discontinuities
+
+A jump discontinuity occurs when finite left-hand and right-hand limits exist but are unequal. For example,
+
+$$
+g(x)=\begin{cases}0&x<0,\\1&x\ge0\end{cases}
+$$
+
+has left-hand limit 0 and right-hand limit 1. No change to the value $g(0)$ makes the function continuous there. Such shapes occur in idealized models of step control signals and threshold-based state changes.
+
+An infinite discontinuity occurs when at least one one-sided limit is positive or negative infinity. For $h(x)=1/x^2$, both sides diverge to $+\infty$ at zero. Infinity is not a real value, so assigning any real $h(0)$ cannot make this function continuous. The excluded input $x=0$ is associated with a vertical asymptote.
+
+# Oscillation and other discontinuities
+
+Bounded function values can fail to have a limit. The function $p(x)=\sin(1/x)$ for $x\ne0$ oscillates increasingly rapidly near zero, repeatedly taking the values 1 and -1. Sequences of inputs that retain different output values approach zero, ruling out a limit. This is called an oscillatory discontinuity. Terminology varies among textbooks, and not every discontinuity is removable, a jump, or infinite.
+
+<img src="/images/calculus/02_Limits_and_Continuity/discontinuity-types.svg" alt="Four graphs illustrating removable, jump, infinite, and oscillatory discontinuities" width={800} height={480} />
+
+# Example: analyzing the boundary of a piecewise function
+
+Classify the discontinuity at $x=1$ according to the parameter $c$ for
+
+$$
+q(x)=\begin{cases}
+2x+1&x<1,\\
+0&x=1,\\
+x+c&x>1.
+\end{cases}
+$$
+
+The left-hand limit is 3, and the right-hand limit is $1+c$. If $c=2$, the two-sided limit exists and equals 3, but $q(1)=0$, so the discontinuity is removable. Changing the value at 1 to 3 makes the function continuous there. If $c\ne2$, the limits differ, giving a jump discontinuity. No real choice of $c$ makes the function continuous while retaining $q(1)=0$.
+
+This example illustrates why we first determine existence of a limit and only then compare it with the function value. Furthermore, a discontinuity at a few points does not rule out every form of integration. We will use this distinction again when studying Riemann integrability of bounded functions.

@@ -1,0 +1,106 @@
+---
+title: "Partial Fraction Decomposition"
+date: 2026-12-12
+category: '06. Integration_Techniques'
+order: 5
+---
+
+# Reducing rational functions to basic integrals
+
+A rational function is a quotient $P(x)/Q(x)$ of real polynomials, defined where $Q(x)\ne0$. Partial fraction decomposition is an algebraic method that expresses a complicated rational function as a sum of simpler fractions associated with the factors of its denominator. Combined with linearity of integration, it gives a systematic procedure for integrating rational functions.
+
+# Polynomial division and the form of a decomposition
+
+If the numerator's degree is at least that of the denominator, first perform polynomial division. For a nonconstant $Q$,
+
+$$
+\frac{P(x)}{Q(x)}=D(x)+\frac{R(x)}{Q(x)},\qquad \deg R<\deg Q.
+$$
+
+If the remainder is zero, there is no fractional part. Otherwise it is a proper rational fraction. Absorb the denominator's constant factor into the numerator and factor the denominator over the reals into linear and irreducible quadratic factors. Existence of this factorization follows from the fundamental theorem of algebra and the conjugate pairing of nonreal roots.
+
+<Callout title="Standard partial fraction forms" type="default">
+
+A linear factor $(x-r)^m$ requires all of the following terms.
+
+$$
+\sum_{k=1}^m\frac{A_k}{(x-r)^k}.
+$$
+
+For an irreducible quadratic factor $q(x)^m$, use the form
+
+$$
+\sum_{k=1}^m\frac{B_k x+C_k}{q(x)^k}.
+$$
+
+</Callout>
+
+Each numerator has degree less than that of its basic factor. Keeping only the highest power of a repeated factor would leave too few degrees of freedom to represent a general numerator.
+
+## Why the decomposition exists and is unique
+
+For coprime polynomials $U,V$, the polynomial Euclidean algorithm gives a Bézout identity $SU+TV=1$. Hence $R/(UV)=RS/V+RT/U$. Divide each numerator to retain its proper fraction and collect the polynomial parts. The original proper fraction and the remaining proper fractions all tend to zero at infinity, so their difference, a polynomial, must be zero. Repeat this splitting for the distinct powers of the basic factors.
+
+For a proper fraction with denominator $q^m$, repeated polynomial division of the numerator by $q$ gives polynomials $N_j$ of degree less than $\deg q$ such that
+
+$$
+R=N_0+N_1q+\cdots+N_{m-1}q^{m-1}.
+$$
+
+Dividing by $q^m$ produces all the required powers. For uniqueness, subtract two decompositions, multiply by the full denominator, and take the polynomial remainder modulo one basic factor $q$. Only the numerator associated with the highest power of that factor remains, multiplied by factors coprime to $q$. That numerator must therefore be divisible by $q$. Its degree is less than $\deg q$, forcing it to vanish. Remove the highest term and repeat until all coefficients vanish.
+
+# Example: distinct linear factors
+
+Evaluate $\int (5x+1)/((x-1)(x+2))\,dx$. Clearing the denominator of the proposed decomposition gives
+
+$$
+\frac{5x+1}{(x-1)(x+2)}=\frac{A}{x-1}+\frac{B}{x+2},\qquad 5x+1=A(x+2)+B(x-1).
+$$
+
+Substituting $x=1,-2$ into the polynomial identity gives $A=2$ and $B=3$. These points are excluded from the original rational function, but substitution into the cleared polynomial identity is legitimate.
+
+$$
+\int\frac{5x+1}{(x-1)(x+2)}\,dx=2\ln|x-1|+3\ln|x+2|+C.
+$$
+
+The constants are independent on the three connected components of the domain. For a definite integral containing a pole, the decomposition alone does not settle convergence: the one-sided limits must be checked.
+
+<img src="/images/calculus/06_Integration_Techniques/partial-fractions.svg" alt="The original rational function, its two partial fractions, and their poles" width={800} height={480} />
+
+# Example: a repeated linear factor and an improper fraction
+
+The numerator and denominator of $(x^2+3x+4)/x^2$ have the same degree. Division and decomposition give
+
+$$
+\begin{aligned}\frac{x^2+3x+4}{x^2}&=1+\frac3x+\frac4{x^2},\\\int\frac{x^2+3x+4}{x^2}\,dx&=x+3\ln|x|-\frac4x+C.\end{aligned}
+$$
+
+Both $1/x$ and $1/x^2$ occur for the repeated factor $x^2$. In general the $k=1$ term of a linear factor integrates to a logarithm, while a term $(x-r)^{-k}$ with $k>1$ integrates to $-(x-r)^{1-k}/(k-1)$.
+
+# Example: an irreducible quadratic factor
+
+The following rational function has a linear factor $x$ and a quadratic factor $x^2+1$.
+
+$$
+\frac{2x^2+x+1}{x(x^2+1)}=\frac{A}{x}+\frac{Bx+C}{x^2+1}.
+$$
+
+Clearing the denominator gives $2x^2+x+1=(A+B)x^2+Cx+A$, hence $A=B=C=1$. In the numerator $x+1$, the $x$ term matches the derivative of the denominator and the constant term yields an inverse tangent.
+
+$$
+\int\frac{2x^2+x+1}{x(x^2+1)}\,dx=\ln|x|+\tfrac12\ln(x^2+1)+\arctan x+C.
+$$
+
+Normalize a general irreducible quadratic and complete the square to obtain $(x-h)^2+a^2$ with $a>0$. Split its numerator into a multiple of the derivative of this quadratic and a constant. For repeated quadratic factors, substitute directly for the derivative part and evaluate the constant part by the following recurrence. Let $y=x-h$ and $I_k=\int (y^2+a^2)^{-k}\,dy$.
+
+$$
+\begin{aligned}I_1&=\frac1a\arctan(y/a)+C,\\I_k&=\frac{y}{2(k-1)a^2(y^2+a^2)^{k-1}}\\&\quad+\frac{2k-3}{2(k-1)a^2}I_{k-1},\qquad k\ge2.\end{aligned}
+$$
+
+To prove the recurrence, differentiate $y(y^2+a^2)^{1-k}$ to obtain $(3-2k)(y^2+a^2)^{1-k}+2(k-1)a^2(y^2+a^2)^{-k}$, solve for the last factor, and integrate. For $a=1$, $k=2$, this yields
+
+$$
+\int\frac{dx}{(1+x^2)^2}=\frac{x}{2(1+x^2)}+\frac12\arctan x+C.
+$$
+
+Thus a real rational function has an antiderivative on each connected component of its domain expressible using polynomials, rational functions, logarithms, and inverse tangents. In practice, cancel common factors first while remembering points excluded from the original expression. Check the decomposition by recombining the fractions and check the antiderivative by differentiation.

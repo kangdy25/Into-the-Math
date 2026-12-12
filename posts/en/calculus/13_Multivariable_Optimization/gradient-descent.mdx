@@ -1,0 +1,104 @@
+---
+title: "Gradient Descent"
+date: 2026-12-12
+category: '13. Multivariable_Optimization'
+order: 8
+---
+
+# From a descent direction to an iteration
+
+When stationary equations are difficult to solve directly, an iterative method can lower the objective in small steps from the current point. The gradient of a differentiable $f:\mathbb R^n\to\mathbb R$ maximizes the directional derivative among unit directions, so $-\nabla f$ is a descent direction when the gradient is nonzero. By the definition of total differentiability from Chapter 12, if $\nabla f(\mathbf x)\ne0$,
+
+$$
+f(\mathbf x-\eta\nabla f(\mathbf x))=f(\mathbf x)-\eta\|\nabla f(\mathbf x)\|^2+o(\eta)\quad(\eta\to0^+).
+$$
+
+Thus the actual value decreases for sufficiently small positive $\eta$. Gradient descent repeats this move.
+
+$$
+\mathbf x_{k+1}=\mathbf x_k-\eta_k\nabla f(\mathbf x_k),\qquad k=0,1,2,\ldots.
+$$
+
+The initial point is $\mathbf x_0$, and $\eta_k>0$ is the learning rate or step size. The actual distance traveled is $\eta_k\|\nabla f(\mathbf x_k)\|$, not the learning rate alone. For simultaneous coordinate updates, evaluate the entire right-hand gradient at the same previous vector $\mathbf x_k$. This is unconstrained Euclidean gradient descent; applying it unchanged to constrained problems can leave the feasible set.
+
+# Example: exact learning-rate analysis for a quadratic
+
+The quadratic $f(x,y)=\tfrac12(x^2+9y^2)$ has the origin as its unique global minimizer. With a constant learning rate $\eta$,
+
+$$
+x_k=(1-\eta)^kx_0,\qquad y_k=(1-9\eta)^ky_0.
+$$
+
+Convergence to the origin for every starting point is equivalent to both geometric ratios having magnitude less than 1. Thus
+
+$$
+0<\eta<\frac29.
+$$
+
+For instance, starting at $(x_0,y_0)=(2,1)$ with $\eta=0.2$, the first three iterates are
+
+$$
+(x_1,y_1)=(1.6,-0.8),\quad (x_2,y_2)=(1.28,0.64),\quad (x_3,y_3)=(1.024,-0.512).
+$$
+
+The sign of $y$ alternates, but both coordinate magnitudes shrink by a factor of 0.8 each step. The initial objective is $6.5$ and each step multiplies it by $0.64$. At $\eta=2/9$, the $y$-ratio is $-1$, so convergence generally fails. At $\eta=1/4$ the ratio is $-5/4$ and the sequence diverges when $y_0\ne0$. Very small steps can be stable but slow.
+
+<img src="/images/calculus/13_Multivariable_Optimization/gradient-paths.svg" alt="Gradient descent paths on elliptical contours for different learning rates" width={800} height={480} />
+
+For a general symmetric positive definite $H$ and quadratic $f(\mathbf x)=\tfrac12(\mathbf x-\mathbf x_*)^TH(\mathbf x-\mathbf x_*)$, the error updates as $\mathbf e_{k+1}=(I-\eta H)\mathbf e_k$. In an orthonormal eigenbasis each coordinate is multiplied by $1-\eta\lambda_i$. Convergence for every start therefore requires and is ensured by $0<\eta<2/\lambda_{\max}$, with worst-case contraction $\max_i|1-\eta\lambda_i|$. Widely separated smallest and largest eigenvalues make one learning rate difficult to tune for every direction.
+
+# Guaranteed decrease and approach to stationarity
+
+We derive a sufficient condition for a general function. Assume $f$ is $C^1$ on the entire space and its gradient is Lipschitz continuous with constant $L>0$, meaning gradient changes are controlled by an upper bound proportional to input displacement.
+
+$$
+\|\nabla f(\mathbf y)-\nabla f(\mathbf x)\|\le L\|\mathbf y-\mathbf x\|.
+$$
+
+For a $C^2$ function whose Hessian operator norm is everywhere bounded by $L$, integrating the gradient along a segment yields this condition. Set $\mathbf s=\mathbf y-\mathbf x$ and apply the fundamental theorem of calculus.
+
+$$
+\begin{aligned}f(\mathbf y)-f(\mathbf x)-\nabla f(\mathbf x)^T\mathbf s&=\int_0^1[\nabla f(\mathbf x+t\mathbf s)-\nabla f(\mathbf x)]^T\mathbf s\,dt\\&\le\int_0^1 Lt\|\mathbf s\|^2dt=\frac L2\|\mathbf s\|^2.\end{aligned}
+$$
+
+This inequality is called the descent lemma. Substituting $\mathbf s=-\eta\nabla f(\mathbf x)$ yields
+
+$$
+f(\mathbf x_{k+1})\le f(\mathbf x_k)-\eta(1-L\eta/2)\|\nabla f(\mathbf x_k)\|^2.
+$$
+
+For a fixed learning rate $0<\eta<2/L$, the coefficient $c=\eta(1-L\eta/2)>0$. If $f$ is also bounded below by $b$, summing the repeated inequalities gives
+
+$$
+c\sum_{k=0}^{N-1}\|\nabla f(\mathbf x_k)\|^2\le f(\mathbf x_0)-f(\mathbf x_N)\le f(\mathbf x_0)-b.
+$$
+
+The nonnegative partial sums are bounded, so the series converges and $\|\nabla f(\mathbf x_k)\|\to0$. The smallest squared gradient norm among the first $N$ iterations is at most $(f(\mathbf x_0)-b)/(cN)$. This does not establish convergence of the points themselves or attainment of a global minimum. If a convergent subsequence exists, continuity makes its limit stationary.
+
+# Failure cases and the role of convexity
+
+For $f(x,y)=x^2-y^2$ the origin is a saddle. Starting there makes every iterate stay there. Even a start on the $x$-axis with $y_0=0$ approaches the origin for $0<\eta<1$. But for $y_0\ne0$, $y_k=(1+2\eta)^ky_0$ moves away. A small gradient indicates stationarity, not optimality. This function also fails the lower-bound assumption used in the descent lemma argument.
+
+A function on a convex set $U$ is convex when, for any $\mathbf x,\mathbf y\in U$ and $0\le t\le1$,
+
+$$
+f((1-t)\mathbf x+t\mathbf y)\le(1-t)f(\mathbf x)+tf(\mathbf y).
+$$
+
+For differentiable functions, rearrange this inequality and let $t\to0^+$ to obtain $f(\mathbf y)\ge f(\mathbf x)+\nabla f(\mathbf x)^T(\mathbf y-\mathbf x)$. Thus any stationary point of a convex function is a global minimizer. Convexity alone, however, does not guarantee a stationary point or convergence with an arbitrary step size. For instance, $e^x$ is convex and bounded below but has no minimizer. Implementations may monitor objective changes, gradient norms and maximum iterations together; stopping tolerances are computational criteria, not proofs of exact optimality. A learning rate may be adjusted by line search, but its precise convergence guarantees require additional assumptions.
+
+# Objective convergence rate for convex problems
+
+Suppose a convex function with $L$-Lipschitz gradient actually has a minimizer $\mathbf x_*$, and use a fixed step $0<\eta\le1/L$. Set $\mathbf g_k=\nabla f(\mathbf x_k)$. Combining the first-order convexity inequality with the descent lemma gives
+
+$$
+\begin{aligned}f(\mathbf x_{k+1})-f(\mathbf x_*)&\le \mathbf g_k^T(\mathbf x_k-\mathbf x_*)-\frac\eta2\|\mathbf g_k\|^2\\&=\frac{\|\mathbf x_k-\mathbf x_*\|^2-\|\mathbf x_{k+1}-\mathbf x_*\|^2}{2\eta}.\end{aligned}
+$$
+
+The last equality follows by expanding the squared norm using the update. Summing over $k=0,\ldots,N-1$ cancels intermediate terms on the right. Since objective values are nonincreasing, every term on the left is at least the final objective gap, so
+
+$$
+0\le f(\mathbf x_N)-f(\mathbf x_*)\le\frac{\|\mathbf x_0-\mathbf x_*\|^2}{2\eta N}.
+$$
+
+The objective gap is therefore $O(1/N)$. Moreover, the first inequality and minimality imply that distance to any minimizer is nonincreasing. The iterates are bounded and possess a convergent subsequence; continuity and the objective convergence show that its limit $\bar{\mathbf x}$ is a minimizer. Applying the nonincreasing-distance property to $\bar{\mathbf x}$ itself, the subsequence distances tend to zero, so the entire sequence converges to this point. This conclusion uses finite dimension, convexity, existence of a minimizer, global Lipschitz regularity and the stated learning rate. It must not be confused with the stationarity conclusion for nonconvex functions.

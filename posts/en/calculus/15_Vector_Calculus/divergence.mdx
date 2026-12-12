@@ -1,0 +1,78 @@
+---
+title: "Divergence"
+date: 2026-12-12
+category: '15. Vector_Calculus'
+order: 6
+---
+
+# Net outflow near a point
+
+Outward-pointing velocity arrows do not by themselves imply fluid is produced everywhere. Divergence measures local net outflow: subtract inflow from outflow across a small region's boundary and divide by its size. For a $C^1$ vector field $\mathbf F=(F_1,\ldots,F_n)$, define it in Cartesian coordinates by
+
+
+$$
+\operatorname{div}\mathbf F=\nabla\cdot\mathbf F=\sum_{j=1}^n\partial_j F_j=\operatorname{tr}(D\mathbf F).
+$$
+
+
+The output is a scalar, not a vector. It is the trace (sum of diagonal entries) of the Jacobian matrix. In the plane it is $P_x+Q_y$; in space, $P_x+Q_y+R_z$.
+
+# Derivation using the faces of a small box
+
+Let $B_h$ be the cube of side $2h$ centered at $\mathbf p$. For example, the total flux across the two faces perpendicular to the $x$ axis is an integral over the other two coordinates.
+
+
+$$
+\Phi_x=\int_{p_z-h}^{p_z+h}\int_{p_y-h}^{p_y+h}[P(p_x+h,y,z)-P(p_x-h,y,z)]\,dy\,dz.
+$$
+
+
+<img src="/images/calculus/15_Vector_Calculus/divergence-box.svg" alt="Outward normals on opposite faces of a cube" width={800} height={480} />
+
+By the one-variable mean value theorem or fundamental theorem, the difference in brackets divided by $2h$ converges uniformly to $P_x(\mathbf p)$ across the small cube. Thus $\Phi_x/(2h)^3\to P_x(\mathbf p)$. Repeating for the other two directions gives
+
+
+$$
+\lim_{h\to0^+}\frac{\Phi_x+\Phi_y+\Phi_z}{(2h)^3}=\nabla\cdot\mathbf F(\mathbf p).
+$$
+
+
+This proves the net-flux interpretation for small cubes without using the divergence theorem. Section 10 extends the relation to general closed surfaces. If velocity is measured in m/s, divergence after spatial differentiation has units $\mathrm{s}^{-1}$.
+
+# Examples: sources, sinks, and divergence-free fields
+
+Compare these planar fields.
+
+
+$$
+\begin{array}{c|c}\mathbf F&\nabla\cdot\mathbf F\\\hline(x,y)&2\\(-x,-y)&-2\\(-y,x)&0\\(x,-y)&0\end{array}
+$$
+
+
+<img src="/images/calculus/15_Vector_Calculus/divergence-fields.svg" alt="Positive and negative divergence, rotational and saddle-like divergence-free fields" width={800} height={480} />
+
+The last field expands in one direction and contracts in another, with zero divergence. Zero divergence therefore does not imply a zero field or stationary particles. For $\mathbf F=(x^2,xy,z^2)$, divergence is $3x+2z$. At $(1,0,-1)$ it is 1, indicating positive net outflow per small volume.
+
+# Product rules and the Laplacian
+
+If a scalar field $g$ and vector field $\mathbf F$ are $C^1$, apply the product rule to each component. For a $C^2$ function $\phi$, divergence of its gradient defines the Laplacian.
+
+
+$$
+\nabla\cdot(g\mathbf F)=\nabla g\cdot\mathbf F+g\nabla\cdot\mathbf F,\qquad \Delta\phi=\nabla\cdot\nabla\phi=\sum_j\partial_{jj}\phi.
+$$
+
+
+For $\phi=x^2-y^2$, $\nabla\phi=(2x,-2y)$ and $\Delta\phi=0$. A $C^2$ function satisfying Laplace's equation $\Delta\phi=0$ is called harmonic. Its gradient is divergence-free but need not be a constant field.
+
+# Mass conservation and incompressibility
+
+Assume density $\rho(\mathbf x,t)$ and velocity $\mathbf v(\mathbf x,t)$ are sufficiently smooth. The mass flux density is $\rho\mathbf v$. In a fixed small box, the rate of change of mass equals negative net outflow if there are no internal sources or sinks. Divide by volume and shrink the box to obtain
+
+
+$$
+\partial_t\rho+\nabla\cdot(\rho\mathbf v)=0.
+$$
+
+
+This is the continuity equation. If density is a positive constant throughout space and time, it reduces to $\nabla\cdot\mathbf v=0$. For variable density, mass conservation need not imply zero velocity divergence. Divergence also does not directly measure local rotation; that is the role of curl in the next section.

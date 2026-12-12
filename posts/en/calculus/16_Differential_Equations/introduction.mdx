@@ -1,0 +1,72 @@
+---
+title: "Definition and Classification of Differential Equations"
+date: 2026-12-12
+category: '16. Differential_Equations'
+order: 1
+---
+
+# Recovering a function from its law of change
+
+Earlier chapters differentiated known functions. In the motion of an object or the growth of a population, however, a law of change is often known before the function itself. If an object's acceleration is constant and its initial position and velocity are specified, its position at every time must be determined. A differential equation relates an unknown function to its derivatives. Its solution is not a single number but a function satisfying the relation on an interval.
+
+Write $t$ for the independent variable and $y(t)$ for the dependent variable. Distance or another quantity may replace time as the independent variable. A general ordinary differential equation of order $n$ has the form
+
+
+$$
+F(t,y,y^{\prime},\ldots,y^{(n)})=0.
+$$
+
+
+A solution $y$ must possess the required derivatives on an interval and satisfy the equation at every point. An equality that happens to hold at one point is not a solution. For example, $y=e^{2t}$ solves $y'=2y$ on the real line. In contrast, $y=t^2$ satisfies that relation only at isolated points and is not a solution on an open interval.
+
+# Ordinary and partial differential equations
+
+An ordinary differential equation (ODE) involves an unknown function of one independent variable. A partial differential equation (PDE) involves partial derivatives with respect to several independent variables. For example, the heat equation describes temperature $u(x,t)$ as a function of position $x$ and time $t$. The positive thermal diffusivity $\alpha$ has units of length squared per time.
+
+
+$$
+\frac{\partial u}{\partial t}=\alpha\frac{\partial^2 u}{\partial x^2}.
+$$
+
+
+A PDE may require an initial temperature distribution and boundary temperatures or heat fluxes. This chapter concentrates on ODEs with one independent variable. A system of ODEs may also contain several unknown functions of a single time variable. For example, treating position and velocity as separate unknown functions converts a second-order equation into a first-order system.
+
+# Classification by order and linearity
+
+The order is the highest derivative that actually occurs. The equation $y''+3y'=t$ is second order, whereas $(y')^2+y=0$ is first order. Do not confuse a power of a derivative with its differentiation order. A linear ODE contains the unknown function and its derivatives only in a linear combination of the following form. Each coefficient depends solely on the independent variable.
+
+
+$$
+a_n(t)y^{(n)}+\cdots+a_1(t)y^{\prime}+a_0(t)y=b(t).
+$$
+
+
+To normalize the equation, choose an interval on which the leading coefficient $a_n(t)$ is nonzero. If the right-hand side is identically zero, the equation is homogeneous; otherwise it is nonhomogeneous. The equation $y'+t^2y=\sin t$ is a first-order nonhomogeneous linear equation with a variable coefficient. The equation $y''+y^3=0$ is second-order nonlinear. Products, powers, and trigonometric functions of the unknown generally make an equation nonlinear. Nonlinear dependence of a coefficient on the independent variable does not destroy linearity.
+
+A first-order equation written as $y'=f(t,y)$ is autonomous when its right-hand side depends only on $y$. For example, $y'=y(1-y)$ is autonomous and nonlinear. If $f(c)=0$, the constant function $y=c$ is an equilibrium solution. Autonomy and linearity are independent classifications.
+
+# Reading solution geometry through a direction field
+
+At a point $(t,y)$, a first-order normal form assigns the slope $f(t,y)$. Drawing short segments of these slopes at grid points produces a direction field. The segments represent tangent directions, not complete solution curves. For example, the following equation has solutions that increase below height 1 and decrease above it.
+
+
+$$
+y^{\prime}=1-y,\qquad y(t)=1+Ce^{-t},\quad C\in\mathbb R.
+$$
+
+
+<img src="/images/calculus/16_Differential_Equations/direction-field.svg" alt="Direction field for slope 1-y, equilibrium, and solution curves" width={800} height={480} />
+
+Direct differentiation gives $y'=-Ce^{-t}=1-y$, verifying the equation. The case $C=0$ is the equilibrium, and the other solutions approach 1 as time increases. A direction field suggests qualitative behavior even without a closed-form solution. It cannot by itself prove existence, uniqueness, or the full interval of definition.
+
+# Example: motion with constant acceleration
+
+Suppose position $s(t)$ is measured in meters, time in seconds, and acceleration is $a=-2\,\mathrm{m/s^2}$. The differential equation is $s''=-2$. Integrating twice introduces two constants.
+
+
+$$
+\begin{aligned}s^{\prime}(t)&=-2t+C_1,\\s(t)&=-t^2+C_1t+C_2.\end{aligned}
+$$
+
+
+If the initial position is 3 m and the initial velocity is 4 m/s, then $C_1=4$ and $C_2=3$. Thus $s(t)=-t^2+4t+3$, with $s'(2)=0$ and $s(2)=7$ m. Since acceleration is negative, position is maximal at that time. The example shows how a differential equation determines the law of possible motions while the initial state selects one of them. If an actual object strikes an obstacle or its acceleration changes, the model's interval of validity must be reconsidered.

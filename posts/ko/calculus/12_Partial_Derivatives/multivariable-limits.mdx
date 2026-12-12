@@ -1,0 +1,52 @@
+---
+title: "다변수 함수의 극한과 연속"
+date: 2026-12-12
+category: '12. Partial_Derivatives'
+order: 3
+---
+
+# 점으로 접근하는 모든 방법
+
+단변수에서는 좌우에서 접근하지만 평면에서는 직선, 곡선, 진동하는 경로 등 무수히 많은 접근 방법이 존재합니다. $\mathbf a$가 정의역 $D$의 집적점(다른 정의역 점이 임의로 가까이 존재하는 점)일 때 다음 조건으로 극한을 정의합니다.
+
+$$
+\begin{aligned}&\lim_{\mathbf x\to\mathbf a}f(\mathbf x)=L\\ &\iff\forall\varepsilon>0\ \exists\delta>0:\\ &0<\|\mathbf x-\mathbf a\|<\delta,\ \mathbf x\in D\\ &\qquad\Longrightarrow |f(\mathbf x)-L|<\varepsilon.\end{aligned}
+$$
+
+중요한 것은 하나의 $\delta$가 원점 주변의 모든 허용된 접근점에 적용되어야 한다는 점입니다. 경로마다 별도의 $\delta$를 찾는 것만으로는 충분하지 않습니다. 극한의 유일성과 합·곱·몫의 법칙은 단변수의 부등식 증명을 거리 $\|\mathbf x-\mathbf a\|$에 적용하면 그대로 얻습니다. 몫에서는 분모의 극한이 0이 아니어야 합니다.
+
+<img src="/images/calculus/12_Partial_Derivatives/limit-disk.svg" alt="극한 정의에서 중심 주위 델타 원판과 여러 접근 경로" width={800} height={480} />
+
+# 경로 반례와 판정의 한계
+
+$f(x,y)=xy/(x^2+y^2)$를 원점 이외에서 정의합니다. $y=mx$에 대입하면 다음 값이 나옵니다.
+
+$$
+f(x,mx)=\frac{m}{1+m^2}\qquad(x\ne0).
+$$
+
+$m=0$이면 0이고 $m=1$이면 $1/2$이므로 극한은 존재하지 않습니다. 반대로 모든 직선에서 같은 극한이 나와도 전체 극한이 존재한다고 결론 내릴 수 없습니다. 다음 함수는 그 차이를 보여 줍니다.
+
+$$
+g(x,y)=\frac{x^2y}{x^4+y^2},\qquad g(x,mx)=\frac{mx}{x^2+m^2}\quad(m\ne0,\ x\ne0).
+$$
+
+모든 기울기 $m\ne0$인 직선에서 극한은 0입니다. 두 좌표축에서도 0입니다. 그러나 포물선 $y=x^2$에서는 $g(x,x^2)=1/2$이므로 전체 극한은 없습니다. 극한의 존재는 직선 검사보다 강한 조건입니다.
+
+<img src="/images/calculus/12_Partial_Derivatives/path-counterexample.svg" alt="직선 접근과 포물선 y=x² 접근에서 서로 다른 극한" width={800} height={480} />
+
+# 예제: 모든 경로를 한꺼번에 제어하기
+
+$h(x,y)=x^2y/(x^2+y^2)$의 원점 극한을 구합니다. $r=\sqrt{x^2+y^2}$라 놓으면 $|x|\le r$, $|y|\le r$입니다. 분자와 분모를 비교하면
+
+$$
+|h(x,y)|\le\frac{r^3}{r^2}=r\qquad(r>0).
+$$
+
+임의의 $\varepsilon>0$에 대해 $\delta=\varepsilon$으로 놓으면 $0<r<\delta$일 때 $|h|<\varepsilon$입니다. 따라서 극한은 0입니다. 극좌표를 사용할 때도 각도에 무관한 상계가 필요합니다. $r$을 0으로 보내면서 각도를 고정하는 것만으로는 일반적인 접근을 처리하지 못합니다.
+
+# 연속성과 수열 판정
+
+$f$가 $\mathbf a\in D$에서 연속이라는 것은 임의의 $\varepsilon>0$에 대해 $\|\mathbf x-\mathbf a\|<\delta$인 모든 정의역 점에서 $|f(\mathbf x)-f(\mathbf a)|<\varepsilon$이 되도록 $\delta>0$을 선택할 수 있다는 뜻입니다. 집적점에서는 극한과 함수값의 일치와 동치입니다. 앞의 $h$를 원점에서 0으로 정의하면 연속 확장이 됩니다. $g$는 어떤 값을 원점에 지정해도 연속이 될 수 없습니다.
+
+극한의 수열 판정은 모든 수열 $\mathbf x_k\in D\setminus\{\mathbf a\}$이 $\mathbf a$로 수렴할 때 $f(\mathbf x_k)\to L$이어야 한다는 것입니다. 정의에서 수열 판정은 즉시 따라옵니다. 역으로 극한 조건이 실패하면 어떤 $\varepsilon_0>0$에 대하여 각 $k$에서 거리 $1/k$ 미만이면서 출력 오차가 $\varepsilon_0$ 이상인 점을 고를 수 있습니다. 그 점들의 수열은 입력은 수렴하지만 출력은 $L$로 수렴하지 않으므로 모순입니다. 이 증명은 경로 검사에 의존하지 않고 다변수 극한을 수열로 판정하는 이유를 보여 줍니다.

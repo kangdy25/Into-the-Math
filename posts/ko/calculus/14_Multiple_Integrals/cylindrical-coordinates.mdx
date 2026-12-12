@@ -1,0 +1,77 @@
+---
+title: "원통좌표계"
+date: 2026-12-12
+category: '14. Multiple_Integrals'
+order: 6
+---
+
+
+# 평면의 극좌표에 높이를 추가하기
+
+원통좌표(cylindrical coordinates)는 공간의 점을 $z$축과의 거리 $r$, $xy$평면에서의 방위각 $\theta$, 높이 $z$로 표현합니다. $r\ge0$이고 $\theta$는 라디안으로 측정하며 보통 $0\le\theta<2\pi$를 택합니다. 직교좌표와의 변환은
+
+
+
+$$
+x=r\cos\theta,\quad y=r\sin\theta,\quad z=z,\qquad r=\sqrt{x^2+y^2}.
+$$
+
+$r>0$이면 $\theta$는 Chapter 10의 사분면을 고려한 역탄젠트로 결정합니다. 축 위에서는 $r=0$이고 모든 각도가 동일한 점을 나타냅니다. $r=c>0$은 원통면, $\theta=c$는 축을 경계로 하는 반평면, $z=c$는 수평면입니다. 예를 들어 $(-1,\sqrt3,4)$는 $(2,2\pi/3,4)$입니다. $r$은 원점으로부터의 공간 거리가 아니라 축과의 거리임에 주의합니다.
+
+<img src="/images/calculus/14_Multiple_Integrals/cylindrical-point.svg" alt="공간 점의 원통좌표와 xy 평면 투영" width={800} height={480} />
+
+# 부피 요소의 유도
+
+반지름과 각도를 작은 구간으로 나눈 환형 부채꼴에 높이 $\Delta z$를 곱하면 작은 원통 쐐기의 정확한 부피를 얻습니다. 단원 4의 계산에 따라
+
+
+
+$$
+\Delta V=\left(r+\frac{\Delta r}{2}\right)\Delta r\Delta\theta\Delta z.
+$$
+
+<img src="/images/calculus/14_Multiple_Integrals/cylindrical-cell.svg" alt="환형 부채꼴을 높이 방향으로 확장한 부피 요소" width={800} height={480} />
+
+작은 셀들의 실제 지름이 0으로 가고 함수가 연속이면 표본값을 이용한 적분합이 수렴합니다. 반지름 가운데 값을 택한 위 식에서 한계의 부피 요소는 $dV=r\,dr\,d\theta\,dz$입니다. 적분의 순서와 무관하게 이 인자는 남습니다. 일반적으로 $\theta\in[\alpha,\beta]$, $r\in[a(\theta),b(\theta)]$, $z\in[g_1(r,\theta),g_2(r,\theta)]$인 입체에서
+
+
+
+$$
+\iiint_E f\,dV=\int_\alpha^\beta\int_{a(\theta)}^{b(\theta)}\int_{g_1}^{g_2} f(r\cos\theta,r\sin\theta,z)\,r\,dz\,dr\,d\theta.
+$$
+
+여기서 반지름은 음이 아니고 각도 범위의 길이는 최대 $2\pi$이며 연속 경계와 유계 입체를 가정합니다. 축과 시작·끝 반평면의 중복은 영부피입니다. 일반 변수변환 정리로도 같은 공식을 얻지만 여기서는 정확한 쐐기 부피에서 출발했습니다.
+
+# 예제: 포물면과 평면으로 둘러싸인 입체
+
+$z=x^2+y^2$ 위이고 $z=4$ 아래인 입체의 부피를 구합니다. 두 곡면의 교선은 $r=2$, $z=4$인 원입니다. 투영은 반지름 2의 원판이고, 수직선에서 $r^2\le z\le4$입니다.
+
+<img src="/images/calculus/14_Multiple_Integrals/paraboloid-solid.svg" alt="포물면 위 평면 아래 입체와 원형 투영" width={800} height={480} />
+
+
+
+$$
+\begin{aligned}V&=\int_0^{2\pi}\int_0^2\int_{r^2}^4 r\,dz\,dr\,d\theta\\&=2\pi\int_0^2(4-r^2)r\,dr=8\pi.\end{aligned}
+$$
+
+순서를 바꾸면 $0\le z\le4$, $0\le r\le\sqrt z$입니다. 높이 $z$의 단면이 넓이 $\pi z$인 원판이므로 $\int_0^4\pi z\,dz=8\pi$로 검산할 수 있습니다. 균일한 밀도에서 평균 높이는
+
+
+
+$$
+\bar z=\frac{\int_0^4 z\cdot\pi z\,dz}{8\pi}=\frac83.
+$$
+
+윗부분의 단면이 넓기 때문에 도심이 높이의 중간인 2보다 위에 위치합니다. 같은 입체에서 밀도가 높이에 비례하면 질량을 계산할 때 피적분함수도 $z$에 의존하게 됩니다. 좌표계 선택과 물리적 밀도 선택은 서로 독립적인 문제입니다.
+
+# 예제: 구멍이 있는 원통의 질량
+
+내반지름 1 m, 외반지름 2 m, 높이 3 m인 중공 원통에서 체적밀도가 $\rho=kr^2$ kg/m³라 가정합니다. 상수 $k$의 단위는 kg/m⁵입니다. 영역은 $1\le r\le2$, $0\le z\le3$ 및 한 바퀴의 각도입니다.
+
+
+
+$$
+M=\int_0^{2\pi}\int_1^2\int_0^3 kr^3\,dz\,dr\,d\theta=\frac{45\pi k}{2}.
+$$
+
+여기서 길이의 수치는 미터 단위로 대입한 것입니다. 평균 밀도는 원통 부피 $9\pi$로 나눈 $5k/2$ (해당 수치 단위계)입니다. 이는 안쪽 밀도 $k$와 바깥 밀도 $4k$ 사이에 있으며 단원 1의 비교 성질과 일치합니다. 원통좌표는 축 대칭을 잘 살리지만 원점으로부터 거리가 일정한 구면에는 다음 구면좌표가 더 자연스럽습니다.

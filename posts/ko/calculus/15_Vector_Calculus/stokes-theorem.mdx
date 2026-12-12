@@ -1,0 +1,76 @@
+---
+title: "스토크스 정리"
+date: 2026-12-12
+category: '15. Vector_Calculus'
+order: 9
+---
+
+# 곡면의 회전과 경계 순환
+
+그린 정리는 평면 영역 위에서 경계 순환과 내부 회전의 관계를 표현했습니다. 스토크스 정리(Stokes' theorem)는 평면을 공간의 방향 있는 곡면으로 확장합니다. $S$는 콤팩트한(닫히고 유계인) 조각별 매끄러운 방향 있는 곡면이며 경계 $\partial S$는 조각별 매끄러운 곡선이라고 가정합니다. 장 $\mathbf F$는 $S$를 포함하는 열린 근방에서 $C^1$입니다. 경계는 선택된 법선 $\mathbf n$에 맞추어 방향을 부여합니다.
+
+오른손의 엄지를 법선 방향으로 두었을 때 나머지 손가락이 감기는 방향이 양의 경계 방향입니다(국소 접평면에서 해석합니다). 경계의 단위접선 $\mathbf T$와 곡면 접평면 안에서 바깥쪽을 향하는 단위 공법선 $\boldsymbol\nu$는 $\boldsymbol\nu\times\mathbf T=\mathbf n$을 만족합니다. 법선을 뒤집으면 경계 방향도 뒤집어야 합니다.
+
+<Callout title="스토크스 정리" type="important">
+
+곡면 전체의 회전 유량은 그 곡면의 양의 경계를 따라 계산한 벡터 선적분과 같습니다.
+
+</Callout>
+
+
+$$
+\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,dS=\oint_{\partial S}\mathbf F\cdot d\mathbf r.
+$$
+
+
+<img src="/images/calculus/15_Vector_Calculus/stokes-orientation.svg" alt="위쪽 방향의 곡면과 오른손 법칙에 따른 경계 순환" width={800} height={480} />
+
+# 증명: 그린 정리를 매개변수 영역에 적용
+
+먼저 $S$가 평면 영역 $D$에서 일대일 정칙 $C^2$ 매개화 $\mathbf r(u,v)$를 갖는 경우를 생각합니다. 법선은 $\mathbf r_u\times\mathbf r_v$ 방향으로 택합니다. 매개변수 영역의 양의 경계가 곡면의 양의 경계로 대응합니다. 다음 두 스칼라 함수를 정의합니다.
+
+
+$$
+A(u,v)=\mathbf F(\mathbf r(u,v))\cdot\mathbf r_u,\qquad B(u,v)=\mathbf F(\mathbf r(u,v))\cdot\mathbf r_v.
+$$
+
+
+경계 위에서 $d\mathbf r=\mathbf r_u du+\mathbf r_v dv$이므로 그린 정리를 사용할 수 있습니다.
+
+
+$$
+\oint_{\partial S}\mathbf F\cdot d\mathbf r=\oint_{\partial D}(A\,du+B\,dv)=\iint_D(B_u-A_v)\,du\,dv.
+$$
+
+
+곱의 미분과 연쇄법칙을 사용하면 $\mathbf F\cdot\mathbf r_{vu}$와 $\mathbf F\cdot\mathbf r_{uv}$가 서로 상쇄됩니다. 남은 항은 다음과 같습니다. $D\mathbf F$는 장의 야코비 행렬입니다.
+
+
+$$
+\begin{aligned}B_u-A_v&=\mathbf r_v\cdot D\mathbf F\,\mathbf r_u-\mathbf r_u\cdot D\mathbf F\,\mathbf r_v\\&=(\nabla\times\mathbf F)\cdot(\mathbf r_u\times\mathbf r_v).\end{aligned}
+$$
+
+
+마지막 등식은 회전 단원의 순환 밀도 유도에 사용한 성분 항등식을 일반 벡터에 적용한 것입니다. 곡면 유량 정의에 대입하면 정리가 증명됩니다. 곡면이 이런 유한 개의 조각으로 분해되면 각 조각의 방향을 일치시키고 더합니다. 공유 경계에서 두 유도 방향은 반대이므로 적분이 상쇄됩니다. 이 증명은 유한 정칙 매개화 조각으로 분할 가능한 경우를 다룹니다. 일반 조각별 매끄러운 곡면에 대한 완전한 정리에는 적절한 매개화 분할 및 특이점의 극한 처리가 필요합니다.
+
+# 예제: 원판 대신 포물면을 택해도 되는 이유
+
+$\mathbf F=(-y,x,z)$이면 $\nabla\times\mathbf F=(0,0,2)$입니다. $S$는 $z=1-x^2-y^2$, $x^2+y^2\le1$인 위쪽 방향 포물면이라 합니다. 경계는 $z=0$의 단위원입니다. 곡면의 벡터 면적 요소가 $(2x,2y,1)dxdy$이므로
+
+
+$$
+\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,dS=\iint_{x^2+y^2\le1}2\,dA=2\pi.
+$$
+
+
+경계의 반시계방향 매개화는 $\mathbf r(t)=(\cos t,\sin t,0)$입니다. 장과 속도의 내적은 1이므로 선적분 역시 $2\pi$입니다. 같은 경계를 가진 위쪽 방향 원판에서도 회전 유량은 $2\pi$입니다. 두 곡면 모두 장의 정의역 안에 있고 경계 방향이 같기 때문에 스토크스 정리에 의해 값이 같습니다. 일반 벡터장 자체의 유량은 곡면에 따라 달라질 수 있습니다. 곡면을 자유롭게 바꿀 수 있는 것은 여기서는 회전의 유량입니다.
+
+<img src="/images/calculus/15_Vector_Calculus/stokes-surfaces.svg" alt="같은 경계를 갖는 위쪽 방향 포물면과 원판" width={800} height={480} />
+
+# 기울어진 평면에서의 방향 확인
+
+$\mathbf F=(0,0,y)$의 회전은 $(1,0,0)$입니다. 삼각형 $x+y+z=1$의 제1팔분공간 부분을 $\mathbf r(u,v)=(1-u-v,u,v)$, $u,v\ge0$, $u+v\le1$로 매개화합니다. 외적은 $(1,1,1)$이며 양의 경계는 $(1,0,0)\to(0,1,0)\to(0,0,1)\to(1,0,0)$입니다. 회전 유량은 매개변수 삼각형의 면적인 $1/2$입니다. 선적분은 $\int_C y\,dz$이며 가운데 변에서만 $y=1-t$, $z=t$가 되어 $\int_0^1(1-t)dt=1/2$를 얻습니다.
+
+# 가정과 정리 사이의 관계
+
+그린 정리의 순환형은 법선 $(0,0,1)$인 평면에 대한 스토크스 정리입니다. 닫힌 방향 있는 곡면에서는 경계가 없으므로 $C^1$ 장의 회전 유량은 0입니다. 반면 장이 곡면의 한 점에서라도 정의되지 않으면 정리의 가정을 잃습니다. 예컨대 $z$축을 제외한 각도장은 축을 둘러싸는 원을 경계로 한 평면 원판에서 정리를 적용할 수 없습니다. 다음 단원의 발산 정리는 닫힌 곡면 자체의 유량을 입체 내부의 발산과 연결합니다.

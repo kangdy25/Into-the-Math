@@ -1,0 +1,86 @@
+---
+title: "Work and Energy"
+date: 2026-12-12
+category: '07. Applications_of_Integration'
+order: 8
+---
+
+# Work when force varies
+
+In physics, work represents energy transferred by a force acting through a displacement. In one dimension a constant force component $F$ along the $x$-direction acting through displacement $\Delta x$ does work $W=F\Delta x$. The work is positive when the force and displacement agree in direction, and negative when they oppose each other. The signed force component, not merely its magnitude, is used.
+
+When force varies with position, as when stretching a spring requires increasing force, one product no longer determines the work. Suppose $F(x)$ is continuous on $[a,b]$ and a particle moves from $a$ to $b$. Approximating the force by $F(\xi_i)$ over a short displacement $\Delta x_i$ gives the sum
+
+$$
+W_P=\sum_{i=1}^n F(\xi_i)\Delta x_i.
+$$
+
+Uniform continuity of the force ensures that the maximum difference caused by changing representative force values tends to zero as the mesh decreases. For a force depending only on position, work is therefore defined by the limit of this Riemann sum.
+
+<Callout title="Work by a position-dependent force" type="default">
+
+$$
+W_{a\to b}=\int_a^b F(x)\,dx.
+$$
+
+</Callout>
+
+If $F$ is measured in newtons (N) and $x$ in meters (m), work is measured in joules (J), with $1\,\mathrm{J}=1\,\mathrm{N\cdot m}$. Reversing direction gives $W_{b\to a}=-W_{a\to b}$. If a force depends also on direction of motion or velocity, as friction can, a single function of position may not describe the entire motion. Split the motion into appropriate segments or extend the formulation to line integrals in Chapter 15.
+
+# Springs and elastic potential energy
+
+For an ideal spring with displacement $x$ measured from its natural length, Hooke’s law gives the restoring force $F_s(x)=-kx$. The spring constant $k>0$ has units N/m. This law is an idealization valid in an elastic regime, not for arbitrary deformation.
+
+When stretching the spring sufficiently slowly that changes in kinetic energy and friction are negligible, the applied force balances the restoring force. Hence the required external force is $F_{\mathrm{ext}}(x)=kx$. The work of the applied force in stretching the spring from its natural length to $d>0$ is
+
+$$
+W_{\mathrm{ext}}=\int_0^d kx\,dx=\frac12kd^2.
+$$
+
+This is the increase in elastic potential energy. Choosing zero energy at the natural length gives $U(x)=kx^2/2$, with $F_s=-U'$. The spring itself does work $-kd^2/2$ on the moving object. The same motion can involve different work values depending on which force is being considered.
+
+## Example: stretching a spring further
+
+Suppose stretching a spring 0.2 m from its natural length requires 30 N. Then $k=30/0.2=150\,\mathrm{N/m}$. The external work required to stretch it from an already extended position of 0.1 m to 0.3 m is
+
+$$
+W=\int_{0.1}^{0.3}150x\,dx=75(0.3^2-0.1^2)=6\,\mathrm{J}.
+$$
+
+Using only the displacement difference 0.2 as a new extension would incorrectly give $3\,\mathrm{J}$. The spring already exerts force at the initial extension, so the initial displacement must be included.
+
+<img src="/images/calculus/07_Applications_of_Integration/spring-work.svg" alt="Signed area under F=150x from 0.1 to 0.3" width={800} height={480} />
+
+# The work–kinetic energy relationship
+
+Let a particle of constant mass $m>0$ have position $x(t)$ and velocity $v(t)=x'(t)$ at time $t$. In classical mechanics Newton’s second law gives the net force $F_{\mathrm{net}}=mv'(t)$. For sufficiently smooth motion, instantaneous power due to the net force is $P(t)=F_{\mathrm{net}}v(t)$. Integrating power and applying the chain rule gives
+
+$$
+\begin{aligned}W_{\mathrm{net}}&=\int_{t_0}^{t_1}mv'(t)v(t)\,dt\\&=\int_{t_0}^{t_1}\frac{d}{dt}\left(\frac12mv(t)^2\right)\,dt\\&=\frac12mv(t_1)^2-\frac12mv(t_0)^2.\end{aligned}
+$$
+
+This is the work–energy theorem. Net work equals the change in kinetic energy $K=mv^2/2$; work by only one force generally does not determine that change. If only a position-dependent conservative force $F=-U'(x)$ acts, the fundamental theorem gives $\Delta K=-\Delta U$, so $K+U$ remains constant. Work by other forces can change mechanical energy.
+
+For example, a 2 kg particle initially at rest experiences a constant net force of 4 N along its displacement for 3 m. The net work is 12 J and its final speed is determined by
+
+$$
+\frac12(2)v^2=12,\qquad |v|=2\sqrt3\ \mathrm{m/s}.
+$$
+
+# Work to move distributed material
+
+When pumping fluid out of a tank, the mass and lifting distance vary with height. Assume constant mass density $\rho$ (kg/m³) and gravitational acceleration $g$ (m/s²). If the horizontal section at height $y$ has area $A(y)$ and the fluid is lifted slowly to height $H$, a slice of thickness $\Delta y$ has approximate mass $\rho A(y)\Delta y$ and must travel distance $H-y$ against gravity. Adding the approximate work on each slice yields
+
+$$
+W=\int_a^b\rho g A(y)(H-y)\,dy\quad (H\ge b).
+$$
+
+As an example, an inverted conical tank of height 3 m and top radius 2 m is full of water from its apex up to height 3 m. Set $y=0$ at the apex and $H=3$ at the outlet. Use $\rho=1000\,\mathrm{kg/m^3}$ and $g=9.8\,\mathrm{m/s^2}$, neglecting final kinetic energy, friction, and pump losses. Similarity gives radius $2y/3$ and sectional area $4\pi y^2/9$.
+
+$$
+\begin{aligned}W&=9800\frac{4\pi}{9}\int_0^3 y^2(3-y)\,dy\\&=9800\frac{4\pi}{9}\left[y^3-\frac{y^4}{4}\right]_0^3\\&=29400\pi\ \mathrm{J}.\end{aligned}
+$$
+
+<img src="/images/calculus/07_Applications_of_Integration/pumping-cone.svg" alt="Horizontal slice of an inverted conical tank and its lift distance to height 3" width={800} height={480} />
+
+Real pump energy consumption also depends on efficiency, flow rate, and pressure losses. The value above is an ideal calculation of the increase in gravitational potential energy only. The central idea is to integrate the displacement and mass contributions of the distributed material rather than treating it as a single lump at an arbitrary position.

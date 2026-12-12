@@ -1,0 +1,88 @@
+---
+title: "Surfaces and Surface Integrals"
+date: 2026-12-12
+category: '15. Vector_Calculus'
+order: 8
+---
+
+# Describing a spatial surface with two parameters
+
+A curve uses one parameter, whereas a surface uses two. A parametric surface maps points of a planar region $D$ to spatial positions. A $C^1$ parameterization is regular when the cross product of its two partial derivative vectors is nonzero in the interior. If regularity fails only at boundaries or coordinate singularities, check the area and integral contributions of those parts separately.
+
+
+$$
+\mathbf r(u,v)=(x(u,v),y(u,v),z(u,v)),\qquad \mathbf r_u\times\mathbf r_v\ne\mathbf{0}.
+$$
+
+
+The coordinate curves with $u$ or $v$ fixed have tangent vectors $\mathbf r_v$ or $\mathbf r_u$, respectively. These span the tangent plane. By linear approximation, the sides of a small parameter rectangle map approximately to $\mathbf r_u\,\Delta u$ and $\mathbf r_v\,\Delta v$. The area of the resulting parallelogram is the magnitude of the cross product, giving the surface area element
+
+
+$$
+dS=\|\mathbf r_u\times\mathbf r_v\|\,du\,dv.
+$$
+
+
+<img src="/images/calculus/15_Vector_Calculus/surface-patch.svg" alt="Surface tangent plane, partial derivative vectors, and normal" width={800} height={480} />
+
+This is the standard area definition for a regular surface. The Riemann sum of local linearized parallelogram areas converges to the double integral of the continuous area factor. Full identification with geometric area for smooth surfaces uses area theory. Arbitrarily triangulated polyhedral approximations need not all converge to the same area.
+
+# Scalar surface integrals
+
+If the parameterization covers the surface once except possibly on zero-area sets, and $f$ is continuous on the surface, define the scalar surface integral by
+
+
+$$
+\iint_S f\,dS=\iint_D f(\mathbf r(u,v))\|\mathbf r_u\times\mathbf r_v\|\,du\,dv.
+$$
+
+
+Setting $f=1$ gives area; a surface density $f$ gives mass. The graph $z=g(x,y)$ has parameterization $\mathbf r=(x,y,g(x,y))$. Its cross product is $(-g_x,-g_y,1)$, so
+
+
+$$
+dS=\sqrt{1+g_x^2+g_y^2}\,dx\,dy.
+$$
+
+
+For example, the area of $z=2x+y$ over $0\le x,y\le1$ is $\sqrt6$. With surface density $f=1+z$, mass is $\sqrt6\int_0^1\int_0^1(1+2x+y)\,dy\,dx=5\sqrt6/2$ in consistent units.
+
+# Oriented surfaces and flux
+
+A surface is orientable if a continuous unit normal field can be chosen over it. A connected regular orientable surface has two choices of orientation. In a single parameterization $\mathbf r_u\times\mathbf r_v$ determines one; exchanging the parameters reverses it. Spheres and graphs are orientable, but a Möbius strip admits no globally continuous unit normal.
+
+Flux of a vector field $\mathbf F$ across an oriented surface is the scalar surface integral of its normal component. Assuming the parameterization agrees with the chosen orientation,
+
+
+$$
+\iint_S\mathbf F\cdot\mathbf n\,dS=\iint_D\mathbf F(\mathbf r(u,v))\cdot(\mathbf r_u\times\mathbf r_v)\,du\,dv.
+$$
+
+
+Reverse the overall sign for the opposite orientation. A positive Jacobian determinant of reparameterization preserves orientation; a negative one reverses it. Indeed, the chain rule and bilinearity of the cross product show that the new cross product equals the old one multiplied by that determinant. Scalar surface integrals use its absolute value via the norm and are invariant by change of variables. Vector flux is invariant when orientation is preserved.
+
+# Example: flux across a paraboloid
+
+Let $S$ be $z=x^2+y^2$, $x^2+y^2\le1$, oriented upward. For $\mathbf F=(x,y,z)$ the upward vector area element is $(-2x,-2y,1)dxdy$.
+
+<img src="/images/calculus/15_Vector_Calculus/paraboloid-flux.svg" alt="Upward normals on a paraboloid and its projected disk" width={800} height={480} />
+
+
+$$
+\begin{aligned}\Phi&=\iint_D(-2x^2-2y^2+x^2+y^2)\,dA\\&=-\int_0^{2\pi}\int_0^1 r^3\,dr\,d\theta=-\frac{\pi}{2}.\end{aligned}
+$$
+
+
+Even an upward orientation can give negative flux. The sign depends on the dot product of the field with the chosen normal.
+
+# Sphere area and radial flux
+
+A sphere of radius $a>0$ is parameterized by fixing the radius in Chapter 14's spherical coordinates. Use $0\le\phi\le\pi$, $0\le\theta\le2\pi$ and partial derivative order $(\phi,\theta)$.
+
+
+$$
+\mathbf r=a(\sin\phi\cos\theta,\sin\phi\sin\theta,\cos\phi),\qquad\mathbf r_\phi\times\mathbf r_\theta=a^2\sin\phi\,\frac{\mathbf r}{a}.
+$$
+
+
+The cross product points outward. Poles and the duplicated seam have zero area; the area factor vanishes at the poles. Thus $A=4\pi a^2$. The normal component of $\mathbf F=(x,y,z)$ is $a$, giving flux $4\pi a^3$. The natural outward orientation of a closed surface such as a sphere is used in the divergence theorem. For an open surface, the chosen normal also induces boundary orientation, as used in Stokes' theorem.

@@ -1,0 +1,94 @@
+---
+title: "Mass and Centroids"
+date: 2026-12-12
+category: '07. Applications_of_Integration'
+order: 9
+---
+
+# Adding mass over position
+
+For a uniform body, mass is volume times density. If density varies with position, the masses of individual parts must be added. Mass density describes mass per unit length, area, or volume; its units depend on the dimension of the object.
+
+Suppose a thin straight rod occupies $[a,b]$ and has continuous nonnegative linear density $\lambda(x)$. If the density is measured in kg/m, a piece of length $\Delta x_i$ has approximate mass $\lambda(\xi_i)\Delta x_i$. The limit of the Riemann sums gives the total mass.
+
+$$
+M=\int_a^b\lambda(x)\,dx.
+$$
+
+For a rod of varying sectional area $A(x)$ and volume density $\rho(x)$ uniform within each section, $\lambda(x)=\rho(x)A(x)$. Directly integrating volume density over length gives the wrong dimensions for mass; the area factor is required.
+
+# First moments and center of mass
+
+For point masses $m_i>0$ at positions $x_i$ in one dimension, the first moment about the origin is $\sum_i x_im_i$. The center of mass $\bar x$ is the point at which concentrating the total mass $M=\sum_i m_i$ preserves the original first moment.
+
+$$
+M\bar x=\sum_i x_i m_i,\qquad \bar x=\frac{\sum_i x_i m_i}{\sum_i m_i}.
+$$
+
+Approximating pieces of a rod by point masses and adding position times mass gives a Riemann sum for the first moment. If density is continuous, so is $x\lambda(x)$, and the limit exists. Assuming $M>0$ gives
+
+$$
+Q=\int_a^b x\lambda(x)\,dx,\qquad \bar x=\frac{Q}{M}=\frac{\int_a^b x\lambda(x)\,dx}{\int_a^b\lambda(x)\,dx}.
+$$
+
+The moment has units kg·m, and dividing by mass gives the position unit m. The center of mass is a weighted average of position, so $a\le\bar x\le b$. In a uniform gravitational field, every part’s weight is its mass times the same gravitational acceleration, so the center of mass coincides with the center of gravity. In a significantly varying gravitational field, the concepts are generally distinct.
+
+## Example: a rod with increasing density
+
+Consider a rod on $0\le x\le2$ m with linear density $\lambda(x)=1+x$ kg/m. In this numerical expression $x$ denotes position measured in meters, with units kg/m and kg/m² implicit in the constant term and slope, respectively.
+
+$$
+\begin{aligned}M&=\int_0^2(1+x)\,dx=4\ \mathrm{kg},\\Q&=\int_0^2(x+x^2)\,dx=\frac{14}{3}\ \mathrm{kg\cdot m},\\\bar x&=\frac{14/3}{4}=\frac76\ \mathrm{m}.\end{aligned}
+$$
+
+The geometric midpoint is 1 m, but density is greater toward the right, so the center of mass lies to its right. Supporting the rod at 1 m leaves a greater gravitational moment on the right. Supporting it at $7/6$ m gives $\int_a^b(x-\bar x)\lambda(x)\,dx=0$, balancing the signed rotational effects in a uniform gravitational field.
+
+<img src="/images/calculus/07_Applications_of_Integration/rod-mass.svg" alt="Rod with density 1+x from 0 to 2, geometric midpoint and center of mass 7/6" width={800} height={480} />
+
+# Center of mass of a plane lamina
+
+A flat object of negligible thickness is called a lamina. Suppose its continuous lower and upper boundaries are $g(x),f(x)$ for $a\le x\le b$, with $f\ge g$. Assume its continuous nonnegative surface mass density $\sigma(x)$ is constant along each vertical segment. Its units are kg/m². The mass of a narrow vertical strip is density times height times width. Since density is uniform along a vertical segment, its center is $[f(x)+g(x)]/2$.
+
+The first moment $M_y$ about the vertical axis multiplies mass by $x$, whereas the first moment $M_x$ about the horizontal axis multiplies mass by $y$. Note that the axis name and the coordinate factor are opposite. Continuity and Riemann sums of vertical strips yield
+
+$$
+\begin{aligned}M&=\int_a^b\sigma(x)[f(x)-g(x)]\,dx,\\M_y&=\int_a^b x\sigma(x)[f(x)-g(x)]\,dx,\\M_x&=\frac12\int_a^b\sigma(x)[f(x)^2-g(x)^2]\,dx.\end{aligned}
+$$
+
+The last formula follows by multiplying the strip’s center height by its mass and simplifying with $(f+g)(f-g)=f^2-g^2$. If the lower boundary is negative, $M_x$ may be negative. Moments use signed coordinates, not unsigned distances. When $M>0$, the center of mass is
+
+$$
+(\bar x,\bar y)=\left(\frac{M_y}{M},\frac{M_x}{M}\right).
+$$
+
+If the surface density depends on both coordinates, the average height along a vertical segment need not be its midpoint. In that case, the double integrals of Chapter 14 integrate density and coordinate factors over the entire region.
+
+# Centroids and uniform laminas
+
+A centroid is the geometric average position of a region and coincides with the center of mass of a lamina of constant positive density. The density cancels between numerator and denominator, leaving formulas expressed in terms of the area $A=\int_a^b(f-g)\,dx>0$.
+
+$$
+\begin{aligned}\bar x&=\frac1A\int_a^b x[f(x)-g(x)]\,dx,\\\bar y&=\frac1{2A}\int_a^b[f(x)^2-g(x)^2]\,dx.\end{aligned}
+$$
+
+Find the centroid of the region $x^2\le y\le x$ for $0\le x\le1$. Its area is $1/6$ from the first section.
+
+$$
+\begin{aligned}\bar x&=6\int_0^1 x(x-x^2)\,dx=\frac12,\\\bar y&=3\int_0^1(x^2-x^4)\,dx=\frac25.\end{aligned}
+$$
+
+<img src="/images/calculus/07_Applications_of_Integration/lamina-centroid.svg" alt="Centroid (1/2,2/5) of the region between x² and x, with a strip midpoint" width={800} height={480} />
+
+If both density and region are reflection-symmetric about a line, the moments in the direction perpendicular to it cancel, so the center of mass lies on that axis of symmetry. A centroid need not lie within the material itself. For example, the centroid of a uniform circular annulus is its center by symmetry, even though that point lies in the empty hole.
+
+# Connecting centroids to volumes of revolution
+
+Suppose a uniform plane region of area $A$ lies on one side of the vertical axis, with $x\ge0$. Combining the shell method and the definition of the centroid gives
+
+$$
+V=2\pi\int_a^b x[f(x)-g(x)]\,dx=2\pi\bar x A.
+$$
+
+This is the volume formula of Pappus’s centroid theorem. The assumption that the region lies on one side of the axis is important because it prevents overlapping swept volumes. For the preceding region, $A=1/6$ and $\bar x=1/2$ give $V=\pi/6$, in agreement with the shell-method example.
+
+Throughout this chapter integration has served as the common operation of accumulating small contributions of area, volume, length, force, mass, and moments. Defining the appropriate element and checking its units and integration bounds allows these different applied formulas to be constructed from the same mathematical principle.

@@ -1,0 +1,74 @@
+---
+title: "Taylor Polynomials"
+date: 2026-12-12
+category: '09. Power_and_Taylor_Series'
+order: 5
+---
+
+# Beyond Tangent-Line Approximation
+
+Chapter 04 showed that a differentiable function can be approximated locally by a tangent line. A tangent line matches only the value and slope, not the bending encoded by higher derivatives. We now construct polynomials that match increasingly many pieces of local derivative information.
+
+# Determining the Coefficients and Uniqueness
+
+Assume $f$ has derivatives through order $N$ at $a$. Require $P(x)=\sum_{k=0}^N c_k(x-a)^k$ to match the derivatives of $f$ from order zero through order $N$. After differentiating $k$ times and evaluating at $a$, lower-degree terms vanish and higher-degree terms contain positive powers of $(x-a)$, hence also vanish. Only the degree-$k$ term remains:
+
+$$
+P^{(k)}(a)=k!c_k=f^{(k)}(a).
+$$
+
+Every coefficient is therefore uniquely determined.
+
+<Callout title="Taylor polynomial" type="default">
+
+$$
+P_N(x)=\sum_{k=0}^N\frac{f^{(k)}(a)}{k!}(x-a)^k.
+$$
+
+Define $f^{(0)}=f$ and $0!=1$. The polynomial $P_N$ is the unique polynomial of degree at most $N$ satisfying $P_N^{(k)}(a)=f^{(k)}(a)$ for all $0\le k\le N$.
+
+</Callout>
+
+The constant approximation $P_0$ matches the value, the linear approximation $P_1$ matches the tangent, and the quadratic approximation $P_2$ matches the second derivative as well. These are local matching conditions, not a guarantee of minimal error over an entire interval.
+
+# Example: The Exponential Function
+
+Every derivative of $f(x)=e^x$ is the function itself, so at center zero all derivative values equal one:
+
+$$
+\begin{aligned}
+P_1(x)&=1+x,\\
+P_2(x)&=1+x+\frac{x^2}{2},\\
+P_3(x)&=1+x+\frac{x^2}{2}+\frac{x^3}{6}.
+\end{aligned}
+$$
+
+At $x=1/2$, these give $3/2$, $13/8$, and $79/48$, respectively. The actual value is approximately 1.648721, so the cubic approximation has absolute error about 0.002888. At greater distances from the center the error of a fixed-degree approximation can increase.
+
+<img src="/images/calculus/09_Power_and_Taylor_Series/exp-taylor.svg" alt="Degree-one, degree-two, and degree-three Taylor polynomials of the exponential" width={800} height={480} />
+
+# Example: A Nonzero Center
+
+Approximate $f(x)=\sqrt{x}$ about $a=4$. The domain is $[0,\infty)$, and the derivative formulas apply for $x>0$.
+
+$$
+f'(x)=\frac1{2\sqrt{x}},\qquad f''(x)=-\frac1{4x^{3/2}}.
+$$
+
+Consequently,
+
+$$
+P_2(x)=2+\frac{x-4}{4}-\frac{(x-4)^2}{64}.
+$$
+
+Substituting $x=4.4$ gives $2+0.1-0.0025=2.0975$. The actual square root is approximately 2.097618, so the absolute error is about 0.000118. The powers here involve $x-4$, not $x$. The quadratic coefficient must be $f''(4)/2!$, not $f''(4)$ itself, or the second derivatives would fail to match.
+
+# Order of Local Error
+
+If $f$ is $N$ times continuously differentiable near the center, then $f(x)-P_N(x)=o(|x-a|^N)$. The little-o notation means $g(x)/|x-a|^N\to0$. For $N=0$ the statement is continuity. For $N\ge1$, the error $E=f-P_N$ and all its derivatives through order $N$ vanish at the center. Repeated application of the fundamental theorem, using continuity of $E^{(N)}$, gives for any $\varepsilon>0$ sufficiently near the center
+
+$$
+|E^{(N)}(t)|\le\varepsilon,\qquad |E(x)|\le\frac{\varepsilon|x-a|^N}{N!}.
+$$
+
+The second bound follows by integrating the power bound successively $N$ times. This is a local result with fixed $N$ and $x\to a$. Convergence as $N\to\infty$ with fixed $x$ is a different question, analyzed through the remainder in the next section.

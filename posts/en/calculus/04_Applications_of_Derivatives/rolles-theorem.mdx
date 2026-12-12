@@ -1,0 +1,62 @@
+---
+title: "Rolle's Theorem"
+date: 2026-12-12
+category: '04. Applications_of_Derivatives'
+order: 3
+---
+
+# A curve that returns to its original height
+
+Consider a curve whose two endpoints have the same height. If it has no breaks or sharp corners along the way, it must have at least one horizontal tangent. Rolle's theorem expresses this intuition through continuity and differentiability.
+
+<Callout title="Rolle's theorem" type="default">
+
+Let $a<b$ be real numbers. Suppose $f$ satisfies the following conditions:
+
+1. It is continuous on $[a,b]$.
+2. It is differentiable on $(a,b)$.
+3. $f(a)=f(b)$.
+
+Then at least one $c\in(a,b)$ exists such that
+
+$$
+f'(c)=0.
+$$
+
+</Callout>
+
+Differentiability at the endpoints is not required. The theorem does not specify the number or exact location of such points.
+
+# Proof using the extreme value and Fermat theorems
+
+Because $f$ is continuous on a closed bounded interval, the extreme value theorem guarantees that it attains a maximum $M$ and a minimum $m$. Write $k=f(a)=f(b)$.
+
+If $M=m$, all function values equal $k$, so $f$ is constant and its derivative vanishes at every interior point. If $M>m$, then $m\le k\le M$, and at least one of $M>k$ or $m<k$ holds. In the first case no point attaining the maximum can be an endpoint; in the second case no point attaining the minimum can be an endpoint. Hence there is at least one interior absolute extremum point $c$. It is a local extremum and differentiable there, so Fermat's theorem gives $f'(c)=0$.
+
+The existence of a horizontal tangent follows not merely from a picture but from existence of extrema for continuous functions and the limit definition of the derivative.
+
+# Example: a horizontal tangent to a quadratic
+
+Consider $f(x)=x^2-4x+3$ on $[0,4]$. As a polynomial it satisfies continuity and differentiability, and $f(0)=f(4)=3$.
+
+$$
+f'(x)=2x-4=0\quad\Longleftrightarrow\quad x=2.
+$$
+
+At $c=2$, $f(c)=-1$ and the tangent is $y=-1$. Here $c$ is unique, but the general theorem guarantees only at least one point. For $\sin x$ on $[0,2\pi]$, both $c=\pi/2,3\pi/2$ satisfy the conclusion.
+
+<img src="/images/calculus/04_Applications_of_Derivatives/rolles-theorem.svg" alt="A quadratic with endpoints of height three and a horizontal tangent at interior point x=2" width={800} height={480} />
+
+# Why each hypothesis matters
+
+- The function $f(x)=|x|$ on $[-1,1]$ satisfies the endpoint equality and continuity conditions but is not differentiable at zero. Elsewhere its slope is $-1$ or $1$; there is no horizontal tangent.
+- On $[0,1]$, define $f(x)=x$ ($0\le x<1$) and $f(1)=0$. The endpoints have equal values and the function is differentiable in the interior, but it is discontinuous at the right endpoint. Every interior derivative equals one.
+- The function $f(x)=x$ on $[0,1]$ is continuous and differentiable, but its endpoint values differ. Again there is no horizontal tangent.
+
+These counterexamples demonstrate that dropping any one hypothesis removes the guarantee. A function failing a hypothesis may still happen to have a horizontal tangent.
+
+# An application to counting roots
+
+If a differentiable function $g$ has distinct roots $r_1<r_2$ in an interval, then $g(r_1)=g(r_2)=0$. Rolle's theorem provides a point between them at which $g'(c)=0$. Thus if the derivative never vanishes throughout an interval, the function has at most one root there.
+
+For example, $g(x)=x^3+x-1$ has $g'(x)=3x^2+1>0$, so it has at most one real root. In addition, $g(0)=-1$, $g(1)=1$, and continuity gives a root in $(0,1)$ by the intermediate value theorem. Combining the two theorems proves that exactly one real root exists. A numerical method for approximating it appears at the end of this chapter.

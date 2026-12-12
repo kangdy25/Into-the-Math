@@ -1,0 +1,98 @@
+---
+title: "The Logistic Equation"
+date: 2026-12-12
+category: '16. Differential_Equations'
+order: 7
+---
+
+# Growth under resource constraints
+
+In exponential growth, the per-capita growth rate is constant. In a resource-limited environment, however, this rate may decline as population increases. The logistic model assumes a linear decrease in per-capita growth with population. Write $P(t)$ for a continuous approximation to population, $r>0$ for the intrinsic growth rate, and $K>0$ for the carrying capacity.
+
+
+$$
+P^{\prime}=rP\left(1-\frac{P}{K}\right).
+$$
+
+
+The units of $r$ are inverse time; $K$ has the same units as $P$. The ratio $P/K$ is dimensionless. When $P$ is small relative to $K$, $P'\approx rP$, resembling exponential growth. Net growth vanishes at $P=K$ and becomes negative above $K$. The model idealizes a constant carrying capacity and uniform environment; it does not incorporate every real-world change.
+
+# Equilibria and the phase line
+
+The zeros of $F(P)=rP(1-P/K)$ are $P=0,K$. Record these two constant solutions first. For $0<P<K$, $F(P)>0$; for $P>K$, $F(P)<0$. Since $F$ is polynomial, it is locally Lipschitz at every finite point. A solution therefore cannot cross an equilibrium in finite time. A phase line displays the signs around equilibria on a number line and helps reveal long-term behavior.
+
+<img src="/images/calculus/16_Differential_Equations/logistic-phase.svg" alt="Phase line and growth-rate parabola for carrying capacity 100" width={800} height={480} />
+
+For positive initial values, zero repels nearby solutions and $K$ attracts them. More generally, at an equilibrium $P_*$ of $P'=F(P)$, a negative $F'(P_*)$ directs small deviations toward equilibrium, while a positive derivative directs them away. Indeed, differentiability gives $F(P_*+u)=F'(P_*)u+o(u)$, determining its sign for small nonzero $u$. Here
+
+
+$$
+F^{\prime}(P)=r\left(1-\frac{2P}{K}\right),\qquad F^{\prime}(0)=r,\quad F^{\prime}(K)=-r.
+$$
+
+
+If the derivative vanishes, linearization alone may not determine stability. The actual signs on the phase line must be examined.
+
+# Deriving the solution by separation
+
+Assume $P(0)=P_0>0$ and $P_0\ne K$. On an interval excluding equilibria, use partial fractions.
+
+
+$$
+\frac{K}{P(K-P)}=\frac1P+\frac1{K-P}.
+$$
+
+
+
+$$
+\begin{aligned}\int\left(\frac1P+\frac1{K-P}\right)dP&=\int r\,dt,\\\ln\left|\frac{P}{K-P}\right|&=rt+C.\end{aligned}
+$$
+
+
+Solving algebraically while preserving the initial value and sign yields
+
+
+$$
+P(t)=\frac{K}{1+A e^{-rt}},\qquad A=\frac{K-P_0}{P_0}.
+$$
+
+
+The formula holds on the interval containing the initial point on which the denominator is nonzero. Direct differentiation gives $P'=KrAe^{-rt}/(1+Ae^{-rt})^2$, equal to the original right-hand side. Substituting $P_0=K$ gives $A=0$, recovering the constant solution $K$. The case $P_0=0$ remains a separate equilibrium. If $P_0<K$, then $A>0$ and the solution exists on the real line. If $P_0>K$, then $-1<A<0$; the denominator is positive in the future but vanishes in the past at $t=\ln(-A)/r$. For every positive initial value, $P(t)\to K$ as $t\to\infty$.
+
+<img src="/images/calculus/16_Differential_Equations/logistic-family.svg" alt="Solutions starting below and above carrying capacity 100, with both equilibria" width={800} height={480} />
+
+# Maximum growth rate and inflection point
+
+As a function of $P$, the growth rate $P'$ is a downward-opening quadratic. Its maximum is $rK/4$ at $P=K/2$. The second derivative with respect to time follows from the chain rule.
+
+
+$$
+P^{\prime\prime}=r\left(1-\frac{2P}{K}\right)P^{\prime}.
+$$
+
+
+For $0<P<K$, we have $P'>0$, so $P''>0$ below $K/2$ and $P''<0$ above it. Passing $K/2$ thus gives an inflection point. Solving $Ae^{-rt}=1$ gives the inflection time $t_*=(\ln A)/r$. This time is positive only if $P_0<K/2$. If the initial population is already at least half capacity, only the latter part of the S-shaped curve appears in the future interval.
+
+# Example: time to reach a target population
+
+Let $K=100$ individuals, $r=0.5\,\mathrm{day}^{-1}$, and $P_0=20$ individuals. Then $A=4$ and
+
+
+$$
+P(t)=\frac{100}{1+4e^{-t/2}}.
+$$
+
+
+Reaching 50 individuals takes $2\ln4\approx2.77$ days, when growth is 12.5 individuals/day. Reaching 80 requires $4e^{-t/2}=1/4$, giving $t=2\ln16\approx5.55$ days. The initial growth rate is 8 individuals/day, less than the 10 individuals/day of the exponential model. The population never reaches carrying capacity exactly in finite time.
+
+# Nondimensionalization and model interpretation
+
+Defining dimensionless variables $u=P/K$ and $\tau=rt$ gives
+
+
+$$
+\frac{du}{d\tau}=u(1-u).
+$$
+
+
+Carrying capacity sets the vertical scale and growth rate sets the time scale. Nondimensionalization reveals a shared structure in models with different units and parameters. If seasonal change, migration, or individual differences require variable $r,K$ or additional terms, however, the same solution formula need not apply.

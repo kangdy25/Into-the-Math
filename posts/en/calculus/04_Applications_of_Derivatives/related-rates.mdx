@@ -1,0 +1,67 @@
+---
+title: "Related Rates"
+date: 2026-12-12
+category: '04. Applications_of_Derivatives'
+order: 11
+---
+
+# Several rates from one relation
+
+When physical quantities vary with time while satisfying a geometric or physical relation, a known rate may determine another rate. Related rates apply implicit differentiation and the chain rule. The key is to treat the relation as an identity of functions over time, not merely a numerical equality at one instant.
+
+For example, if the radius $r(t)$ and area $A(t)$ of a circle are differentiable and $A(t)=\pi r(t)^2$, differentiate with respect to time:
+
+$$
+\frac{dA}{dt}=2\pi r\frac{dr}{dt}.
+$$
+
+If $r$ is in meters and $t$ in seconds, the right side has units of m times m/s, or m²/s. At an instant when the radius is 3 m and grows at 0.2 m/s, the area increases at $1.2\pi$ m²/s. A decreasing radius gives negative $dr/dt$ and a negative area rate.
+
+# Example: a sliding ladder
+
+A rigid ladder of length 5 m touches a vertical wall and a horizontal floor. Let $x(t)$ be the horizontal distance of its foot from the wall and $y(t)$ the height of its top. Because the length is fixed, while $x,y>0$,
+
+$$
+x(t)^2+y(t)^2=25.
+$$
+
+Find the vertical velocity of the top when the foot moves away from the wall at 0.4 m/s and the horizontal distance is 3 m. Differentiate before substituting the instantaneous numbers:
+
+$$
+2x\frac{dx}{dt}+2y\frac{dy}{dt}=0,
+\qquad \frac{dy}{dt}=-\frac{x}{y}\frac{dx}{dt}.
+$$
+
+At the specified instant $y=\sqrt{25-9}=4$ m, giving
+
+$$
+\frac{dy}{dt}=-\frac34(0.4)=-0.3\ \text{m/s}.
+$$
+
+The negative sign indicates downward velocity; the speed is 0.3 m/s.
+
+<img src="/images/calculus/04_Applications_of_Derivatives/related-rates.svg" alt="A 3 m horizontal distance, 4 m height, 5 m ladder, and arrows showing 0.4 m/s rightward and 0.3 m/s downward" width={800} height={480} />
+
+Even at constant foot velocity, the top velocity varies because $x/y$ varies. As $y\to0^+$, the model predicts an unbounded ratio $x/y$, but in reality contact and motion assumptions may cease to hold. Division by $y$ is invalid at $y=0$.
+
+# Example: water rising in a conical tank
+
+An inverted conical tank is 6 m high with upper radius 3 m. Assume water enters at 0.12 m³/s with no outflow. Let $h(t)$ denote water depth, $r(t)$ the water-surface radius, and $V(t)$ the water volume. Similar triangles give $r/h=3/6=1/2$. Substitute into the cone-volume formula:
+
+$$
+V=\frac13\pi r^2h=\frac{\pi}{12}h^3.
+$$
+
+Differentiating with respect to time gives
+
+$$
+\frac{dV}{dt}=\frac{\pi}{4}h^2\frac{dh}{dt}.
+$$
+
+At $h=2$ m, $dh/dt=0.12/\pi$ m/s, approximately 0.0382 m/s. The water-surface area is $\pi r^2=\pi h^2/4$, so the depth rate is also interpretable as volume inflow divided by surface area. This model applies for a horizontal water surface with no overflow, on $0<h<6$. At $h=0$, the surface area vanishes, and the differentiated relation cannot determine a finite depth rate.
+
+# Modeling order and pitfalls
+
+Separate variable quantities from constants and express the relation in terms of time-dependent functions. Differentiate with the chain rule, then substitute the values and rates at the specified instant. Finally check units and signs. Substituting $h=2$ into the tank's volume formula before differentiation treats volume as a constant and incorrectly produces zero. Unlike the fixed tank height of six, water depth two is only an instantaneous value.
+
+One relation need not determine every rate. If the ladder length itself changes with time, replace 25 by its squared length and supply its rate as well. Check that the given information is sufficient to determine the unknown rate.

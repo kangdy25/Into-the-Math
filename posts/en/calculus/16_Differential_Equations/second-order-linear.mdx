@@ -1,0 +1,142 @@
+---
+title: "Introduction to Second-Order Linear Differential Equations"
+date: 2026-12-12
+category: '16. Differential_Equations'
+order: 8
+---
+
+# Linear equations with two initial conditions
+
+In mechanical motion, both position and velocity belong to the initial state. A second-order linear differential equation describing such a relationship has standard form
+
+
+$$
+y^{\prime\prime}+p(t)y^{\prime}+q(t)y=g(t).
+$$
+
+
+Assume that $p,q,g$ are continuous on an interval $I$. Introducing $v=y'$ expresses the equation as a first-order system.
+
+
+$$
+\begin{aligned}y^{\prime}&=v,\\v^{\prime}&=g(t)-p(t)v-q(t)y.\end{aligned}
+$$
+
+
+The right-hand side is linear in the state $(y,v)$ plus a constant term. On any closed subinterval its coefficients are bounded, giving a uniform Lipschitz condition in the state. The Picard iteration argument of the initial value problems section extends directly using the vector maximum norm. Hence a unique local solution exists for $y(t_0)=y_0$, $y'(t_0)=v_0$. Moreover, on each finite closed subinterval, the Lipschitz constant is independent of state, so the iterations can continue over sufficiently short time pieces. On each time piece the integral operator acts on the space of all continuous vector functions without a range restriction. Its contraction factor in the supremum norm is the product of the time length and the Lipschitz constant. This space is complete because uniform limits of uniformly Cauchy sequences of continuous vector functions are continuous. Thus a sufficiently short time piece admits a fixed point regardless of the magnitude of its initial state. Joining finitely many pieces constructs solutions on arbitrary closed subintervals, and uniqueness makes these solutions agree, yielding a unique solution throughout $I$.
+
+# Superposition and independence of homogeneous solutions
+
+The solutions of the homogeneous equation $g=0$ are closed under linear combinations. Define the Wronskian of two solutions $u,v$ by
+
+
+$$
+W(t)=u(t)v^{\prime}(t)-u^{\prime}(t)v(t).
+$$
+
+
+If $W(t_0)\ne0$ at some time $t_0$, the initial conditions for $y=Au+Bv$ form an invertible linear system for $A,B$. Since unique constants match any initial state, uniqueness of the initial value problem implies that every homogeneous solution has this representation. The two functions are linearly independent. Differentiating and substituting the homogeneous equation also gives
+
+
+$$
+W^{\prime}=uv^{\prime\prime}-u^{\prime\prime} v=-pW,\qquad W(t)=W(t_0)e^{-\int_{t_0}^{t}p(s)ds}.
+$$
+
+
+Thus a Wronskian nonzero at one point stays nonzero throughout the interval. Conversely, if it vanishes at one point for two solutions of the same equation, their initial data are dependent, and uniqueness makes the functions dependent. This converse cannot be generalized to arbitrary pairs of differentiable functions.
+
+# Constant coefficients and the characteristic equation
+
+Now consider constant real coefficients $a,b,c$ with $a\ne0$. Since differentiation preserves the form of an exponential, substitute $y=e^{\lambda t}$.
+
+
+$$
+ay^{\prime\prime}+by^{\prime}+cy=0,\qquad (a\lambda^2+b\lambda+c)e^{\lambda t}=0.
+$$
+
+
+The exponential is nonzero, so the characteristic equation is $a\lambda^2+b\lambda+c=0$. There are three cases according to the discriminant $D=b^2-4ac$.
+
+## Distinct real roots
+
+For $D>0$ there are real roots $\lambda_1\ne\lambda_2$. The Wronskian of the exponentials is $(\lambda_2-\lambda_1)e^{(\lambda_1+\lambda_2)t}$, which is nonzero. Thus the general solution is
+
+
+$$
+y=C_1e^{\lambda_1 t}+C_2e^{\lambda_2 t}.
+$$
+
+
+For example, $y''+3y'+2y=0$ has roots $-1,-2$. For $y(0)=3$, $y'(0)=-4$, the equations $C_1+C_2=3$, $-C_1-2C_2=-4$ give $C_1=2,C_2=1$. Hence $y=2e^{-t}+e^{-2t}$.
+
+## Repeated root
+
+For $D=0$ there is a repeated root $\lambda=-b/(2a)$. Repeating the same exponential does not give independent solutions. Substitute $y=e^{\lambda t}w(t)$.
+
+
+$$
+ay^{\prime\prime}+by^{\prime}+cy=ae^{\lambda t}w^{\prime\prime}.
+$$
+
+
+The coefficients of the remaining terms vanish by the repeated-root condition. Thus $w''=0$ and $w=C_1+C_2t$.
+
+
+$$
+y=(C_1+C_2t)e^{\lambda t}.
+$$
+
+
+The two basis functions have Wronskian $e^{2\lambda t}$. For example, in $y''+4y'+4y=0$, $y(0)=1$, $y'(0)=0$, the root is $\lambda=-2$, and $C_1=1,C_2=2$, giving $y=(1+2t)e^{-2t}$.
+
+## Complex conjugate roots
+
+For $D<0$, write $\lambda=\alpha\pm i\beta$ with $\beta>0$. Euler's formula from Chapter 09 shows that the real and imaginary parts of a complex exponential are real solutions. Because the differential operator has real coefficients, separating these parts preserves the equation.
+
+
+$$
+y=e^{\alpha t}(C_1\cos\beta t+C_2\sin\beta t).
+$$
+
+
+The Wronskian is $\beta e^{2\alpha t}$, which is nonzero. For example, $y''+2y'+5y=0$, $y(0)=1$, $y'(0)=0$ has roots $-1\pm2i$ and constants $C_1=1$, $C_2=1/2$. In general, $\beta$ is the angular frequency of oscillation and $\alpha$ governs the exponential change of amplitude.
+
+# Application: mass and spring oscillations
+
+For mass $m>0$, viscous damping coefficient $d\ge0$, and spring constant $k>0$, let $x(t)$ denote displacement from equilibrium. Newton's second law gives
+
+
+$$
+mx^{\prime\prime}+dx^{\prime}+kx=0.
+$$
+
+
+Each term has units of force (N). If $d^2>4mk$, the motion is overdamped; if $d^2=4mk$, critically damped; if $0<d^2<4mk$, underdamped. With $d=0$, it is simple harmonic motion. For instance, compare four cases with $m=k=1$, $x(0)=1$, and $x'(0)=0$.
+
+<img src="/images/calculus/16_Differential_Equations/damped-oscillations.svg" alt="Undamped, underdamped, critically damped, and overdamped displacements from identical initial data" width={800} height={480} />
+
+For mechanical energy $E=\tfrac12 m(x')^2+\tfrac12 kx^2$, we obtain
+
+
+$$
+E^{\prime}=x^{\prime}(mx^{\prime\prime}+kx)=-d(x^{\prime})^2\le0.
+$$
+
+
+Energy is conserved without damping and decreases with positive damping. Damping represents not merely a reduction of amplitude but dissipation of energy.
+
+# Nonhomogeneous equations and resonance
+
+An external force produces a nonzero right-hand side. The general solution is the sum of a particular nonhomogeneous solution and the general homogeneous solution. For example, in $y''+y=\cos t$, the function $\cos t$ itself is homogeneous, so a constant multiple cannot serve as a particular solution. Differentiating $y_p=(t/2)\sin t$ twice gives $y_p''+y_p=\cos t$. Hence
+
+
+$$
+y=C_1\cos t+C_2\sin t+\frac t2\sin t.
+$$
+
+
+Zero initial displacement and velocity set both constants to zero. This is ideal undamped resonance: the forcing frequency equals the natural frequency and the amplitude envelope grows with time. In actual vibration, damping and nonlinearities influence the behavior.
+
+<img src="/images/calculus/16_Differential_Equations/resonance.svg" alt="Resonant oscillation with zero initial data and linear envelopes" width={800} height={480} />
+
+Solving variable-coefficient second-order equations or arbitrary forcing requires additional theory. This section establishes the structure of constant-coefficient solutions and their determination by initial data. The next introduces a numerical method that remains available even in the absence of explicit solutions.

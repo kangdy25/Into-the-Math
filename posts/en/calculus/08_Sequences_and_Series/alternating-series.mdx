@@ -1,0 +1,94 @@
+---
+title: "The Alternating Series Test"
+date: 2026-12-12
+category: '08. Sequences_and_Series'
+order: 10
+---
+
+# Sums with alternating signs
+
+Previously, nonnegative terms accumulated monotonically, allowing bounds on partial sums. When signs alternate, however, partial sums can oscillate above and below a candidate limit. If the term magnitudes decrease to zero, these oscillations can shrink until the partial sums approach a common value.
+
+An alternating series has the form $\sum_{n=1}^{\infty}(-1)^{n+1}b_n$ with $b_n\ge0$, or its negative. We study the form beginning with a positive term; the negative-starting form is obtained by multiplying by -1.
+
+<Callout title="The alternating series test" type="default">
+
+If $b_n\ge0$, $b_{n+1}\le b_n$ eventually, and $b_n\to0$, the alternating series converges.
+
+</Callout>
+
+# Proof using even and odd partial sums
+
+Assume decrease from the first term without loss of generality; otherwise separate a finite initial segment. Set $S_N=\sum_{n=1}^N(-1)^{n+1}b_n$. Then
+
+$$
+\begin{aligned}
+S_{2k+2}-S_{2k}&=b_{2k+1}-b_{2k+2}\ge0,\\
+S_{2k+3}-S_{2k+1}&=-b_{2k+2}+b_{2k+3}\le0,\\
+S_{2k+1}-S_{2k}&=b_{2k+1}\ge0.
+\end{aligned}
+$$
+
+The even partial sums increase, the odd partial sums decrease, and each even partial sum is at most the corresponding odd partial sum. Hence the even subsequence is bounded above by $S_1=b_1$ and the odd subsequence below by $S_2$. Both have limits by monotone convergence. Their difference $b_{2k+1}\to0$, so these limits coincide. Since every index is even or odd, the full sequence of partial sums converges to the common limit $S$.
+
+## Example: the alternating harmonic series
+
+The terms $b_n=1/n$ are positive, decreasing, and tend to zero. Consequently,
+
+$$
+1-\frac12+\frac13-\frac14+\cdots
+$$
+
+converges. Adding the absolute values instead gives the divergent harmonic series. Thus convergence of the original series depends on cancellation between signs, a distinction formalized in the next section as conditional convergence.
+
+<img src="/images/calculus/08_Sequences_and_Series/alternating-brackets.svg" alt="Odd partial sums of the alternating harmonic series decrease and even sums increase toward a common limit" width={800} height={480} />
+
+## The exact sum of the alternating harmonic series
+
+The finite geometric-sum identity gives the following equation for $0\le x\le1$. Notice that it is a finite identity valid even at $x=1$.
+
+$$
+\frac1{1+x}=\sum_{k=0}^{N-1}(-x)^k+\frac{(-x)^N}{1+x}.
+$$
+
+Integrate both sides from 0 to 1, using linearity for the finite sum:
+
+$$
+\begin{aligned}
+\ln2&=\sum_{k=0}^{N-1}\frac{(-1)^k}{k+1}+E_N,\\
+|E_N|&=\left|\int_0^1\frac{(-x)^N}{1+x}\,dx\right|\\
+&\le\int_0^1x^N\,dx=\frac1{N+1}.
+\end{aligned}
+$$
+
+The error tends to zero, so the alternating harmonic series sums to $\ln2$, represented by the horizontal line in the figure. This derivation does not exchange an infinite sum and an integral without justification: it integrates a finite sum and then proves that its remainder vanishes.
+
+# Remainder estimates for alternating series
+
+Suppose the monotonicity assumption holds from term $N+1$ onward. Applying the proof to the tail itself places $R_N=S-S_N$ between zero and the first omitted term $(-1)^{N+2}b_{N+1}$. This gives the error bound
+
+$$
+|R_N|\le b_{N+1}.
+$$
+
+If nonzero, the remainder has the sign of the first omitted term. Thus consecutive partial sums $S_N,S_{N+1}$ bracket the sum. Whereas a positive series requires control of all contributions in the tail, cancellation in an alternating series permits a bound using just the first omitted term.
+
+## Example: a guaranteed approximation error
+
+Approximate $\sum_{n=1}^{\infty}(-1)^{n+1}/n^2$ using its first $N$ terms. Here $b_n=n^{-2}$ is positive, decreasing, and tends to zero. A sufficient condition for error strictly below $10^{-4}$ is
+
+$$
+\frac1{(N+1)^2}<10^{-4}\quad\Longleftrightarrow\quad N+1>100.
+$$
+
+Thus $N=100$ suffices. We can guarantee an error without knowing the sum. For $N=4$, we have $S_4=115/144$ and $S_5=S_4+1/25$, so the sum lies between them. The midpoint of this interval has error at most $1/50$.
+
+# A counterexample without monotonicity
+
+Define $b_{2k-1}=1/k$ and $b_{2k}=1/(2k)$. Both subsequences tend to zero, hence $b_n\to0$. However, $b_{2k+1}=1/(k+1)>1/(2k)$ for $k>1$, so the full sequence is not eventually decreasing. Its alternating even partial sums are
+
+$$
+S_{2m}=\sum_{k=1}^m\left(\frac1k-\frac1{2k}\right)=\frac12 H_m\longrightarrow\infty.
+$$
+
+Alternating signs and terms tending to zero therefore do not suffice for convergence. Conversely, monotonicity is not necessary. For instance, $b_{2k-1}=1/k^2$ and $b_{2k}=1/(2k^2)$ are not eventually decreasing, but the total absolute-value sum is $3/2$ times a convergent p-series, so the original series converges by the Cauchy criterion. The alternating series test is a sufficient condition.

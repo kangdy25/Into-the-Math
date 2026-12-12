@@ -1,0 +1,85 @@
+---
+title: "Comparison and Limit Comparison Tests"
+date: 2026-12-12
+category: '08. Sequences_and_Series'
+order: 9
+---
+
+# Using familiar series as benchmarks
+
+Even when partial-sum limits are difficult to evaluate directly, term magnitudes may be compared with those of already classified series. For instance, the highest-degree term of a polynomial denominator controls its size at large indices, and exponentials can be compared with geometric terms. Nonnegativity and the direction of the inequality are crucial.
+
+# Direct comparison
+
+<Callout title="The comparison test" type="default">
+
+Suppose $0\le a_n\le b_n$ for every sufficiently large $n$. If $\sum b_n$ converges, then $\sum a_n$ converges. If $\sum a_n$ diverges, then $\sum b_n$ diverges.
+
+</Callout>
+
+Compare partial sums starting at an index $m$ where the inequalities begin:
+
+$$
+0\le\sum_{n=m}^N a_n\le\sum_{n=m}^N b_n.
+$$
+
+If the larger series converges, its partial-sum upper bound also bounds the smaller series. Since the smaller partial sums are nondecreasing, monotone convergence applies. The second conclusion is the contrapositive of the first, or follows directly because the smaller partial sums tend to infinity. Finitely many initial terms do not affect convergence.
+
+## Example: a series with trigonometric factors
+
+For every natural number $n$, $0\le1+\cos n\le2$. Hence
+
+$$
+0\le\frac{1+\cos n}{n^2+1}\le\frac2{n^2}.
+$$
+
+The right side is a constant multiple of a convergent p-series, so the middle series converges. In contrast, since $n^2+2n\le3n^2$ for $n\ge1$,
+
+$$
+\frac{n}{n^2+2n}\ge\frac1{3n}.
+$$
+
+Because the right series diverges, the left one diverges. Finding a smaller convergent series or a larger divergent series is not sufficient. For example, $1/n^3\le1/n^2\le1/n$ includes a convergent middle series, yet divergence of the right series cannot classify the middle series. The same inequality direction can accommodate either outcome.
+
+# Limit comparison
+
+When a direct inequality is inconvenient, investigate whether the ratio of terms approaches a positive constant.
+
+<Callout title="The limit comparison test" type="default">
+
+Suppose $a_n,b_n>0$ eventually and $\lim_{n\to\infty}a_n/b_n=L$ with $0<L<\infty$. The two series then converge or diverge together.
+
+</Callout>
+
+Choose tolerance $L/2$ in the definition of the limit. For sufficiently large $n$,
+
+$$
+\frac L2 b_n\le a_n\le\frac{3L}2b_n.
+$$
+
+Apply direct comparison to both inequalities to prove the theorem. Multiplication by a positive constant preserves convergence status. If the ratio limit is zero, then eventually $a_n\le b_n$, so convergence of $\sum b_n$ guarantees convergence of $\sum a_n$. If the ratio tends to positive infinity, eventually $a_n\ge b_n$, so divergence of $\sum b_n$ guarantees divergence of $\sum a_n$. Neither case provides the general two-way equivalence.
+
+## Example: radicals and polynomials
+
+Compare the leading growth orders of the numerator and denominator of the following series.
+
+$$
+a_n=\frac{\sqrt{4n^2+1}}{n^3+2},\qquad b_n=\frac1{n^2}.
+$$
+
+The numerator behaves like $2n$ and the denominator like $n^3$, suggesting $1/n^2$ as the benchmark. The exact ratio limit is
+
+$$
+\lim_{n\to\infty}\frac{a_n}{b_n}
+=\lim_{n\to\infty}\frac{\sqrt{4+1/n^2}}{1+2/n^3}=2.
+$$
+
+The series therefore converges. The terms have an asymptotically constant ratio; this does not mean that the sums of the two series are exactly in a ratio of 2.
+
+<img src="/images/calculus/08_Sequences_and_Series/limit-comparison.svg" alt="The ratio of the radical term to 1/n² approaching 2" width={800} height={480} />
+
+# Choosing a comparison benchmark
+
+Positive rational terms with numerator and denominator degrees $d,e$ can be limit-compared with $n^{d-e}$, provided the leading coefficient ratio is positive. For instance, $(n^2+1)/(n^3+4)$ has ratio tending to 1 relative to $1/n$, and therefore diverges. Exponential terms may instead admit a geometric benchmark: $0\le 2^n/(3^n+1)\le(2/3)^n$ proves convergence.
+
+For mixed-sign series, an inequality $a_n\le b_n$ alone does not permit applying the theorem. Comparing $|a_n|$ with a positive benchmark can establish absolute convergence instead. The later section on absolute convergence proves why convergence of the absolute-value series guarantees convergence of the original series.

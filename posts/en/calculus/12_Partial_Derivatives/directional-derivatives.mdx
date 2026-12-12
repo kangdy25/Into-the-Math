@@ -1,0 +1,54 @@
+---
+title: "Directional Derivatives"
+date: 2026-12-12
+category: '12. Partial_Derivatives'
+order: 9
+---
+
+# Beyond the coordinate axes
+
+Partial derivatives describe rates along standard basis directions. A hiker may want to know the steepness in an arbitrary direction, not just east or north. This is measured by the directional derivative. For an interior point $\mathbf a$ and unit vector $\mathbf u$,
+
+$$
+D_{\mathbf u}f(\mathbf a)=\lim_{t\to0}\frac{f(\mathbf a+t\mathbf u)-f(\mathbf a)}t.
+$$
+
+The directional derivative is defined if this limit exists and is finite. Since $\|\mathbf u\|=1$, the magnitude of $t$ is the actual distance traveled. We use the two-sided limit, as distinct from one-sided definitions in some texts. For a given nonzero vector $\mathbf v$, first normalize it to $\mathbf u=\mathbf v/\|\mathbf v\|$. Without normalization the path derivative is a rate per parameter, not per unit distance.
+
+# Deriving the formula from total differentiability
+
+If $f$ is totally differentiable at $\mathbf a$, the remainder for increment $t\mathbf u$ is $o(|t|)$. The difference quotient is therefore
+
+$$
+\frac{f(\mathbf a+t\mathbf u)-f(\mathbf a)}t=A\mathbf u+\frac{R(t\mathbf u)}t.
+$$
+
+The absolute remainder divided by $|t|$ tends to zero, giving
+
+$$
+D_{\mathbf u}f(\mathbf a)=\sum_{i=1}^n\partial_i f(\mathbf a)u_i.
+$$
+
+For two variables, $\mathbf u=(\cos\theta,\sin\theta)$ gives $D_{\mathbf u}f=f_x\cos\theta+f_y\sin\theta$. The coordinate partials are the special cases $\theta=0$ and $\theta=\pi/2$. Differentiability guarantees that every directional derivative comes from one linear map.
+
+# Example: slope and tangent line
+
+Consider $f(x,y)=x^2+2y^2$ at $(1,1)$ in the direction of $(3,4)$. The unit direction is $(3/5,4/5)$ and the partials are 2 and 4, so
+
+$$
+D_{\mathbf u}f(1,1)=2\frac35+4\frac45=\frac{22}5.
+$$
+
+Direct expansion of $f(1+3t/5,1+4t/5)$ gives $3+(22/5)t+(41/25)t^2$, yielding the same limit. This is the instantaneous height change per unit horizontal distance. The tangent to the vertical slice has spatial direction $(3/5,4/5,22/5)$ and inclination angle $\arctan(22/5)$. The opposite direction has rate $-22/5$.
+
+<img src="/images/calculus/12_Partial_Derivatives/directional-slice.svg" alt="Diagonal vertical slice and tangent on a paraboloid" width={800} height={480} />
+
+# Counterexample: even all directional derivatives may exist
+
+Define $g(x,y)=x^2y/(x^2+y^2)$ off the origin and zero at the origin. The bound established earlier shows continuity. For a unit vector $\mathbf u=(a,b)$, $a^2+b^2=1$, and for $t\ne0$,
+
+$$
+\frac{g(ta,tb)}t=a^2b,\qquad D_{\mathbf u}g(0,0)=a^2b.
+$$
+
+Every directional derivative exists, but both coordinate derivatives vanish and the derivative for $\mathbf u=(1/\sqrt2,1/\sqrt2)$ is $1/(2\sqrt2)$. A linear map vanishing on both coordinate axes must vanish in all directions. Hence $g$ is not totally differentiable. Separate differentiability in each direction alone does not justify computing directional derivatives as linear combinations of partials.

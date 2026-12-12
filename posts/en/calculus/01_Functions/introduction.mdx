@@ -1,0 +1,80 @@
+---
+title: 'An Overview and History of Calculus'
+date: 2026-12-11
+category: '01. Functions'
+order: 1
+---
+
+# Two problems: change and accumulation
+
+Suppose the position of a moving object is measured at regular time intervals. Dividing the difference between two measurements by the elapsed time gives an average velocity. But to determine the velocity at a single instant, as a speedometer attempts to do for speed, one cannot divide by an interval of length zero. Instead, one examines what happens to the average velocity as the interval becomes shorter.
+
+Conversely, if the velocity is known at every instant, determining the total displacement requires adding contributions from short intervals. When velocity varies, a single multiplication is not sufficient. We partition time, multiply representative velocities by interval lengths, and investigate the limiting value of the sum. **Finding rates of change and accumulating changes** are the two central problems of calculus.
+
+## Limits describe the outcome of an infinite process
+
+A limit expresses how the values of a variable or sequence approach a specified value. Approaching does not mean that the value must actually be attained. For example, for $h\ne0$, consider
+
+$$
+\frac{(2+h)^2-4}{h}=4+h.
+$$
+
+The expression on the left is undefined at $h=0$. Nevertheless, choosing $h$ sufficiently close to zero makes the expression on the right arbitrarily close to 4. We write
+
+$$
+\lim_{h\to0}\frac{(2+h)^2-4}{h}=4.
+$$
+
+We have not divided by an infinitesimal or by zero. We have taken the limit of an equality valid for nonzero numbers. Chapter 02 develops a precise definition of limits and the conditions for their existence.
+
+# The connection between differentiation and integration
+
+## Computing an instantaneous rate
+
+Suppose an object moves along a line with position $s(t)=t^2$. Time $t$ is measured in seconds and position $s$ in meters; the implicit coefficient 1 has units $\mathrm{m/s^2}$. The average velocity from time $t$ to time $t+h$ is
+
+$$
+\begin{aligned}
+\frac{s(t+h)-s(t)}{h}
+&=\frac{2th+h^2}{h}\\
+&=2t+h\quad(h\ne0).
+\end{aligned}
+$$
+
+Taking the limit gives the instantaneous velocity $v(t)=2t$. At $t=3$ seconds, for instance, the velocity is $6\,\mathrm{m/s}$. Differentiation generalizes this calculation. Geometrically, the slopes of secant lines on the position graph approach the slope of the tangent line.
+
+## Recovering displacement from velocity
+
+Suppose we are given the same object's velocity $v(t)=2t$ from 0 to 3 seconds. Divide the time interval into $n$ subintervals of width $3/n$, and evaluate velocity at each right endpoint. An approximation to the displacement is
+
+$$
+\begin{aligned}
+S_n&=\sum_{k=1}^n 2\frac{3k}{n}\frac{3}{n}\\
+&=\frac{18}{n^2}\frac{n(n+1)}2\\
+&=9\left(1+\frac1n\right).
+\end{aligned}
+$$
+
+Here $n$ is a positive integer, and every summand has units of meters. As $n$ tends to infinity, $S_n$ converges to 9. We express this limit as a definite integral:
+
+$$
+\int_0^3 2t\,dt=9.
+$$
+
+This agrees with the position difference $s(3)-s(0)=9$. In this example velocity is nonnegative, so displacement equals distance traveled. In general these quantities differ when velocity changes sign.
+
+<img src="/images/calculus/01_Functions/change-and-accumulation.svg" alt="Tangent to the position parabola and triangular area under the velocity line" width={800} height={480} />
+
+The dashed line in the left panel is the tangent at $t=2$. The two graphs represent the same motion from different perspectives. The slope of the position graph is velocity, while signed area under the velocity graph is displacement. Chapter 05 establishes this relationship rigorously in the fundamental theorem of calculus.
+
+# Historical development
+
+The method of exhaustion employed by Eudoxus and Archimedes in ancient Greece was an important precursor, using approximations of geometric figures to investigate areas and volumes. In the seventeenth century, research on tangents, motion, and areas culminated in the systematization of calculus by Newton and Leibniz. Newton emphasized motion and change with time, while Leibniz's differential and integral notation strongly influenced modern notation. Both built on earlier work; neither should be understood as having originated every concept of calculus.
+
+During the nineteenth century, work by mathematicians including Cauchy and Weierstrass led to increasingly precise definitions of limits and continuity. The modern logical structure of calculus rests on limits and the completeness of the real numbers. The historical development of computational techniques must be distinguished from the modern definitions that justify them.
+
+# The perspective of this course
+
+We begin with limits, derivatives, and integrals of functions of one real variable. Infinite series then provide tools for representing and approximating functions. Multivariable calculus studies linear approximations and optimization of functions with several inputs, and vector calculus expresses spatial flow and circulation through integrals. Finally, differential equations determine unknown functions from conditions on their rates of change.
+
+Throughout, numerical results and mathematical justification play distinct roles. Observing that average velocities computed over short intervals seem close to an instantaneous velocity does not prove that a limit exists. This is why we study definitions, hypotheses of theorems, calculations, and interpretations together.

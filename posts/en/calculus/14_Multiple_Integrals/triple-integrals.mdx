@@ -1,0 +1,65 @@
+---
+title: "Triple Integrals"
+date: 2026-12-12
+category: '14. Multiple_Integrals'
+order: 5
+---
+
+
+# Quantities distributed through a volume
+
+For a solid with volume density $f(x,y,z)$ rather than surface density, mass is obtained by accumulating products of density and small volumes. Partition the box $B=[a,b]\times[c,d]\times[e,h]$ along its three axes into subboxes $B_{ijk}$ with volumes $\Delta V_{ijk}=\Delta x_i\Delta y_j\Delta z_k$ and sample points $\xi_{ijk}$. The mesh is the largest subbox diagonal. The triple integral of a bounded function is defined when the following limit exists as the same finite number for all sample choices:
+
+
+
+$$
+\iiint_B f\,dV=\lim_{\|P\|\to0}\sum_{i,j,k}f(\xi_{ijk})\Delta x_i\Delta y_j\Delta z_k.
+$$
+
+In particular, $\iiint_B1\,dV=V(B)$. Integrability of continuous functions in three variables follows just as in Section 1: making every cell oscillation less than $\varepsilon/V(B)$ bounds the difference between upper and lower sums by $\varepsilon$. Linearity, comparison, and additivity carry over from double integrals by the same Riemann-sum arguments. A general solid with a boundary of Jordan content zero can be integrated by zero extension to a box when the function is continuous. A graph of a continuous function of two variables has zero volume, as is shown by covering each small base rectangle by a box with a small height oscillation.
+
+# Projection and iterated integration
+
+A solid $E$ simple in the $z$ direction is described by a plane region $D$ and lower and upper surfaces $g_1,g_2$. Here $D$ is the orthogonal projection onto the $xy$-plane. Suppose $f$ is continuous, $D$ is a finite union of simple regions, and $g_1,g_2$ are continuous with $g_1\le g_2$. Then
+
+
+
+$$
+\begin{aligned}E&=\{(x,y,z):(x,y)\in D,\ g_1(x,y)\le z\le g_2(x,y)\},\\\iiint_E f\,dV&=\iint_D\left(\int_{g_1(x,y)}^{g_2(x,y)}f(x,y,z)\,dz\right)dA.\end{aligned}
+$$
+
+The proof extends the function by zero to an enclosing box and applies Fubini repeatedly. For continuous functions on a box, Section 2’s uniform control of inner-integration errors applies for all outer coordinates. For the zero extension, the inner integrals exist and the total volume of boundary cells becomes arbitrarily small, so upper and lower sums give the same conclusion. The two outer variables range over the projection, and the innermost bounds trace the vertical segment through the solid. With $f=1$, the inner integral is the height $g_2-g_1$, extending the sectional-volume principle of Chapter 07. Different orders require different projections.
+
+# Example: volume and first moment of a tetrahedron
+
+Consider the tetrahedron $E$ in the first octant below $x+y+z=1$. Its projection on the $xy$-plane is the triangle $x\ge0$, $y\ge0$, $x+y\le1$. At fixed $(x,y)$, $0\le z\le1-x-y$, hence
+
+<img src="/images/calculus/14_Multiple_Integrals/tetrahedron.svg" alt="Tetrahedron with xy projection and vertical integration segment" width={800} height={480} />
+
+
+
+$$
+\begin{aligned}V&=\int_0^1\int_0^{1-x}\int_0^{1-x-y}1\,dz\,dy\,dx\\&=\int_0^1\frac{(1-x)^2}2\,dx=\frac16.\end{aligned}
+$$
+
+For uniform density 1, the first moment relative to the $yz$-plane is the integral of $x$. The two inner integrals compute the cross-sectional area at fixed $x$.
+
+
+
+$$
+\iiint_E x\,dV=\frac12\int_0^1 x(1-x)^2\,dx=\frac1{24}.
+$$
+
+The mean $x$-coordinate is therefore $1/4$, and coordinate symmetry gives the same means for $y,z$. This agrees with the average of the four vertices, but not every solid has its centroid at the average of its vertices. The agreement relies on special geometry such as that of a tetrahedron.
+
+# Example: order and symmetry
+
+For the solid $0\le x\le1$, $0\le y\le x$, $0\le z\le y$, one may integrate $z$ with $x$ as the innermost variable instead. Combining the inequalities as $0\le z\le y\le x\le1$ makes the reordering transparent.
+
+
+
+$$
+\begin{aligned}\int_0^1\int_0^x\int_0^y z\,dz\,dy\,dx&=\int_0^1\frac{x^3}6\,dx=\frac1{24},\\\int_0^1\int_z^1\int_y^1 z\,dx\,dy\,dz&=\int_0^1\frac{z(1-z)^2}2\,dz=\frac1{24}.\end{aligned}
+$$
+
+Symmetry is equally useful. If the solid is invariant under reversal of the sign of $x$ and an integrable function is odd in $x$, its integral is zero: corresponding cells have opposite values and equal volumes. For instance, the integral of $x^3z^2$ over an origin-centered ball vanishes. Such cancellation generally fails in the positive octant alone. Solids with cylindrical or spherical symmetry admit simpler descriptions in the next coordinate systems.

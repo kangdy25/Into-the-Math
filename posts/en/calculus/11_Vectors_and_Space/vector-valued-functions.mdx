@@ -1,0 +1,62 @@
+---
+title: "Vector-Valued Functions"
+date: 2026-12-12
+category: '11. Vectors_and_Space'
+order: 7
+---
+
+# One input and several output components
+
+Chapter 10 described a curve by $x=x(t)$ and $y=y(t)$. Collecting the coordinates into a single vector extends the same approach to space curves. A vector-valued function $\mathbf r$ maps a set $I\subseteq\mathbb R$ to $\mathbb R^n$. In particular for $n=3$ we write
+
+$$
+\mathbf r(t)=\langle f(t),g(t),h(t)\rangle,\qquad t\in I.
+$$
+
+Here $f,g,h$ are real-valued component functions. The common domain is the set where all components are defined, subject also to any explicitly imposed restriction. For example, the following function requires $t\ge-1$ from the first component, $t<2$ from the second, and $t\ne0$ from the third.
+
+$$
+\mathbf r(t)=\langle\sqrt{t+1},\ln(2-t),1/t\rangle,
+\qquad I=[-1,0)\cup(0,2).
+$$
+
+The output has three components, but the independent variable is still a single real parameter. Multivariable functions in the next chapter differ by having several inputs. A vector-valued function can also represent displacement or force, so its output need not always describe a physical position. For curves in this chapter we interpret it as a position vector.
+
+# Space curves and parametrization
+
+As $t$ varies over an interval, the endpoint of the position vector traces a space curve. A parametrization specifies traversal direction and repetition as well as the trace. A trace is a set of points, whereas the parametrizing function assigns a point to each input. The graph including the input would lie in $\mathbb R^{n+1}$; the space curve here refers to the trace of the output.
+
+For example a circular helix with radius $R>0$ and height coefficient $b\ne0$ is
+
+$$
+\mathbf r(t)=\langle R\cos t,R\sin t,bt\rangle.
+$$
+
+Projection onto the $xy$-plane gives a circle of radius $R$; increasing $t$ by $2\pi$ changes height by $2\pi b$. Since $b\ne0$, distinct parameters cannot give the same spatial point. With $b=0$ the curve becomes a planar circle that can be traversed repeatedly.
+
+<img src="/images/calculus/11_Vectors_and_Space/helix.svg" alt="Helix of radius 2 and height t with its xy-plane projection" width={800} height={480} />
+
+The figure uses $R=2$, $b=1$, and $0\le t\le4\pi$. The height change per revolution is $2\pi$ and the endpoint height is $4\pi$.
+
+# Example: intersection of two surfaces
+
+Parametrize the intersection of the cylinder $x^2+y^2=4$ and the plane $z=x+y$. Every point of the cylinder has horizontal coordinates $x=2\cos t$, $y=2\sin t$. Substituting into the plane determines its height.
+
+$$
+\mathbf r(t)=\langle2\cos t,2\sin t,2\cos t+2\sin t\rangle,
+\qquad 0\le t<2\pi.
+$$
+
+Every output satisfies both equations. Conversely each intersection point has an angular coordinate on the circle, so the parametrization covers the entire intersection. It is an ellipse in a tilted plane. To see this, use the orthonormal directions $\langle1,-1,0\rangle/\sqrt2$ and $\langle1,1,2\rangle/\sqrt6$ in that plane. Denote coordinates along these directions by $u,v$. The cylinder equation becomes
+
+$$
+u^2+\frac{v^2}{3}=4,\qquad \frac{u^2}{4}+\frac{v^2}{12}=1.
+$$
+
+<img src="/images/calculus/11_Vectors_and_Space/cylinder-section.svg" alt="Elliptical intersection of a cylinder and an inclined plane" width={800} height={480} />
+
+# Reparametrization and the meaning of time
+
+If $\phi:J\to I$ changes the parameter, define $\widetilde{\mathbf r}(s)=\mathbf r(\phi(s))$. A surjective $\phi$ preserves the trace, an increasing bijection preserves traversal order, and a decreasing one reverses it. For instance replacing $t$ by $2s$ on the helix passes through the same points over a parameter interval half as long. When the parameter is time, this corresponds to a physical change in speed.
+
+Two parametrizations may have identical traces but describe different motions. Vector differentiation will measure change per unit time or parameter; curvature will measure geometric bending invariant under suitable reparametrizations.

@@ -1,0 +1,88 @@
+---
+title: "곡면과 곡면적분"
+date: 2026-12-12
+category: '15. Vector_Calculus'
+order: 8
+---
+
+# 두 매개변수로 공간의 곡면 표현하기
+
+곡선은 하나의 매개변수로 표현했지만 곡면은 두 매개변수를 사용합니다. 매개곡면(parametric surface)은 평면 영역 $D$의 각 점에 공간 위치를 대응시키는 함수입니다. $\mathbf r$이 $C^1$이고 내부에서 두 편미분 벡터의 외적이 0이 아닌 경우 정칙 매개화라고 합니다. 경계나 좌표 특이점에서만 정칙성이 실패하면 해당 부분의 면적과 적분 기여를 별도로 확인합니다.
+
+
+$$
+\mathbf r(u,v)=(x(u,v),y(u,v),z(u,v)),\qquad \mathbf r_u\times\mathbf r_v\ne\mathbf{0}.
+$$
+
+
+$u$ 또는 $v$를 고정한 좌표 곡선의 접선벡터는 각각 $\mathbf r_v$ 또는 $\mathbf r_u$입니다. 이 두 벡터가 접평면을 생성합니다. 작은 매개변수 직사각형의 두 변은 선형 근사에 의해 $\mathbf r_u\,\Delta u$, $\mathbf r_v\,\Delta v$로 대응합니다. 평행사변형의 넓이는 외적의 크기이므로 곡면의 면적 요소는
+
+
+$$
+dS=\|\mathbf r_u\times\mathbf r_v\|\,du\,dv.
+$$
+
+
+<img src="/images/calculus/15_Vector_Calculus/surface-patch.svg" alt="곡면의 접평면과 편미분 벡터 및 법선" width={800} height={480} />
+
+위 식은 정칙 곡면의 표준 면적 정의입니다. 국소 선형화로 얻은 평행사변형 넓이의 리만 합이 연속인 면적 인자의 이중적분으로 수렴합니다. 매끄러운 곡면의 기하학적 면적과 이 정의가 일치한다는 일반 결과에는 면적론이 필요합니다. 임의로 삼각분할한 다면체의 면적이 항상 같은 극한에 이른다고 가정할 수는 없습니다.
+
+# 스칼라 곡면적분
+
+매개화가 거의 모든 점에서 곡면을 한 번씩 덮고 $f$가 곡면에서 연속일 때, 스칼라 곡면적분은 다음과 같습니다.
+
+
+$$
+\iint_S f\,dS=\iint_D f(\mathbf r(u,v))\|\mathbf r_u\times\mathbf r_v\|\,du\,dv.
+$$
+
+
+$f=1$이면 면적, $f$가 면밀도이면 질량입니다. 그래프 $z=g(x,y)$는 $\mathbf r=(x,y,g(x,y))$로 매개화됩니다. 외적은 $(-g_x,-g_y,1)$이므로
+
+
+$$
+dS=\sqrt{1+g_x^2+g_y^2}\,dx\,dy.
+$$
+
+
+예를 들어 $z=2x+y$를 $0\le x,y\le1$ 위에서 적분하면 면적은 $\sqrt6$입니다. 면밀도 $f=1+z$의 질량은 $\sqrt6\int_0^1\int_0^1(1+2x+y)\,dy\,dx=5\sqrt6/2$입니다(길이와 밀도가 일관된 단위일 때).
+
+# 방향이 있는 곡면과 유량
+
+곡면에서 연속인 단위법선장을 선택할 수 있으면 방향을 줄 수 있는 곡면(orientable surface)이라 합니다. 연결된 정칙 곡면에는 선택 가능한 두 방향이 있습니다. 하나의 매개화에서는 $\mathbf r_u\times\mathbf r_v$가 한 방향을 정하고 순서를 바꾸면 반대가 됩니다. 구와 그래프는 방향을 줄 수 있지만 뫼비우스 띠는 전체에서 연속인 단위법선장을 선택할 수 없습니다.
+
+방향을 준 곡면에서 벡터장 $\mathbf F$의 유량은 법선 성분의 스칼라 곡면적분입니다. 매개화가 선택된 방향과 일치한다고 가정하면
+
+
+$$
+\iint_S\mathbf F\cdot\mathbf n\,dS=\iint_D\mathbf F(\mathbf r(u,v))\cdot(\mathbf r_u\times\mathbf r_v)\,du\,dv.
+$$
+
+
+반대 방향이면 전체 부호를 바꿉니다. 재매개화의 야코비 행렬식이 양수이면 방향을 보존하고 음수이면 뒤집습니다. 실제로 연쇄법칙과 외적의 쌍선형성에 의해 새 편미분 벡터의 외적은 기존 외적과 재매개화의 행렬식의 곱입니다. 스칼라 곡면적분에서는 노름이 절댓값을 취하므로 변수변환 정리로 불변이고, 벡터 유량은 방향을 유지해야 불변입니다.
+
+# 예제: 포물면의 유량
+
+$S$를 $z=x^2+y^2$, $x^2+y^2\le1$인 위쪽 방향의 곡면이라 합니다. $\mathbf F=(x,y,z)$이면 위쪽 면적벡터는 $(-2x,-2y,1)dxdy$입니다.
+
+<img src="/images/calculus/15_Vector_Calculus/paraboloid-flux.svg" alt="포물면의 위쪽 법선과 원판 투영 영역" width={800} height={480} />
+
+
+$$
+\begin{aligned}\Phi&=\iint_D(-2x^2-2y^2+x^2+y^2)\,dA\\&=-\int_0^{2\pi}\int_0^1 r^3\,dr\,d\theta=-\frac{\pi}{2}.\end{aligned}
+$$
+
+
+위쪽 방향을 골라도 유량이 음수가 될 수 있습니다. 유량의 부호는 장의 방향과 선택된 법선의 내적으로 결정됩니다.
+
+# 구의 면적과 방사형 유량
+
+반지름 $a>0$인 구의 매개화는 Chapter 14의 구면좌표에서 반지름을 고정하면 됩니다. $0\le\phi\le\pi$, $0\le\theta\le2\pi$로 두고 편미분 순서를 $(\phi,\theta)$로 택합니다.
+
+
+$$
+\mathbf r=a(\sin\phi\cos\theta,\sin\phi\sin\theta,\cos\phi),\qquad\mathbf r_\phi\times\mathbf r_\theta=a^2\sin\phi\,\frac{\mathbf r}{a}.
+$$
+
+
+외적은 바깥쪽입니다. 극점과 이음선의 중복은 면적 0이며 면적 요소가 극점에서 0이 됩니다. 따라서 $A=4\pi a^2$입니다. $\mathbf F=(x,y,z)$의 법선 성분은 $a$이므로 유량은 $4\pi a^3$입니다. 구와 같이 닫힌 곡면에서 자연스러운 바깥 방향은 발산 정리에 사용합니다. 열린 곡면에서는 선택된 법선이 경계의 방향도 결정하며 이를 스토크스 정리에서 사용합니다.

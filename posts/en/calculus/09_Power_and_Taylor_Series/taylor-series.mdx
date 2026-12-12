@@ -1,0 +1,71 @@
+---
+title: "Taylor Series"
+date: 2026-12-12
+category: '09. Power_and_Taylor_Series'
+order: 7
+---
+
+# An Infinite Series from Derivative Data
+
+If a function has derivatives of every order in a neighborhood of $a$, its Taylor polynomial is defined for every degree. Their formal infinite extension is called the Taylor series:
+
+$$
+\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^n.
+$$
+
+Defining the series and asserting that its sum equals the original function are distinct claims. First determine its radius as a power series, and then establish whether its sum actually equals the function at convergent points.
+
+# Equality Criterion and Uniqueness
+
+By definition, $f(x)=P_N(x)+R_N(x)$, where $P_N$ is the Taylor polynomial. At any fixed $x$ this gives the equivalence
+
+$$
+f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^n
+\quad\Longleftrightarrow\quad \lim_{N\to\infty}R_N(x)=0.
+$$
+
+Conversely, if a power series of positive radius already represents $f$ near its center, its coefficients must be the Taylor coefficients. Repeated application of the termwise differentiation theorem gives
+
+$$
+f^{(k)}(a)=k!c_k,\qquad c_k=\frac{f^{(k)}(a)}{k!}.
+$$
+
+Consequently the power series representing a given function about a given center is unique. A function that equals its convergent Taylor series in a neighborhood of a point is called real analytic there. Analyticity is stronger than continuous differentiability of every order.
+
+# Example: Expanding the Exponential
+
+Every derivative of $f(x)=e^x$ at center $a$ equals $e^a$. On the segment between $a$ and $x$ all derivatives are bounded by $M=e^{\max(a,x)}$, giving
+
+$$
+|R_N(x)|\le M\frac{|x-a|^{N+1}}{(N+1)!}.
+$$
+
+At fixed $x$, the ratio of successive terms on the right tends to zero, being $|x-a|/(N+2)$. The bound tends to zero, so equality holds for every real $x$:
+
+$$
+e^x=e^a\sum_{n=0}^{\infty}\frac{(x-a)^n}{n!}.
+$$
+
+For example, at $a=1$, $x=1.1$, the quadratic approximation is $1.105e$, with error at most $e^{1.1}/6000\approx0.000501$. The convergence of the remainder has been established, so this is more than a formal expansion.
+
+# Counterexample: Smooth but Not Analytic
+
+Consider the function
+
+$$
+f(x)=\begin{cases}e^{-1/x^2},&x\ne0,\\0,&x=0.\end{cases}
+$$
+
+As $|x|\to0$, every integer $m\ge0$ satisfies $|x|^{-m}e^{-1/x^2}\to0$. Setting $t=1/x^2$ gives the limit of $t^{m/2}e^{-t}$. Choose an integer $k>m/2$ and use $e^t\ge t^k/k!$ from the positive terms of the exponential expansion just established to see that the limit is zero.
+
+Away from zero each derivative has the form $f^{(n)}(x)=Q_n(1/x)e^{-1/x^2}$ for a polynomial $Q_n$. Indeed, $Q_0=1$, and differentiation with $u=1/x$ gives
+
+$$
+Q_{n+1}(u)=-u^2Q_n'(u)+2u^3Q_n(u).
+$$
+
+Inductively assume $f^{(n)}(0)=0$. The difference quotient for the next derivative at zero is $Q_n(1/x)e^{-1/x^2}/x$, which tends to zero by the preceding limit. Thus the next derivative is also zero. The same limit proves continuity of every derivative at zero. The function is infinitely continuously differentiable, and its Taylor series at zero has every coefficient equal to zero.
+
+<img src="/images/calculus/09_Power_and_Taylor_Series/flat-function.svg" alt="A function with all derivatives zero at the origin and its identically zero Taylor series" width={800} height={480} />
+
+Nevertheless $f(x)>0$ for $x\ne0$. Its Taylor series converges everywhere yet equals the function only at the origin. Even an infinite convergence radius does not guarantee representation. This is an important distinction in analysis and explains why checking the remainder cannot be omitted.

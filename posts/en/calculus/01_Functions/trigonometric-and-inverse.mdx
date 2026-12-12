@@ -1,0 +1,68 @@
+---
+title: 'Trigonometric and Inverse Trigonometric Functions'
+date: 2026-12-11
+category: '01. Functions'
+order: 9
+---
+
+# Angles and radians
+
+Trigonometric functions describe rotation and periodic change. In calculus, angles are measured in radians. On a circle of radius $r>0$, if a central angle corresponds to signed arc length $s$, its radian measure is $\theta=s/r$. Counterclockwise rotation is positive. Since a complete circumference has length $2\pi r$, one revolution is $2\pi$ radians.
+
+$$
+180^\circ=\pi\ \text{rad}.
+$$
+
+For instance, $60^\circ=\pi/3$ radians. On a circle of radius 2 meters, this angle subtends an arc of length $2\pi/3$ meters. Radian measure is dimensionless because it is a ratio of lengths. The familiar differentiation formulas for trigonometric functions have no extra conversion factors precisely when their arguments are measured in radians.
+
+# Definitions on the unit circle
+
+On the circle of radius 1 centered at the origin, let $(x,y)$ be the point obtained by rotating through angle $\theta$ from the positive horizontal axis. Define cosine and sine by $\cos\theta=x$ and $\sin\theta=y$. Consequently,
+
+$$
+\sin^2\theta+\cos^2\theta=1
+$$
+
+This follows directly from the equation of the unit circle. Tangent is defined by $\tan\theta=\sin\theta/\cos\theta$ wherever $\cos\theta\ne0$. The reciprocal functions are $\sec\theta=1/\cos\theta$, $\csc\theta=1/\sin\theta$, and $\cot\theta=\cos\theta/\sin\theta$, excluding the zeros of the respective denominators.
+
+<img src="/images/calculus/01_Functions/unit-circle.svg" alt="The unit-circle point, coordinates, and arc corresponding to angle pi over three" width={800} height={480} />
+
+For example, at $\theta=\pi/3$, the point is $(x,y)=(1/2,\sqrt3/2)$. Hence $\cos(\pi/3)=1/2$, $\sin(\pi/3)=\sqrt3/2$, and $\tan(\pi/3)=\sqrt3$. The ranges of sine and cosine are $[-1,1]$, while the range of tangent is $\mathbb R$. The tangent domain excludes $\pi/2+k\pi$ for $k\in\mathbb Z$.
+
+## Addition formulas and periodicity
+
+Rotation through angle $\alpha$ sends a point $(x,y)$ to $(x\cos\alpha-y\sin\alpha,x\sin\alpha+y\cos\alpha)$. Applying this transformation to the unit-circle point $(\cos\beta,\sin\beta)$ gives
+
+$$
+\begin{aligned}
+\cos(\alpha+\beta)&=\cos\alpha\cos\beta-\sin\alpha\sin\beta,\\
+\sin(\alpha+\beta)&=\sin\alpha\cos\beta+\cos\alpha\sin\beta.
+\end{aligned}
+$$
+
+The rotation formula follows by computing the components of the two rotated coordinate unit vectors. Setting $\beta=\alpha$ gives $\sin(2\alpha)=2\sin\alpha\cos\alpha$ and $\cos(2\alpha)=\cos^2\alpha-\sin^2\alpha$. A full revolution returns to the same point, so the fundamental period of sine and cosine is $2\pi$, and that of tangent is $\pi$. Sine is odd and cosine is even.
+
+<img src="/images/calculus/01_Functions/trigonometric-graphs.svg" alt="Sine and cosine graphs from negative two pi to positive two pi" width={800} height={480} />
+
+# Inverse trigonometric functions and principal values
+
+Sine, cosine, and tangent are not injective on their full natural domains, so we restrict each domain to define an inverse. An inverse trigonometric function returns one principal angle corresponding to an input ratio.
+
+| Inverse | Domain | Range |
+|---|---|---|
+| $\arcsin x$ | $[-1,1]$ | $[-\pi/2,\pi/2]$ |
+| $\arccos x$ | $[-1,1]$ | $[0,\pi]$ |
+| $\arctan x$ | $\mathbb R$ | $(-\pi/2,\pi/2)$ |
+
+For instance, $\sin(5\pi/6)=1/2$, but $\arcsin(1/2)=\pi/6$. In general, $\arcsin(\sin\theta)=\theta$ holds only for $\theta\in[-\pi/2,\pi/2]$. In contrast, $\sin(\arcsin x)=x$ for all $x\in[-1,1]$. Depending on context, $\sin^{-1}x$ denotes $\arcsin x$, whereas the reciprocal $1/\sin x$ is written $\csc x$.
+
+## Example: composition with inverse trigonometric functions
+
+For $u\in\mathbb R$, let $\theta=\arctan u$. By definition, $\tan\theta=u$ and $-\pi/2<\theta<\pi/2$, so $\cos\theta>0$. Dividing the Pythagorean identity by $\cos^2\theta$ yields $1+\tan^2\theta=1/\cos^2\theta$. Therefore,
+
+$$
+\cos(\arctan u)=\frac1{\sqrt{1+u^2}},\qquad
+\sin(\arctan u)=\frac{u}{\sqrt{1+u^2}}.
+$$
+
+The positive square root is selected because cosine is positive on the principal interval. For instance, when $u=-3/4$, sine is $-3/5$ and cosine is $4/5$. Such compositions simplify trigonometric substitutions in integration without requiring explicit calculation of the angle.

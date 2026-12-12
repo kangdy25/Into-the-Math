@@ -1,0 +1,63 @@
+---
+title: 'Tangents and Derivatives at a Point'
+date: 2026-12-11
+category: '03. Derivatives'
+order: 2
+---
+
+# From secants to a tangent
+
+A tangent to a circle is familiar as a line meeting the circle at one point, but the number of intersections cannot define tangency for general functions. A curve may cross its tangent or meet it again elsewhere. The slope of the secant connecting $(a,f(a))$ and $(a+h,f(a+h))$ is the difference quotient. When this slope tends to a finite value, the tangent line is the line through $(a,f(a))$ having that limiting slope.
+
+<Callout title="Derivative at a point" type="default">
+
+If $f$ is defined around $a$ and the following finite limit exists, $f$ is differentiable at $a$, and the value is denoted by $f'(a)$.
+
+$$
+f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}.
+$$
+
+Equivalently, substituting $x=a+h$ gives
+
+$$
+f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}.
+$$
+
+</Callout>
+
+The point and slope determine the tangent equation $y=f(a)+f'(a)(x-a)$. The derivative and the tangent equation are different objects: the former is a real number, and the latter describes a line.
+
+# Example: a tangent to the cubic
+
+Consider $f(x)=x^3$ at $a=1$. Expanding the numerator and cancelling are performed only for $h\ne0$.
+
+$$
+\begin{aligned}
+f'(1)&=\lim_{h\to0}\frac{(1+h)^3-1}{h}\\
+&=\lim_{h\to0}(3+3h+h^2)=3.
+\end{aligned}
+$$
+
+The tangent is $y-1=3(x-1)$, or $y=3x-2$. However, the difference between the function and the tangent is
+
+$$
+x^3-(3x-2)=(x-1)^2(x+2).
+$$
+
+The graphs also intersect at $x=-2$. Tangency must therefore be defined through a local limit.
+
+<img src="/images/calculus/03_Derivatives/tangent-cubic.svg" alt="The cubic, its tangent y=3x-2 at (1,1), and the additional intersection (-2,-8)" width={800} height={480} />
+
+# The tangent as the best local linear expression
+
+The existence of $f'(a)=m$ means that, defining $r(h)=f(a+h)-f(a)-mh$ for $h\ne0$, we have
+
+$$
+\lim_{h\to0}\frac{r(h)}{h}=0.
+$$
+
+Thus $f(a+h)=f(a)+mh+r(h)$, and the error shrinks faster than the magnitude of the input increment. Choosing a different slope $k\ne m$ makes the limit of the error divided by $h$ equal to $m-k\ne0$. The tangent is not merely a visually close line; it is the unique linear approximation in this sense.
+
+# Vertical tangents and corners
+
+For $f(x)=\sqrt[3]{x}$ at the origin, the difference quotient $1/|h|^{2/3}$ diverges to positive infinity. The graph has a vertical tangent $x=0$, but no finite derivative. In contrast, $f(x)=|x|$ has unequal one-sided slopes at the origin, so no single finite tangent slope exists. At endpoints, one-sided derivatives may be defined separately when needed. The ordinary derivative in this text refers to a two-sided limit at an interior point.

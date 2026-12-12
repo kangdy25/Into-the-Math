@@ -1,0 +1,56 @@
+---
+title: 'Differentiability and Continuity'
+date: 2026-12-11
+category: '03. Derivatives'
+order: 4
+---
+
+# Continuity and slope
+
+Continuity concerns whether the output remains close when the input changes slightly. Differentiability is stronger: the output increment must admit a well-defined first-order proportionality to the input increment. Understanding their relationship is essential when deciding whether differentiation is applicable.
+
+<Callout title="Differentiability implies continuity" type="default">
+
+If $f$ is defined on an open interval containing $a$ and differentiable at $a$, then $f$ is continuous at $a$. The converse does not hold in general.
+
+</Callout>
+
+# Proof of the theorem
+
+For $h\ne0$ the following identity holds.
+
+$$
+f(a+h)-f(a)=h\frac{f(a+h)-f(a)}{h}.
+$$
+
+By differentiability the difference quotient on the right converges to the finite number $f'(a)$. The product law for limits yields
+
+$$
+\lim_{h\to0}[f(a+h)-f(a)]=0\cdot f'(a)=0.
+$$
+
+Consequently $\lim_{h\to0}f(a+h)=f(a)$, which satisfies the definition of continuity. The finiteness of the limiting quotient is essential. The contrapositive also follows: a discontinuous function cannot have a finite derivative at the discontinuity.
+
+# Continuous but nondifferentiable functions
+
+## Corners and cusps
+
+The function $f(x)=|x|$ is continuous at zero, but its difference quotient is $|h|/h$. The left limit is -1 and the right limit is 1. A point at which different finite slopes meet is called a corner. The function $g(x)=|x|^{2/3}$ is continuous at zero but has a cusp: its difference quotient diverges to positive infinity from the right and negative infinity from the left. Neither has a finite derivative there.
+
+## Vertical tangents and oscillation
+
+For $p(x)=\sqrt[3]{x}$, both one-sided difference quotients diverge to positive infinity. The tangent direction is vertical, but no real-valued derivative exists. Define $q(0)=0$ and $q(x)=x\sin(1/x)$ for $x\ne0$. Since $|q(x)|\le |x|$, it is continuous at the origin. Yet its difference quotient $\sin(1/h)$ oscillates between 1 and -1. For instance, $h_n=1/(2\pi n+\pi/2)$ and $k_n=1/(2\pi n+3\pi/2)$ both approach zero, while the corresponding quotients equal 1 and -1 respectively.
+
+<img src="/images/calculus/03_Derivatives/differentiability.svg" alt="Absolute value, cusp, cube root, and oscillating functions continuous but nondifferentiable at the origin" width={800} height={480} />
+
+In the lower-right panel, oscillations extremely close to the origin are omitted because of resolution. The dotted lines bound the amplitude.
+
+# Example: joining piecewise expressions
+
+$$
+f(x)=\begin{cases}x^2+1&x\le1,\\mx+b&x>1.\end{cases}
+$$
+
+Find real numbers $m,b$ so that $f$ is differentiable at 1. Continuity requires $m+b=2$. Under that condition the right difference quotient is $m$, and the left difference quotient is $\lim_{h\to0^-}(2h+h^2)/h=2$. Thus $m=2$, $b=0$ are necessary. Substitution confirms that both one-sided quotients tend to 2, proving sufficiency as well.
+
+Matching continuity alone joins the endpoints of the graphs; matching differentiability also aligns their slopes at the join. This matters when connecting curves or designing smooth transitions in physical models.

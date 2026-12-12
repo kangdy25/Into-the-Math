@@ -1,0 +1,69 @@
+---
+title: 'The Chain Rule'
+date: 2026-12-11
+category: '03. Derivatives'
+order: 7
+---
+
+# How change propagates through a composition
+
+Suppose the input $x$ first changes $u=g(x)$, which in turn changes $y=f(u)$. The outer rate measures change in $y$ per unit of $u$, and the inner rate measures change in $u$ per unit of $x$. Their product measures change in $y$ per unit of $x$. This relationship is the chain rule.
+
+<Callout title="Derivative of a composition" type="default">
+
+If $g$ is differentiable at $a$ and $f$ is defined around $g(a)$ and differentiable there, then $f\circ g$ is differentiable at $a$, with
+
+$$
+(f\circ g)'(a)=f'(g(a))g'(a).
+$$
+
+</Callout>
+
+The outer derivative is evaluated at $g(a)$, not $a$. Leibniz notation, $dy/dx=(dy/du)(du/dx)$, makes the propagation structure apparent. The equality is not merely cancellation of fractions, however; it is justified by the following limit argument.
+
+# Proof: allowing a zero intermediate increment
+
+Set $b=g(a)$ and define $k=g(a+h)-b$. By differentiability of $f$, we can write
+
+$$
+f(b+k)-f(b)=k[f'(b)+\varepsilon(k)].
+$$
+
+For $k\ne0$, define $\varepsilon(k)=(f(b+k)-f(b))/k-f'(b)$, and set $\varepsilon(0)=0$. Thus $\varepsilon(k)\to0$ as $k\to0$, and the displayed equality holds even when $k=0$.
+
+Since $g$ is continuous, $k\to0$ as $h\to0$. For $h\ne0$, the difference quotient of the composition is
+
+$$
+\frac{f(g(a+h))-f(g(a))}{h}
+=[f'(b)+\varepsilon(k)]\frac{k}{h}.
+$$
+
+The first factor tends to $f'(b)$ and the second to $g'(a)$. The product law for limits proves the result. This argument avoids excluding inputs for which the intermediate increment $k$ is zero.
+
+# Example: a composite power
+
+For $y=(3x^2-1)^4$, distinguish the inner function $u=3x^2-1$ from the outer function $y=u^4$.
+
+$$
+\begin{aligned}
+\frac{du}{dx}&=6x,\qquad \frac{dy}{du}=4u^3,\\
+\frac{dy}{dx}&=24x(3x^2-1)^3.
+\end{aligned}
+$$
+
+At $x=1$, $u=2$, the outer slope is 32 and the inner slope is 6, giving the total slope 192. Omitting the inner slope would incorrectly give 32.
+
+<img src="/images/calculus/03_Derivatives/chain-rule.svg" alt="Flow from x through u=3x²-1 to y=u⁴, multiplying slopes 6 and 32 at x=1" width={800} height={480} />
+
+# Multiple layers and domains
+
+The function $y=\sqrt{1+(x^2+1)^3}$ has three layers. With $u=x^2+1$, $v=1+u^3$, and $y=\sqrt v$, we have $v>0$, so the square-root derivative applies.
+
+$$
+y'=\frac{1}{2\sqrt{1+(x^2+1)^3}}\cdot3(x^2+1)^2\cdot2x
+=\frac{3x(x^2+1)^2}{\sqrt{1+(x^2+1)^3}}.
+$$
+
+The multiplication of local rates through nested compositions also appears in neural-network backpropagation. In several variables, however, the local rates generalize to matrices, and multiplication order matters.
+
+The chain rule provides sufficient hypotheses. For example, with $f(u)=|u|$ and $g(x)=x^2$, the outer function is nondifferentiable at zero, but $f(g(x))=x^2$ is differentiable there. The chain rule's hypotheses fail at that point, so the composition must be investigated directly.

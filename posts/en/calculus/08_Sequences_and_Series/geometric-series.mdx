@@ -1,0 +1,82 @@
+---
+title: "Geometric Series"
+date: 2026-12-12
+category: '08. Sequences_and_Series'
+order: 5
+---
+
+# Terms changing by a constant factor
+
+A geometric series is determined by its initial term $a$ and common ratio $r$. Starting the index at zero, write
+
+$$
+\sum_{n=0}^{\infty} ar^n=a+ar+ar^2+\cdots.
+$$
+
+Here $r^0=1$ by convention. For $r=0$, all terms after the first are zero. For $a=0$, the sum is zero regardless of the ratio, so assume $a\ne0$ below. Unlike an arithmetic sequence, which repeatedly adds a constant, a geometric sequence multiplies the preceding term by a constant factor.
+
+# Deriving the sum from finite sums
+
+Let $S_N$ be the sum of the first $N$ terms. Multiply by $r$ and subtract the shifted expression.
+
+$$
+\begin{aligned}
+S_N&=a+ar+\cdots+ar^{N-1},\\
+rS_N&=ar+ar^2+\cdots+ar^N,\\
+(1-r)S_N&=a(1-r^N).
+\end{aligned}
+$$
+
+For $r\ne1$, $S_N=a(1-r^N)/(1-r)$. When $|r|<1$, the factor $r^N\to0$, so the limit exists. For $0<|r|<1$, this follows from $|r|^N=e^{N\ln|r|}$, whose exponent tends to negative infinity.
+
+<Callout title="Convergence of a geometric series" type="default">
+
+$$
+\sum_{n=0}^{\infty}ar^n=\frac a{1-r}\qquad(|r|<1).
+$$
+
+</Callout>
+
+For $a\ne0$, if $r=1$, then $S_N=Na$ diverges; if $r=-1$, the sums oscillate between $a$ and 0. For $|r|>1$, the magnitude $|r|^N$ grows without bound in the finite-sum formula, precluding a finite limit. Thus $|r|<1$ is both necessary and sufficient.
+
+## Example: positive and negative ratios
+
+$$
+\begin{aligned}
+\sum_{n=0}^{\infty}3\left(\frac14\right)^n&=\frac3{1-1/4}=4,\\
+\sum_{n=0}^{\infty}3\left(-\frac14\right)^n&=\frac3{1+1/4}=\frac{12}5.
+\end{aligned}
+$$
+
+In the first case the partial sums increase toward 4 from below. In the second they approach $12/5$ from alternating sides. The magnitude of the ratio governs decay, while its sign governs oscillation.
+
+<img src="/images/calculus/08_Sequences_and_Series/geometric-partial-sums.svg" alt="Partial sums and limits of geometric series with ratios 1/4 and -1/4" width={800} height={480} />
+
+# Exact truncation error
+
+For $|r|<1$, the difference between the actual sum and its first $N$ terms is
+
+$$
+R_N=S-S_N=\frac{ar^N}{1-r}.
+$$
+
+In the first series, $N=5$ gives $R_5=4/4^5=1/256$. To achieve error below $10^{-6}$, we need $4^{N}>4\cdot10^6$. Since $4^{10}=1048576$ and $4^{11}=4194304$, eleven terms suffice and are minimal in this case. This is an exact guarantee on approximation error.
+
+## Example: converting a repeating decimal to a fraction
+
+The repeating decimal $0.272727\ldots$ is defined by
+
+$$
+0.272727\ldots=\sum_{n=0}^{\infty}\frac{27}{100}\left(\frac1{100}\right)^n
+=\frac{27}{99}=\frac3{11}.
+$$
+
+This is an equality for the limit of finite decimal truncations, not an approximation. Always check the initial term when indexing begins at 1: $\sum_{n=1}^{\infty}r^n=r/(1-r)$, whereas $\sum_{n=0}^{\infty}r^n=1/(1-r)$. They differ by the initial term 1.
+
+# Repeated processes and function representations
+
+Divide a unit square in half, then halve the remaining part repeatedly. The piece areas are $1/2,1/4,1/8,\ldots$. The first $N$ pieces cover area $1-2^{-N}$, leaving $2^{-N}$ uncovered. The total area 1 is the limit of the infinite sum.
+
+Replacing the common ratio by a variable $x$ gives the function representation $1/(1-x)=\sum_{n=0}^{\infty}x^n$. This equality holds only for $|x|<1$. The function may be defined at $x=2$ even though the series diverges there. This distinction between a function's domain and a series' convergence interval is the starting point of Chapter 09.
+
+<img src="/images/calculus/08_Sequences_and_Series/geometric-area.svg" alt="Repeated halving of a unit square and its remaining uncovered area" width={800} height={480} />

@@ -1,0 +1,66 @@
+---
+title: "Volumes of Solids"
+date: 2026-12-12
+category: '07. Applications_of_Integration'
+order: 2
+---
+
+# Describing a solid by its cross sections
+
+In the plane, adding small rectangular areas gave the area of a region. In space, we add the volumes of thin pieces of a solid. A cross section is the two-dimensional region produced by intersecting a solid with a plane. Choose the $x$-axis perpendicular to the cutting planes; the cross-sectional area $A(x)$ then depends on position.
+
+Cross sections may be circles, polygons, or more complicated shapes. What integration requires is their total area in the cutting plane. The key observation is that sections with equal areas contribute equally to volume even if their shapes differ.
+
+# The principle of cross-sectional integration
+
+Suppose a solid extends from $x=a$ to $x=b$, and $A(x)$ is continuous and nonnegative. A thin slice perpendicular to the $x$-axis with thickness $\Delta x_i$ is approximated by its cross-sectional area times that thickness.
+
+$$
+\Delta V_i\approx A(\xi_i)\Delta x_i,\qquad V_P=\sum_{i=1}^n A(\xi_i)\Delta x_i.
+$$
+
+To justify this approximation rigorously, the solid must have a well-defined volume, not merely a specified sectional area. Here we consider ordinary bounded solids with piecewise smooth boundaries. A generalized form of Cavalieri’s principle compares volumes by comparing all parallel cross-sectional areas. Thus, if $m_i,M_i$ are the minimum and maximum sectional areas on a subinterval, the volume of that slice lies between $m_i\Delta x_i$ and $M_i\Delta x_i$. By continuity, the difference between the upper and lower sums tends to zero as the mesh decreases.
+
+The general analytic foundation of Cavalieri’s principle is the iterated integration theorem treated in Chapter 14. We use the classical volume-comparison principle as a prior result here and derive the Riemann-sum step explicitly.
+
+<Callout title="Volume by cross-sectional area" type="default">
+
+$$
+V=\lim_{\|P\|\to0}V_P=\int_a^b A(x)\,dx.
+$$
+
+</Callout>
+
+If $A(x)$ is measured in square meters and $x$ in meters, $V$ is measured in cubic meters. Cross-sectional areas are nonnegative, and volume cannot be negative. Piecewise continuous sectional areas can also be integrated by splitting at their discontinuities.
+
+## Example: a solid with square cross sections
+
+Suppose the base is the triangle $0\le x\le2$, $0\le y\le x$, and the cross section perpendicular to the $x$-axis is a square with the base segment as one side. Each square has side length $x$, so $A(x)=x^2$. We integrate the areas of these squares rather than the area of the base itself.
+
+$$
+V=\int_0^2 x^2\,dx=\left[\frac{x^3}{3}\right]_0^2=\frac83.
+$$
+
+<img src="/images/calculus/07_Applications_of_Integration/square-sections.svg" alt="Solid with triangular base and square section at x=1.4" width={800} height={480} />
+
+With the same base, if each cross section is instead a semicircle whose diameter is the base segment, its radius is $x/2$ and its area is $\pi x^2/8$. The volume is then $\pi/3$. The same base and cutting direction need not produce the same volume when the cross-sectional shape changes.
+
+## Example: pyramid volume from similarity
+
+Consider a pyramid of height $H>0$ and base area $B>0$. Let $x$ be the perpendicular coordinate from the apex toward the base, so $0\le x\le H$. A section parallel to the base is similar to it, with linear scale factor $x/H$. Areas scale as the square of linear dimensions, giving
+
+$$
+A(x)=B\left(\frac{x}{H}\right)^2,\qquad V=\frac{B}{H^2}\int_0^H x^2\,dx=\frac{BH}{3}.
+$$
+
+A cone has the same similarity relationship. Substituting $B=\pi R^2$ yields $\pi R^2H/3$ for a cone of height $H$ and base radius $R$. Incorrectly assuming that the sectional area grows linearly would give $BH/2$, illustrating why dimensional scaling matters.
+
+## Example: sections of a sphere
+
+Place a sphere of radius $R>0$ at the origin. In the plane $x=t$, its interior satisfies $y^2+z^2\le R^2-t^2$, where $y,z$ are the remaining coordinates. For $-R\le t\le R$ the section is a disk of radius $\sqrt{R^2-t^2}$.
+
+$$
+\begin{aligned}V&=\pi\int_{-R}^{R}(R^2-t^2)\,dt\\&=\pi\left[R^2t-\frac{t^3}{3}\right]_{-R}^{R}=\frac43\pi R^3.\end{aligned}
+$$
+
+A sphere is symmetric with respect to the choice of cutting direction. For a general solid, sections in one direction may be much simpler than in another. Changing the integration direction requires changing both the definition of a section and the bounds. The next section systematically calculates volumes of revolution using circular sections perpendicular to the axis.

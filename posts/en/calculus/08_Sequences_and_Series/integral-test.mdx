@@ -1,0 +1,81 @@
+---
+title: "The Integral Test"
+date: 2026-12-12
+category: '08. Sequences_and_Series'
+order: 8
+---
+
+# Comparing discrete sums with continuous accumulation
+
+A positive-term series may be viewed as a sum of areas of rectangles of width 1. If each term $a_n$ is the value at an integer of a positive decreasing function $f$, the improper integrals of Chapter 06 can compare the total rectangle area with a continuous area. The integral and the sum are generally different numbers. The integral serves to determine convergence and bound errors.
+
+<Callout title="The integral test" type="default">
+
+Suppose that for some natural number $m$, the function $f$ is continuous, nonnegative, and nonincreasing on $[m,\infty)$, and $a_n=f(n)$ for every $n\ge m$. Then $\sum_{n=m}^{\infty}a_n$ and $\int_m^{\infty}f(x)\,dx$ either both converge or both diverge.
+
+</Callout>
+
+Strict decrease is not required. Even if the assumptions fail on a finite initial segment, the theorem can be applied to a tail on which they hold.
+
+# Proof by rectangle inequalities
+
+For $n\le x\le n+1$, monotonicity gives $f(n+1)\le f(x)\le f(n)$. Integrate over this interval of width 1 to obtain
+
+$$
+f(n+1)\le\int_n^{n+1}f(x)\,dx\le f(n).
+$$
+
+Summing the appropriate left and right rectangles yields, for $N\ge m$,
+
+$$
+\int_m^{N+1}f(x)\,dx\le\sum_{n=m}^{N}f(n)
+\le f(m)+\int_m^N f(x)\,dx.
+$$
+
+<img src="/images/calculus/08_Sequences_and_Series/integral-rectangles.svg" alt="Left and right rectangles bracketing the integral of f(x)=1/x²" width={800} height={480} />
+
+If the integral converges, the right side is bounded, hence so are the partial sums. Their nonnegative terms make them nondecreasing, so they converge. If the integral diverges, the left side tends to infinity and the partial sums diverge. This proves the theorem. Continuity ensures Riemann integrability on finite intervals, while monotonicity guarantees the rectangle inequalities.
+
+# Example: a logarithmic series
+
+Find the convergence condition for the following series with real parameter $p$.
+
+$$
+\sum_{n=2}^{\infty}\frac1{n(\ln n)^p}.
+$$
+
+The function $f(x)=1/[x(\ln x)^p]$ is positive and continuous for $x>1$. Its derivative is
+
+$$
+f'(x)=-\frac{\ln x+p}{x^2(\ln x)^{p+1}}.
+$$
+
+It decreases for all sufficiently large $x$ satisfying $\ln x>-p$. Substitute $u=\ln x$ in the improper integral:
+
+$$
+\int_2^\infty\frac{dx}{x(\ln x)^p}=\int_{\ln2}^{\infty}u^{-p}\,du.
+$$
+
+For $p\ne1$, an antiderivative is $u^{1-p}/(1-p)$. As the upper endpoint tends to infinity, its limit is finite for $p>1$ and divergent for $p<1$. For $p=1$, the antiderivative is $\ln u$ and diverges. Hence the original series converges exactly when $p>1$. Integration can identify a precise threshold even for series containing logarithmic factors.
+
+# Upper and lower remainder estimates
+
+If the series converges and $N\ge m$, apply the same rectangle inequalities to its tail:
+
+$$
+\int_{N+1}^{\infty} f(x)\,dx\le R_N=\sum_{n=N+1}^{\infty}a_n\le\int_N^{\infty} f(x)\,dx.
+$$
+
+## Example: estimating the sum of reciprocal cubes
+
+Let $S_N=\sum_{n=1}^N1/n^3$. The function $f(x)=x^{-3}$ is positive and decreasing, and $\int_N^\infty x^{-3}dx=1/(2N^2)$. Therefore
+
+$$
+S_N+\frac1{2(N+1)^2}\le S\le S_N+\frac1{2N^2}.
+$$
+
+For $N=10$, $S_{10}\approx1.197532$, placing the sum between approximately 1.201664 and 1.202532 (the displayed decimals are rounded approximations of the bounds). If using $S_N$ itself as the approximation, $N=71$ guarantees an error below $10^{-4}$ because $1/(2\cdot71^2)<10^{-4}$. Taking the midpoint of the two bounds further limits the error to half their separation.
+
+# Why the hypotheses matter
+
+Even a continuous nonnegative function cannot be used indiscriminately if it is not decreasing. On $[1/2,\infty)$, place a triangular peak of height 1 and base length $2^{-n}$ centered at each natural number $n$, and define the function to be zero elsewhere. The peaks do not overlap, so the function is continuous and its integral is $\sum_{n=1}^\infty 2^{-n}/2=1/2$. Yet $f(n)=1$, so the series of integer samples diverges. Monotonicity ensures that sample values control the function over entire intervals.

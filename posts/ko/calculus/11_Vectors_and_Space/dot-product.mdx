@@ -1,0 +1,94 @@
+---
+title: "내적과 정사영"
+date: 2026-12-12
+category: '11. Vectors_and_Space'
+order: 3
+---
+
+# 성분 곱에서 각도까지
+
+두 벡터가 얼마나 같은 방향을 향하는지 측정하는 연산이 내적(dot product)입니다. 두 벡터의 내적은 벡터가 아니라 실수입니다. $\mathbf u,\mathbf v\in\mathbb R^n$에 대해 다음과 같이 정의합니다.
+
+$$
+\mathbf u\cdot\mathbf v=\sum_{i=1}^n u_iv_i.
+$$
+
+성분별 실수 연산으로 교환법칙, 각 인수에 대한 선형성, 양의 정부호성(positive definiteness)을 확인할 수 있습니다. 특히 $\mathbf u\cdot\mathbf u=\|\mathbf u\|^2$이며, 자기 자신과의 내적은 영벡터에서만 0입니다. 두 벡터의 내적은 음수가 될 수 있습니다.
+
+$$
+\begin{aligned}
+\mathbf u\cdot\mathbf v&=\mathbf v\cdot\mathbf u,\\
+(a\mathbf u+b\mathbf v)\cdot\mathbf w&=a(\mathbf u\cdot\mathbf w)+b(\mathbf v\cdot\mathbf w).
+\end{aligned}
+$$
+
+# 기하학적 내적의 유도
+
+두 벡터가 영벡터가 아니고 이루는 작은 각을 $\theta\in[0,\pi]$라고 합니다. 두 벡터의 시작점을 같게 놓으면 끝점 사이의 거리는 $\|\mathbf u-\mathbf v\|$입니다. 코사인 법칙과 성분 제곱합의 전개를 비교합니다.
+
+$$
+\begin{aligned}
+\|\mathbf u-\mathbf v\|^2&=\|\mathbf u\|^2+\|\mathbf v\|^2-2\|\mathbf u\|\|\mathbf v\|\cos\theta,\\
+\|\mathbf u-\mathbf v\|^2&=\|\mathbf u\|^2+\|\mathbf v\|^2-2\mathbf u\cdot\mathbf v.
+\end{aligned}
+$$
+
+따라서 다음 공식이 성립합니다. 같은 직선에 놓인 벡터에 대해서도 $\theta=0$ 또는 $\pi$로 직접 확인할 수 있습니다. 고차원에서는 이 코사인 값을 이용해 각도를 정의할 수 있으며 코시–슈바르츠 부등식이 값의 범위를 보장합니다.
+
+$$
+\mathbf u\cdot\mathbf v=\|\mathbf u\|\,\|\mathbf v\|\cos\theta,\qquad
+\theta=\arccos\frac{\mathbf u\cdot\mathbf v}{\|\mathbf u\|\|\mathbf v\|}.
+$$
+
+영벡터가 아닌 두 벡터의 내적이 0인 것과 두 벡터가 직교하는 것은 동치입니다. 영벡터는 대수적으로 모든 벡터와 직교한다고 정의하지만 각도는 정의하지 않습니다. 내적의 양수·음수 부호는 각각 예각과 둔각을 뜻합니다.
+
+# 정사영과 수직 성분
+
+$\mathbf v\ne\mathbf0$일 때 $\mathbf u$를 $\mathbf v$ 방향의 성분과 수직 성분으로 분해하려고 합니다. 평행 성분을 $c\mathbf v$로 놓으면 나머지 $\mathbf u-c\mathbf v$는 $\mathbf v$와 직교해야 합니다. 이 조건을 내적으로 표현하여 $c$를 구합니다.
+
+$$
+\begin{aligned}
+0&=(\mathbf u-c\mathbf v)\cdot\mathbf v,\\
+c&=\frac{\mathbf u\cdot\mathbf v}{\|\mathbf v\|^2},\\
+\operatorname{proj}_{\mathbf v}\mathbf u&=\frac{\mathbf u\cdot\mathbf v}{\|\mathbf v\|^2}\mathbf v.
+\end{aligned}
+$$
+
+정사영(orthogonal projection)은 벡터이며 스칼라 성분 $\operatorname{comp}_{\mathbf v}\mathbf u=\mathbf u\cdot\widehat{\mathbf v}$와 구별합니다. 스칼라 성분은 음수가 될 수 있지만 정사영의 길이는 그 절댓값입니다. 또한 직교 분해로부터 피타고라스 관계가 성립합니다.
+
+$$
+\|\mathbf u\|^2=\|\operatorname{proj}_{\mathbf v}\mathbf u\|^2+\|\mathbf u-\operatorname{proj}_{\mathbf v}\mathbf u\|^2.
+$$
+
+# 예제: 투영과 최단거리
+
+$\mathbf u=\langle3,1\rangle$, $\mathbf v=\langle1,2\rangle$의 내적은 5이고 $\|\mathbf v\|^2=5$입니다. 따라서 다음과 같습니다.
+
+$$
+\begin{aligned}
+\mathbf p&=\operatorname{proj}_{\mathbf v}\mathbf u=\langle1,2\rangle,\\
+\mathbf u-\mathbf p&=\langle2,-1\rangle,\\
+(\mathbf u-\mathbf p)\cdot\mathbf v&=0,\\
+\cos\theta&=\frac{5}{\sqrt{10}\sqrt5}=\frac1{\sqrt2}.
+\end{aligned}
+$$
+
+따라서 각도는 $\pi/4$입니다. 정사영점은 원점을 지나는 직선 $t\mathbf v$에서 $\mathbf u$와 가장 가까운 점입니다. 임의의 $t$에 대해 $\mathbf u-t\mathbf v=(\mathbf u-\mathbf p)+(\mathbf p-t\mathbf v)$이고 두 항이 직교하므로 다음이 성립합니다.
+
+$$
+\|\mathbf u-t\mathbf v\|^2=\|\mathbf u-\mathbf p\|^2+\|\mathbf p-t\mathbf v\|^2\ge\|\mathbf u-\mathbf p\|^2.
+$$
+
+등호는 $t=1$에서만 성립하므로 최단거리는 $\sqrt5$입니다. 이 결과는 최소제곱법에서 오차를 최소화하는 원리와 같습니다.
+
+<img src="/images/calculus/11_Vectors_and_Space/projection.svg" alt="벡터 (3,1)을 (1,2) 방향으로 정사영한 점과 수직 잔차" width={800} height={480} />
+
+# 물리적 해석과 단위
+
+일정한 힘 $\mathbf F=\langle4,3,0\rangle$ N이 물체에 작용하고 변위가 $\mathbf d=\langle2,-1,0\rangle$ m이면 일은 힘의 변위 방향 성분과 이동거리의 곱입니다.
+
+$$
+W=\mathbf F\cdot\mathbf d=4\cdot2+3\cdot(-1)=5\ \mathrm J.
+$$
+
+내적은 뉴턴과 미터의 곱인 줄 단위를 갖습니다. 힘이 변위에 수직이면 일이 0이고, 반대 방향 성분이 더 크면 일은 음수입니다. 힘이 경로에 따라 달라지면 한 번의 내적만으로 전체 일을 구할 수 없으며 Chapter 15에서 선적분으로 확장합니다.

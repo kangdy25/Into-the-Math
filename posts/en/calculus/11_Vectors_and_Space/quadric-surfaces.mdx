@@ -1,0 +1,72 @@
+---
+title: "Quadric Surfaces"
+date: 2026-12-12
+category: '11. Vectors_and_Space'
+order: 6
+---
+
+# Quadratic equations in space
+
+Just as a quadratic equation in the plane can describe a conic, a quadratic equation in space can describe a quadric surface. Its general form is the following, with real coefficients and at least one nonzero quadratic coefficient.
+
+$$
+Ax^2+By^2+Cz^2+Dxy+Exz+Fyz+Gx+Hy+Iz+J=0.
+$$
+
+The solution set need not be a smooth surface. For example $x^2+y^2+z^2=0$ has only the origin, while $x^2+y^2+z^2=-1$ has no solution. Cross terms can reflect principal axes tilted relative to the coordinate axes. Orthogonal diagonalization of a symmetric matrix can remove quadratic cross terms, but that linear algebra theorem is not proved here; we focus on standard forms without cross terms.
+
+A useful way to understand a surface is to examine its traces in planes such as $x=k$, $y=k$, and $z=k$. A trace may be an ellipse, hyperbola, parabola, line, point, or empty set. A single trace is not sufficient to identify the entire surface.
+
+# Ellipsoids and hyperboloids
+
+Let $a,b,c>0$ denote semiaxis lengths or scaling parameters. Standard forms of an ellipsoid and one-sheet and two-sheet hyperboloids are
+
+$$
+\begin{aligned}
+\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}&=1,\\
+\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}&=1,\\
+-\frac{x^2}{a^2}-\frac{y^2}{b^2}+\frac{z^2}{c^2}&=1.
+\end{aligned}
+$$
+
+For the ellipsoid, substituting $z=k$ gives $x^2/a^2+y^2/b^2=1-k^2/c^2$. This is an ellipse for $|k|<c$, a point for $|k|=c$, and empty for $|k|>c$. When $a=b=c$ the surface is a sphere. The right side for a one-sheet hyperboloid becomes $1+k^2/c^2$, so an ellipse exists at every height and is narrowest at $k=0$. For a two-sheet hyperboloid it becomes $k^2/c^2-1$, separating the surface into two regions with $|k|\ge c$. This explains the sheet terminology.
+
+<img src="/images/calculus/11_Vectors_and_Space/ellipsoid-hyperboloids.svg" alt="Ellipsoid, one-sheet hyperboloid, and two-sheet hyperboloid with horizontal traces" width={800} height={480} />
+
+# Paraboloids and cones
+
+The next three standard forms are an elliptic paraboloid, a hyperbolic paraboloid, and an elliptic cone. Here $a,b,c>0$, and coordinates use the same length units. For the paraboloids the height is nondimensionalized by $z/c$ to keep the equations dimensionally consistent.
+
+$$
+\begin{aligned}
+\frac zc&=\frac{x^2}{a^2}+\frac{y^2}{b^2},\\
+\frac zc&=\frac{x^2}{a^2}-\frac{y^2}{b^2},\\
+\frac{z^2}{c^2}&=\frac{x^2}{a^2}+\frac{y^2}{b^2}.
+\end{aligned}
+$$
+
+The elliptic paraboloid has elliptical traces for $z>0$, leaving only the origin at $z=0$. Vertical traces at $x=0$ or $y=0$ are upward-opening parabolas. The hyperbolic paraboloid has an upward-opening parabola at $y=0$ and a downward-opening one at $x=0$, giving its saddle shape. Its horizontal traces at nonzero heights are hyperbolas; at zero height they are the two lines $y=\pm(b/a)x$. The cone has elliptical traces with semiaxes $|k|a/c$, $|k|b/c$ at $z=k$, degenerating to a point at the vertex. That vertex is singular: it has no unique tangent plane of a regular surface.
+
+<img src="/images/calculus/11_Vectors_and_Space/paraboloids-cone.svg" alt="Elliptic paraboloid, saddle-shaped hyperbolic paraboloid, and double cone" width={800} height={480} />
+
+# Cylinders and translations
+
+When an equation omits one coordinate, the curve determined by the remaining two coordinates extends parallel to the omitted axis. For instance $x^2/4+y^2=1$ gives an elliptic cylinder along $z$, and $y=x^2$ gives a parabolic cylinder along $z$. These cylinders extend without bound rather than enclosing a finite volume. Relabeling axes or replacing $x$ by $x-h$ changes the direction or location of a surface.
+
+# Example: classification by completing squares
+
+Rewrite the following equation in standard form and determine its center and semiaxes.
+
+$$
+\begin{aligned}
+4x^2+y^2+9z^2-8x+4y&=28,\\
+4(x-1)^2+(y+2)^2+9z^2&=36,\\
+\frac{(x-1)^2}{9}+\frac{(y+2)^2}{36}+\frac{z^2}{4}&=1.
+\end{aligned}
+$$
+
+The ellipsoid has center $(1,-2,0)$ and semiaxes $3,6,2$. The horizontal trace at $z=1$ satisfies $(x-1)^2/9+(y+2)^2/36=3/4$, giving semiaxes $3\sqrt3/2$ and $3\sqrt3$. There is no trace at $z=3$.
+
+# Example: graphs versus implicit surfaces
+
+The elliptic paraboloid $z=x^2+y^2$ assigns one height to each $(x,y)$ and is the graph of a function of two variables. But the sphere $x^2+y^2+z^2=4$ has two heights $z=\pm\sqrt{4-x^2-y^2}$ whenever $x^2+y^2<4$. The entire sphere cannot be represented as a single graph $z=f(x,y)$. Conditions for representing a surface locally as a graph become important in the next chapter's treatment of differentials and tangent planes. The bowl and saddle shapes also return in Chapter 13 when classifying extrema.

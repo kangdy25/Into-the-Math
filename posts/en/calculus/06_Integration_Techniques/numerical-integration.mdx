@@ -1,0 +1,104 @@
+---
+title: "Numerical Integration"
+date: 2026-12-12
+category: '06. Integration_Techniques'
+order: 7
+---
+
+# Why approximate integrals?
+
+A continuous function has an antiderivative, but that antiderivative need not be elementary. For example, the antiderivative of $e^{-x^2}$ is known not to be expressible in elementary functions. Proving this fact lies beyond elementary calculus, so we use it without proof. Experimental functions may also be given by sampled values rather than formulas. Numerical integration approximates a definite integral by combining finitely many function evaluations.
+
+An approximation is not the exact integral; we need a basis for assessing its accuracy. Here we study Riemann-sum methods and their errors before turning to interpolation-based formulas in the next section.
+
+# Equal partitions and three rectangle sums
+
+For $a<b$, let $n$ be a positive integer, $h=(b-a)/n$, $x_i=a+ih$ for $0\le i\le n$, and $m_i=(x_{i-1}+x_i)/2$ for $1\le i\le n$. The left sum $L_n$, right sum $R_n$, and midpoint rule $M_n$ are
+
+$$
+\begin{aligned}L_n&=h\sum_{i=0}^{n-1} f(x_i),\\R_n&=h\sum_{i=1}^n f(x_i),\\M_n&=h\sum_{i=1}^n f(m_i).\end{aligned}
+$$
+
+For a continuous function, all three sums converge to $I=\int_a^b f(x)\,dx$ as $n\to\infty$ by the definition of Riemann integration. For an increasing function, $L_n\le I\le R_n$; for a decreasing function the inequalities reverse. Monotonicity alone does not determine the side from which the midpoint rule approximates.
+
+# Error and error bounds
+
+The absolute error is $|I-Q|$, and when $I\ne0$ the relative error is $|I-Q|/|I|$, where $Q$ is the approximation. Although the actual error cannot be computed without knowing $I$, properties of the function can provide an error bound. For zero or near-zero integrals, relative error is undefined or highly sensitive, making absolute error more useful.
+
+## A first-derivative bound
+
+Assume $f$ is continuously differentiable on $[a,b]$ and $|f'(x)|\le K_1$. The mean value theorem implies $|f(x)-f(x_{i-1})|\le K_1(x-x_{i-1})$ on each subinterval. Thus
+
+$$
+\left|\int_{x_{i-1}}^{x_i} f(x)\,dx-hf(x_{i-1})\right|\le\frac{K_1h^2}{2}.
+$$
+
+Summing the bounds over the subintervals and using $nh=b-a$ yields the following result. A symmetric argument gives the same bound for the right sum.
+
+$$
+|I-L_n|,\ |I-R_n|\le\frac{K_1(b-a)^2}{2n}.
+$$
+
+# The second-order error of the midpoint rule
+
+At the midpoint, first-order changes cancel on opposite sides. Assume $f$ is twice continuously differentiable on $[a,b]$ and $|f''(x)|\le K_2$. Applying the fundamental theorem twice on a subinterval centered at $m$ gives
+
+$$
+f(x)=f(m)+f'(m)(x-m)+\int_m^x(x-t)f''(t)\,dt.
+$$
+
+This identity can also be verified by differentiating the right side and checking its value at $x=m$. The absolute value of the last term is at most $K_2(x-m)^2/2$. The linear term integrates to zero over the symmetric interval, so
+
+$$
+\begin{aligned}\left|\int_{m-h/2}^{m+h/2}f(x)\,dx-hf(m)\right|&\le\frac{K_2}{2}\int_{-h/2}^{h/2}t^2\,dt\\&=\frac{K_2h^3}{24}.\end{aligned}
+$$
+
+Summing over the $n$ subintervals yields the error theorem.
+
+<Callout title="Midpoint error bound" type="default">
+
+If $f$ is twice continuously differentiable on $[a,b]$ and $|f''|\le K_2$, then
+
+$$
+|I-M_n|\le\frac{K_2(b-a)^3}{24n^2}.
+$$
+
+</Callout>
+
+If $f''\ge0$, tangent lines lie below the function, so each midpoint rectangle has a signed integral no greater than the actual subinterval integral: $M_n\le I$. The reverse holds when $f''\le0$. The rule is exact for linear functions because $f''=0$.
+
+## Example: checking the rule on a quadratic
+
+Integrate $f(x)=x^2$ on $[0,1]$ with $n=2$. The midpoints are $1/4,3/4$.
+
+$$
+M_2=\frac12\left(\frac1{16}+\frac9{16}\right)=\frac5{16},\qquad I=\frac13.
+$$
+
+The error is $1/48$. Substituting $K_2=2$ into the bound also gives $1/48$, so the bound is attained in this example. The constant 24 is not an empirical estimate.
+
+<img src="/images/calculus/06_Integration_Techniques/midpoint-error.svg" alt="Two midpoint rectangles for x², the true curve, and midpoint tangents" width={800} height={480} />
+
+# Example: a non-elementary antiderivative
+
+Approximate $\int_0^1 e^{-x^2}\,dx$. Here $f''(x)=(4x^2-2)e^{-x^2}$. On $[0,1]$, $|4x^2-2|\le2$ and $e^{-x^2}\le1$, so $K_2=2$ is a valid bound.
+
+| n | Midpoint approximation |
+|---:|---:|
+| 4 | 0.748747132 |
+| 8 | 0.747303579 |
+| 16 | 0.746943913 |
+
+To guarantee an absolute error of at most $10^{-4}$, require
+
+$$
+\frac{2}{24n^2}\le10^{-4},\qquad n\ge\sqrt{\frac{10000}{12}}.
+$$
+
+Thus $n=29$ meets the discretization-error requirement. This conclusion does not require knowing the exact integral. The displayed digits are rounded values, distinct from the theoretical error bound itself.
+
+# Convergence order and computational cautions
+
+A bound of the form $C n^{-p}$ is described as an error of order $O(n^{-p})$. It gives an upper bound for sufficiently large $n$, not a guarantee that the error decreases by that exact ratio. Doubling $n$ reduces a second-order bound to one quarter. The midpoint rule can still be used for a continuous function lacking a second derivative, but the second-order bound above is not guaranteed.
+
+In actual computation, evaluating functions and adding numbers introduces rounding errors. Making the partition arbitrarily fine need not always reduce the total error. For sampled measurements, no universal error guarantee is possible without assumptions about behavior between samples. Adaptive subdivision can refine rapidly varying regions, but agreement between two successive approximations is not by itself a rigorous error bound.

@@ -1,0 +1,70 @@
+---
+title: "Power Series Representations of Functions"
+date: 2026-12-12
+category: '09. Power_and_Taylor_Series'
+order: 3
+---
+
+# From Known Series to New Functions
+
+The geometric series is a direct starting point for constructing power series representations. Substitution and algebraic operations already yield expansions of many rational functions. When manipulating infinite sums, however, the interval on which each operation is justified must be tracked.
+
+$$
+\frac1{1-u}=\sum_{n=0}^{\infty}u^n,\qquad |u|<1.
+$$
+
+# Substitution and Shifting the Center
+
+Substitution of $u=-x^2$ gives
+
+$$
+\frac1{1+x^2}=\sum_{n=0}^{\infty}(-1)^n x^{2n},\qquad |x|<1.
+$$
+
+At $x=\pm1$ the terms do not tend to zero, so the series diverges. Although its denominator is positive at every real argument, this representation has radius one. Over the complex numbers the denominator vanishes at $x=\pm i$, but no complex theory is needed to establish the real convergence interval.
+
+## Example: One Function, Different Centers
+
+To expand $f(x)=1/(4-x)$ about 1, write the denominator as $3-(x-1)$:
+
+$$
+\begin{aligned}
+\frac1{4-x}&=\frac13\frac1{1-(x-1)/3}\\
+&=\sum_{n=0}^{\infty}\frac{(x-1)^n}{3^{n+1}},\qquad |x-1|<3.
+\end{aligned}
+$$
+
+At center zero the coefficients are $4^{-(n+1)}$ and the radius is four. A change of center changes both the coefficients and the convergence interval. Evaluating the expansion about 1 at $x=2$ through degree two gives $1/3+1/9+1/27=13/27$, with error $1/54$ relative to the exact value $1/2$.
+
+<img src="/images/calculus/09_Power_and_Taylor_Series/shifted-expansions.svg" alt="Degree-two expansions of 1/(4-x) about zero and one" width={800} height={480} />
+
+# Addition and Multiplication
+
+Suppose two series share center $a$ and have radii $R_f,R_g$. Writing $h=x-a$, both converge absolutely on the common interior $|h|<\min(R_f,R_g)$. Addition and scalar multiplication can be performed term by term. Multiplication uses the Cauchy product:
+
+$$
+\left(\sum_{n=0}^{\infty}c_n h^n\right)
+\left(\sum_{n=0}^{\infty}d_n h^n\right)
+=\sum_{n=0}^{\infty}\left(\sum_{k=0}^n c_kd_{n-k}\right)h^n.
+$$
+
+To justify the operation, put $A_k=c_kh^k$ and $B_j=d_jh^j$. The total absolute double sum is finite, equal to $(\sum |A_k|)(\sum |B_j|)$. Every pair outside the triangular region $k+j\le N$ satisfies $k>N/2$ or $j>N/2$. Hence the absolute omitted sum is bounded by
+
+$$
+\begin{aligned}
+&\left(\sum_{k>N/2}|A_k|\right)\sum_j|B_j|\\
+&+\sum_k|A_k|\left(\sum_{j>N/2}|B_j|\right)\to0.
+\end{aligned}
+$$
+
+The rectangular partial sums tend to the product of the two series, and this bound shows that triangular partial sums have the same limit.
+
+## Example: A Squared Denominator
+
+Multiplying the geometric series by itself gives coefficient $n+1$ at degree $n$:
+
+$$
+\frac1{(1-x)^2}=\sum_{n=0}^{\infty}(n+1)x^n,\qquad |x|<1.
+$$
+
+At $x=1/2$ the sum equals four. At both endpoints the absolute terms grow, so the series diverges. Cancellation may instead enlarge the radius: subtracting a geometric series from itself yields a zero series. The common interior is a guaranteed region of validity, not necessarily the maximal convergence interval of the result. Reexamine the resulting coefficients and endpoints.

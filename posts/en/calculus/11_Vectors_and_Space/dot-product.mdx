@@ -1,0 +1,94 @@
+---
+title: "Dot Products and Orthogonal Projection"
+date: 2026-12-12
+category: '11. Vectors_and_Space'
+order: 3
+---
+
+# From component products to angles
+
+The dot product measures the directional alignment of two vectors. Its output is a real number, not a vector. For $\mathbf u,\mathbf v\in\mathbb R^n$ define
+
+$$
+\mathbf u\cdot\mathbf v=\sum_{i=1}^n u_iv_i.
+$$
+
+Real component arithmetic directly gives symmetry, linearity in each argument, and positive definiteness. In particular $\mathbf u\cdot\mathbf u=\|\mathbf u\|^2$, vanishing only at zero. The dot product of two different vectors can be negative.
+
+$$
+\begin{aligned}
+\mathbf u\cdot\mathbf v&=\mathbf v\cdot\mathbf u,\\
+(a\mathbf u+b\mathbf v)\cdot\mathbf w&=a(\mathbf u\cdot\mathbf w)+b(\mathbf v\cdot\mathbf w).
+\end{aligned}
+$$
+
+# Derivation of the geometric dot product
+
+For two nonzero vectors let $\theta\in[0,\pi]$ be the smaller angle between them. Place their tails together; the distance between their tips is $\|\mathbf u-\mathbf v\|$. Compare the law of cosines with the component expansion of the squared norm.
+
+$$
+\begin{aligned}
+\|\mathbf u-\mathbf v\|^2&=\|\mathbf u\|^2+\|\mathbf v\|^2-2\|\mathbf u\|\|\mathbf v\|\cos\theta,\\
+\|\mathbf u-\mathbf v\|^2&=\|\mathbf u\|^2+\|\mathbf v\|^2-2\mathbf u\cdot\mathbf v.
+\end{aligned}
+$$
+
+Consequently the following identity holds. For collinear vectors the cases $\theta=0$ and $\pi$ can be checked directly. In higher dimensions the formula can define the angle, with Cauchy–Schwarz guaranteeing the allowed range of cosine values.
+
+$$
+\mathbf u\cdot\mathbf v=\|\mathbf u\|\,\|\mathbf v\|\cos\theta,\qquad
+\theta=\arccos\frac{\mathbf u\cdot\mathbf v}{\|\mathbf u\|\|\mathbf v\|}.
+$$
+
+For two nonzero vectors, a zero dot product is equivalent to perpendicularity. Algebraically the zero vector is orthogonal to every vector, but it has no angle with them. Positive and negative dot products correspond respectively to acute and obtuse angles.
+
+# Orthogonal projection and perpendicular components
+
+For $\mathbf v\ne\mathbf0$, decompose $\mathbf u$ into a component parallel to $\mathbf v$ and a perpendicular component. Write the parallel part as $c\mathbf v$; the residual $\mathbf u-c\mathbf v$ must be orthogonal to $\mathbf v$. Expressing this condition with a dot product determines $c$.
+
+$$
+\begin{aligned}
+0&=(\mathbf u-c\mathbf v)\cdot\mathbf v,\\
+c&=\frac{\mathbf u\cdot\mathbf v}{\|\mathbf v\|^2},\\
+\operatorname{proj}_{\mathbf v}\mathbf u&=\frac{\mathbf u\cdot\mathbf v}{\|\mathbf v\|^2}\mathbf v.
+\end{aligned}
+$$
+
+The orthogonal projection is a vector and must be distinguished from the scalar component $\operatorname{comp}_{\mathbf v}\mathbf u=\mathbf u\cdot\widehat{\mathbf v}$. A scalar component can be negative; the length of its projection is its absolute value. The orthogonal decomposition also gives a Pythagorean identity.
+
+$$
+\|\mathbf u\|^2=\|\operatorname{proj}_{\mathbf v}\mathbf u\|^2+\|\mathbf u-\operatorname{proj}_{\mathbf v}\mathbf u\|^2.
+$$
+
+# Example: projection and nearest point
+
+For $\mathbf u=\langle3,1\rangle$ and $\mathbf v=\langle1,2\rangle$ the dot product is 5 and $\|\mathbf v\|^2=5$. Hence
+
+$$
+\begin{aligned}
+\mathbf p&=\operatorname{proj}_{\mathbf v}\mathbf u=\langle1,2\rangle,\\
+\mathbf u-\mathbf p&=\langle2,-1\rangle,\\
+(\mathbf u-\mathbf p)\cdot\mathbf v&=0,\\
+\cos\theta&=\frac{5}{\sqrt{10}\sqrt5}=\frac1{\sqrt2}.
+\end{aligned}
+$$
+
+Thus the angle is $\pi/4$. The projection is the point on the line $t\mathbf v$ through the origin nearest to $\mathbf u$. For any $t$, the decomposition $\mathbf u-t\mathbf v=(\mathbf u-\mathbf p)+(\mathbf p-t\mathbf v)$ has orthogonal terms, yielding
+
+$$
+\|\mathbf u-t\mathbf v\|^2=\|\mathbf u-\mathbf p\|^2+\|\mathbf p-t\mathbf v\|^2\ge\|\mathbf u-\mathbf p\|^2.
+$$
+
+Equality holds only for $t=1$, so the minimum distance is $\sqrt5$. The same principle underlies minimizing error by least squares.
+
+<img src="/images/calculus/11_Vectors_and_Space/projection.svg" alt="Projection of (3,1) onto (1,2) and the perpendicular residual" width={800} height={480} />
+
+# Physical interpretation and units
+
+A constant force $\mathbf F=\langle4,3,0\rangle$ N acts through displacement $\mathbf d=\langle2,-1,0\rangle$ m. Work is the component of force in the displacement direction multiplied by the displacement magnitude.
+
+$$
+W=\mathbf F\cdot\mathbf d=4\cdot2+3\cdot(-1)=5\ \mathrm J.
+$$
+
+The dot product has units of newton-metres, or joules. Work is zero when force is perpendicular to displacement, and negative when the force has a net component opposing motion. When force varies along a path, one dot product is insufficient; Chapter 15 extends this idea through line integrals.

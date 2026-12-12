@@ -1,0 +1,70 @@
+---
+title: "Linear Approximation and Differentials"
+date: 2026-12-12
+category: '04. Applications_of_Derivatives'
+order: 10
+---
+
+# Replacing a curve by its tangent
+
+A complicated function behaves like a line sufficiently close to a point of differentiability. Differentiability means the difference quotient approaches a fixed number, which provides a stronger error condition than mere visual similarity.
+
+<Callout title="Linearization" type="default">
+
+If $f$ is differentiable at $a$, its linearization there is
+
+$$
+L(x)=f(a)+f'(a)(x-a).
+$$
+
+For $x$ close to $a$, approximate $f(x)\approx L(x)$.
+
+</Callout>
+
+More precisely, with $h=x-a$, the derivative definition gives
+
+$$
+f(a+h)=f(a)+f'(a)h+r(h),\qquad \lim_{h\to0}\frac{r(h)}{h}=0.
+$$
+
+The remainder $r(h)$ is the approximation error. Its absolute magnitude becomes small relative to $|h|$, written $r(h)=o(h)$. Merely requiring $r(h)\to0$ is insufficient. If a line of another slope $m$ satisfies this stronger error condition, then $(f(a+h)-f(a))/h\to m$, forcing $m=f'(a)$. The linearization is unique in this sense.
+
+# Example: estimating a square root
+
+For $f(x)=\sqrt x$, choose $a=4$. Since $f(4)=2$ and $f'(4)=1/4$,
+
+$$
+L(x)=2+\frac{x-4}{4}.
+$$
+
+At $x=4.1$ this gives $L(4.1)=2.025$. The actual value is approximately 2.02484567, so the estimate is too large by about 0.00015433. Since $f''(x)=-1/(4x^{3/2})<0$ ($x>0$), the tangent lies above the graph, consistent with the sign of the error.
+
+<img src="/images/calculus/04_Applications_of_Derivatives/linear-approximation.svg" alt="The square-root graph and its tangent at x=4, comparing the exact value and linear approximation at x=4.1" width={800} height={480} />
+
+## An error bound using the second derivative
+
+Assume $f$ is twice continuously differentiable between $a$ and $a+h$ and $|f''|\le M$ there. For $h\ne0$, write $r(h)=f(a+h)-L(a+h)$ and define
+
+$$
+Q(t)=f(t)-L(t)-\frac{r(h)}{h^2}(t-a)^2.
+$$
+
+Since $Q(a)=Q(a+h)=0$, Rolle's theorem gives an intermediate $c$ with $Q'(c)=0$. Also $Q'(a)=0$, so another application gives $\xi$ between $a$ and $c$ with $Q''(\xi)=0$. Therefore
+
+$$
+r(h)=\frac{f''(\xi)}{2}h^2,\qquad |r(h)|\le\frac{M}{2}h^2.
+$$
+
+In the square-root example, the maximum of $|f''|$ on $[4,4.1]$ is $1/32$, so the bound is $0.1^2/64=0.00015625$. The actual error is within this bound. Differentiability alone does not guarantee a quadratic error bound: $f(x)=|x|^{3/2}$ is differentiable at zero, but $|h|^{3/2}/h^2$ grows without bound.
+
+# Differentials and actual changes
+
+Define the independent-variable differential $dx$ as a chosen input increment $h$. The dependent-variable differential is
+
+$$
+dy=f'(a)\,dx.
+$$
+
+The actual change is $\Delta y=f(a+dx)-f(a)$ and is generally not equal to $dy$. The latter is the linear part, and $\Delta y=dy+r(dx)$.
+
+For example, when the measured radius of a circle with $r=10$ cm changes by $dr=0.02$ cm, the differential of its area $A=\pi r^2$ is $dA=2\pi r\,dr=0.4\pi$ cm². The actual change is $\Delta A=0.4004\pi$ cm², giving an approximation error of $0.0004\pi$ cm². For small relative errors, $dA/A=2dr/r$ means a relative radius change produces approximately twice that relative area change. This is a first-order measurement-error estimate, not an exact ratio for errors of arbitrary size.

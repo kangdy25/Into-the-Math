@@ -1,0 +1,71 @@
+---
+title: '삼각함수의 미분'
+date: 2026-12-11
+category: '03. Derivatives'
+order: 8
+---
+
+# 라디안과 두 기본 극한
+
+삼각함수의 미분은 각도를 라디안으로 측정할 때 가장 간결합니다. 반지름 1인 원에서 $0<h<\pi/2$이면 내접 삼각형, 부채꼴, 외접 삼각형의 넓이를 비교하여 $\sin h<h<\tan h$를 얻습니다. 양수로 나누면 $\cos h<\sin h/h<1$입니다. $\cos h\to1$이고 $\sin h/h$는 짝함수이므로 샌드위치 정리가 양쪽 극한을 제공합니다.
+
+<img src="/images/calculus/03_Derivatives/trig-limit.svg" alt="단위원의 내접 삼각형, 부채꼴, 접선 삼각형 넓이 비교" width={800} height={480} />
+
+$$
+\lim_{h\to0}\frac{\sin h}{h}=1.
+$$
+
+두 번째 극한은 항등식 $1-\cos h=2\sin^2(h/2)$로 얻습니다.
+
+$$
+\lim_{h\to0}\frac{\cos h-1}{h}
+=-\lim_{h\to0}\sin(h/2)\frac{\sin(h/2)}{h/2}=0.
+$$
+
+# 사인과 코사인의 도함수
+
+덧셈정리를 사용하면
+
+$$
+\begin{aligned}
+\frac{\sin(x+h)-\sin x}{h}
+&=\sin x\frac{\cos h-1}{h}\\
+&\quad+\cos x\frac{\sin h}{h}.
+\end{aligned}
+$$
+
+두 기본 극한을 대입하면 $D(\sin x)=\cos x$입니다. 코사인의 덧셈정리를 같은 방식으로 적용합니다.
+
+$$
+\begin{aligned}
+\frac{\cos(x+h)-\cos x}{h}
+&=\cos x\frac{\cos h-1}{h}\\
+&\quad-\sin x\frac{\sin h}{h}.
+\end{aligned}
+$$
+
+따라서 $D(\cos x)=-\sin x$입니다. 두 함수는 모든 실수에서 미분 가능합니다.
+
+# 나머지 삼각함수
+
+$\tan x=\sin x/\cos x$에 몫의 법칙을 적용하면
+
+$$
+D(\tan x)=\frac{\cos^2x+\sin^2x}{\cos^2x}=\sec^2x.
+$$
+
+같은 몫의 법칙과 역수의 미분을 사용해 아래 결과를 얻습니다.
+
+| 함수 | 도함수 |
+|---|---|
+| $\cot x$ | $-\csc^2x$ |
+| $\sec x$ | $\sec x\tan x$ |
+| $\csc x$ | $-\csc x\cot x$ |
+
+탄젠트와 시컨트에서는 $\cos x\ne0$, 코탄젠트와 코시컨트에서는 $\sin x\ne0$이어야 합니다. 도함수의 식은 원래 함수의 정의역 밖으로 확장되지 않습니다.
+
+# 예제: 진동과 주파수
+
+물체의 변위가 $s(t)=0.2\cos(5t)$ m라고 합시다. $t$는 초, 각주파수 5의 단위는 rad/s입니다. 연쇄법칙에 의해 속도는 $v(t)=-\sin(5t)$ m/s입니다. 한 번 더 미분하면 가속도는 $a(t)=-5\cos(5t)$ m/s²입니다. $t=0$에서 변위는 0.2 m, 속도는 0, 가속도는 -5 m/s²입니다. 최대 변위에서는 순간속도가 0이어도 가속도는 0일 필요가 없습니다.
+
+각도를 도 단위의 수치 $d$로 표현하면 $\sin(\pi d/180)$를 미분해야 합니다. 따라서 도 단위에서는 $\frac{d}{dd}\sin(\pi d/180)=(\pi/180)\cos(\pi d/180)$입니다. 라디안이라는 가정은 미분 공식의 일부입니다.

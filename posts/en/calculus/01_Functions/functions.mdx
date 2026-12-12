@@ -1,0 +1,82 @@
+---
+title: 'Functions and Their Representations'
+date: 2026-12-11
+category: '01. Functions'
+order: 3
+---
+
+# The mathematical meaning of a mapping
+
+A temperature sensor records temperature as a function of time, and the radius of a circle determines its area. A function represents a relationship in which an input determines exactly one output. What matters is not merely that outputs may change, but that the output is unique once the input is fixed.
+
+<Callout title="Definition of a function" type="default">
+
+For sets $A,B$, a function $f:A\to B$ assigns to each $x\in A$ a unique element $f(x)\in B$. The set $A$ is the domain, and $B$ is the codomain.
+
+</Callout>
+
+In $y=f(x)$, the variable $x$ is independent and $y$ is dependent. The symbol $f$ denotes the mapping itself, while $f(x)$ denotes its output for a particular input. Two distinct inputs may have the same output. However, a correspondence that assigns two outputs to one input, or leaves an input in the declared domain without an output, is not a function.
+
+A function can be represented by a set of ordered pairs. The set $G_f=\{(x,f(x)):x\in A\}$ is its graph. We adopt the convention that the codomain is part of the function data, so two functions with identical graphs but different specified codomains may have different properties such as surjectivity.
+
+## Distinguishing functions from relations
+
+A relation is generally a subset of $A\times B$. For example, $x^2+y^2=1$ is a relation between real numbers. At $x=0$, both $y=1$ and $y=-1$ are possible, so the entire circle is not the graph of a real-valued function of $x$. Its upper semicircle, however, is the graph of the function $f(x)=\sqrt{1-x^2}$ on $-1\le x\le1$.
+
+<img src="/images/calculus/01_Functions/vertical-line-test.svg" alt="A vertical line meeting a circle twice and an upper semicircle once" width={800} height={480} />
+
+The vertical line test checks uniqueness geometrically. If every vertical line meets a proposed graph at most once, the graph represents a function on some domain. If the domain has already been specified, every vertical line corresponding to an input in that domain must meet the graph exactly once.
+
+# Ways to represent functions
+
+## Formulas, tables, graphs, and words
+
+Suppose production costs, excluding the cost of raw materials, consist of a fixed cost of 12000 won plus 3000 won per item. If production quantity $n$ is a nonnegative integer, then
+
+$$
+C(n)=12000+3000n
+$$
+
+The function can also be represented in a table:
+
+| $n$ | $C(n)$ (won) |
+|---:|---:|
+| 0 | 12000 |
+| 1 | 15000 |
+| 3 | 21000 |
+
+The graph consists of the corresponding ordered pairs in the coordinate plane. Since production quantity is an integer, connecting these points with a continuous line introduces a continuous model rather than depicting the original function alone. A finite table shows only finitely many inputs and generally does not uniquely determine an entire function.
+
+## Piecewise definitions and function equality
+
+Different rules may apply on different intervals. For example,
+
+$$
+f(x)=\begin{cases}
+x^2&x\le1,\\
+2x-1&x>1
+\end{cases}
+$$
+
+is defined at every real input. We evaluate $f(1)=1$ using the first rule, and $f(2)=3$ using the second. If the specified intervals overlap or leave gaps, uniqueness of outputs and existence at all declared inputs must be checked separately.
+
+Algebraically equivalent expressions do not necessarily define identical functions. The formulas $g(x)=(x^2-1)/(x-1)$ and $h(x)=x+1$ agree when $x\ne1$, but with their natural real domains, $g$ is undefined at 1 while $h$ is defined there. We may extend the domain of $g$ to obtain $h$, but the original function and its extension must be distinguished.
+
+# Operations and changes in functions
+
+When real-valued functions $f,g$ are defined at the same input, define their pointwise sum and product by
+
+$$
+(f+g)(x)=f(x)+g(x),\qquad
+(fg)(x)=f(x)g(x).
+$$
+
+Their domain is the intersection of the domains of $f$ and $g$. The quotient $f/g$ additionally excludes points where $g(x)=0$. For example, if $f(x)=x^2$ and $g(x)=x-1$, then $(f/g)(2)=4$, but the quotient is undefined at 1.
+
+Calculus is especially concerned with how outputs change when inputs change. For $f(x)=x^2$, the average rate of change from 1 to 3 is
+
+$$
+\frac{f(3)-f(1)}{3-1}=\frac{9-1}{2}=4.
+$$
+
+Shrinking the input interval leads to the study of rates of change at individual points. The domain and the structure of neighborhoods are important in this process, so the next section studies domains and ranges in greater detail.

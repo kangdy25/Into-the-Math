@@ -1,0 +1,89 @@
+---
+title: "Conversion Between Polar and Cartesian Coordinates"
+date: 2026-12-12
+category: '10. Parametric_and_Polar'
+order: 5
+---
+
+# The coordinate map and its inverse
+
+Conversion from polar to Cartesian coordinates is defined for all real $r,\theta$. In the reverse direction, one must choose a sign convention for the radius and a range for the angle. Ordinarily we choose positive radius away from the origin.
+
+$$
+\begin{aligned}
+x&=r\cos\theta,\quad y=r\sin\theta,\\
+r&=\sqrt{x^2+y^2},\\
+\cos\theta&=x/r,\quad \sin\theta=y/r\quad(r>0).
+\end{aligned}
+$$
+
+Using both trigonometric values determines the angle up to integer multiples of $2\pi$. When $x\ne0$, $\tan\theta=y/x$ also holds. But tangent has period $\pi$, so that equation alone cannot determine the quadrant.
+
+# Quadrant-aware inverse tangent
+
+The principal arctangent has range $(-\pi/2,\pi/2)$. Under the convention $-\pi<\theta\le\pi$, define the two-argument arctangent of a nonzero point as follows.
+
+$$
+\operatorname{atan2}(y,x)=
+\begin{cases}
+\arctan(y/x),&x>0,\\
+\arctan(y/x)+\pi,&x<0,\ y\ge0,\\
+\arctan(y/x)-\pi,&x<0,\ y<0,\\
+\pi/2,&x=0,\ y>0,\\
+-\pi/2,&x=0,\ y<0.
+\end{cases}
+$$
+
+These branches recover the correct unit-circle direction in each quadrant. To express an angle in $[0,2\pi)$, add $2\pi$ to a negative result. At the origin no angle is determined, so the mathematical inverse does not define one. A programming language may return a conventional value there without changing this geometric fact.
+
+For example, at $(-3,-3)$ we have $r=3\sqrt2$ and $\arctan(y/x)=\pi/4$. But the point lies in quadrant III, so its principal angle is $-3\pi/4$ and its positive standard angle is $5\pi/4$. The point $(3,3)$ has the same tangent value but principal angle $\pi/4$.
+
+<img src="/images/calculus/10_Parametric_and_Polar/quadrants.svg" alt="Two points in quadrants I and III with the same tangent value" width={800} height={480} />
+
+# Transforming equations without changing the trace
+
+When transforming a curve equation, check that the solution set is preserved, not merely that the algebra looks simpler. In particular, division by $r$ is invalid at $r=0$.
+
+## Transforming a circle
+
+The Cartesian equation $x^2+y^2=4x$ is a circle centered at $(2,0)$ with radius 2. Substitution gives
+
+$$
+r^2=4r\cos\theta,\qquad r(r-4\cos\theta)=0.
+$$
+
+Every nonzero point satisfies $r=4\cos\theta$. The origin is also attained by the simpler equation at $\theta=\pi/2$, so the two equations have the same planar trace. They do not, however, have identical sets of polar ordered pairs at $r=0$. With positive radius only, $-\pi/2<\theta<\pi/2$ describes the nonzero points and the endpoints correspond to the origin.
+
+## Transforming a line
+
+The line $2x+y=3$ has polar equation
+
+$$
+r=\frac3{2\cos\theta+\sin\theta},\qquad 2\cos\theta+\sin\theta\ne0.
+$$
+
+A direction with zero denominator lies on a line parallel to the given line and has no intersection with it. Allowing signed $r$ also represents points on the line using directions with negative denominator.
+
+# Example: conic sections with a focus at the pole
+
+Consider a conic with eccentricity $e>0$, directrix $x=d$ ($d>0$), and focus $O$. First consider the portion on the side $x<d$, which contains the region between focus and directrix. By the defining ratio of distance to the focus and distance to the directrix, $r=e(d-x)$ using positive radius.
+
+$$
+r=e(d-r\cos\theta),\qquad r=\frac{ed}{1+e\cos\theta}.
+$$
+
+For $0<e<1$ the denominator is always positive and the result is a closed ellipse. For $e=1$ the denominator vanishes at $\theta=\pi$ and the result is a parabola. For $e>1$ only the angles with positive denominator describe the branch under consideration; to include the other branch, return to the original distance condition $\sqrt{x^2+y^2}=e|d-x|$.
+
+For instance, $e=1,d=2$ gives $r=2/(1+\cos\theta)$. Squaring $r+x=2$ and simplifying yields
+
+$$
+x^2+y^2=(2-x)^2,\qquad y^2=4-4x.
+$$
+
+On this parabola, $x=1-y^2/4\le1$, so $2-x>0$ holds automatically and squaring introduces no extraneous solutions. The vertex is $(1,0)$, the focus $(0,0)$, and the directrix $x=2$.
+
+<img src="/images/calculus/10_Parametric_and_Polar/focus-directrix.svg" alt="A point on the parabola equidistant from focus and directrix" width={800} height={480} />
+
+# Local limitations of conversion
+
+Near the origin a large angular change may cause very little Cartesian displacement when the radius is small. Also, the principal-angle inverse jumps from $\pi$ toward $-\pi$ across the negative $x$-axis. This does not mean the point moves discontinuously; it is a consequence of the angular branch convention. Examine the origin and branch boundary separately when differentiating angles or changing coordinates.

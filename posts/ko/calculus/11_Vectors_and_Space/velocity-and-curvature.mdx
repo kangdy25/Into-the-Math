@@ -1,0 +1,98 @@
+---
+title: "속도 가속도 곡률"
+date: 2026-12-12
+category: '11. Vectors_and_Space'
+order: 10
+---
+
+# 운동을 기술하는 세 가지 양
+
+시간 $t$에 따른 위치벡터 $\mathbf r(t)$가 두 번 미분 가능하다고 하겠습니다. 속도(velocity)는 위치의 변화율, 가속도(acceleration)는 속도의 변화율이며 속력(speed)은 속도 벡터의 크기입니다. 위치가 미터, 시간이 초라면 속도는 m/s, 가속도는 m/s²의 단위를 갖습니다.
+
+$$
+\mathbf v=\mathbf r',\qquad \mathbf a=\mathbf r'',\qquad v=\|\mathbf v\|.
+$$
+
+구간 $[a,b]$에서 위치가 연속적으로 미분 가능하면 변위는 $\int_a^b\mathbf v(t)\,dt$이고 이동거리는 $\int_a^b v(t)\,dt$입니다. 이동거리가 변위의 크기 이상임은 앞 단원의 적분 부등식에서 따릅니다. Chapter 10의 다각선 길이 상한 증명은 성분이 세 개여도 그대로 적용됩니다. 연속적인 속도 벡터의 균등연속성과 삼각부등식을 사용하기 때문입니다.
+
+# 호의 길이와 단위 접선
+
+이제 열린 구간에서 $\mathbf r$가 $C^2$(이계도함수가 연속)이고 $\mathbf r'(t)\ne\mathbf0$인 정칙(regular) 곡선을 가정합니다. 기준 매개변수 $t_0$에서부터의 부호 있는 호의 길이 매개변수와 단위 접선(unit tangent)을 정의합니다. $s$는 $t$에 따라 엄밀히 증가합니다.
+
+$$
+\begin{aligned}
+s(t)&=\int_{t_0}^{t}\|\mathbf r'(u)\|\,du,\qquad s'(t)=v(t)>0,\\
+\mathbf T(t)&=\frac{\mathbf r'(t)}{v(t)}.
+\end{aligned}
+$$
+
+기본정리와 역함수 미분법으로 $ds/dt=v$, $dt/ds=1/v$가 성립합니다. 호의 길이로 매개화하면 위치의 도함수가 단위벡터가 됩니다. 단위 접선은 움직이는 방향만 나타내고 속력의 크기는 제거합니다.
+
+# 곡률의 정의와 계산 공식
+
+곡률(curvature)은 이동거리 한 단위당 단위 접선 방향이 얼마나 빠르게 변하는지 측정하는 음이 아닌 값입니다. 접선 방향을 시간에 대해 미분한 크기와 혼동해서는 안 됩니다. 빠르게 이동한다고 같은 자취의 기하학적 곡률이 증가하는 것은 아닙니다.
+
+$$
+\kappa=\left\|\frac{d\mathbf T}{ds}\right\|
+=\frac{\|\mathbf T'(t)\|}{v(t)}.
+$$
+
+$\mathbf T\cdot\mathbf T=1$을 미분하면 $\mathbf T\cdot\mathbf T'=0$입니다. 또한 $\mathbf r'=v\mathbf T$를 미분하면 $\mathbf r''=v'\mathbf T+v\mathbf T'$입니다. 두 벡터를 외적하여 다음과 같이 정리합니다.
+
+$$
+\begin{aligned}
+\mathbf r'\times\mathbf r''&=v^2\mathbf T\times\mathbf T',\\
+\|\mathbf r'\times\mathbf r''\|&=v^2\|\mathbf T'\|,\\
+\kappa&=\frac{\|\mathbf r'\times\mathbf r''\|}{\|\mathbf r'\|^3}.
+\end{aligned}
+$$
+
+평면 그래프 $\mathbf r(x)=\langle x,f(x),0\rangle$에서는 외적의 마지막 성분이 $f''(x)$이며 속력에 해당하는 노름은 $\sqrt{1+f'(x)^2}$입니다. 따라서 다음 공식이 나옵니다.
+
+$$
+\kappa(x)=\frac{|f''(x)|}{(1+f'(x)^2)^{3/2}}.
+$$
+
+곡률의 단위는 길이의 역수입니다. 매끄러운 재매개화 $t=\phi(u)$에서 $\phi'\ne0$이면 새 도함수는 $\phi'\mathbf r'$, 이계도함수는 $(\phi')^2\mathbf r''+\phi''\mathbf r'$입니다. 외적 분자와 노름의 세제곱 분모에 모두 $|\phi'|^3$이 곱해져 소거되므로 곡률은 보존됩니다. 매개변수 방향의 반전도 곡률의 크기를 바꾸지 않습니다.
+
+# 접선 가속도와 법선 가속도
+
+곡률이 양수인 점에서는 주법선(principal normal) $\mathbf N=\mathbf T'/\|\mathbf T'\|$과 종법선(binormal) $\mathbf B=\mathbf T\times\mathbf N$을 정의합니다. 이 세 벡터는 서로 직교하는 단위벡터입니다. 이때 가속도를 접선 방향과 법선 방향으로 분해할 수 있습니다.
+
+$$
+\begin{aligned}
+\mathbf a&=a_T\mathbf T+a_N\mathbf N,\\
+a_T&=v'=\frac{\mathbf v\cdot\mathbf a}{v},\\
+a_N&=\kappa v^2=\frac{\|\mathbf v\times\mathbf a\|}{v}.
+\end{aligned}
+$$
+
+접선 성분 $a_T$는 속력이 증가하는지 감소하는지를 나타내는 부호 있는 값이며 법선 성분 $a_N$은 방향 변화의 크기를 나타내는 음이 아닌 값입니다. $\kappa=0$이면 정칙 곡선이라도 주법선은 이 정의로 정할 수 없지만 법선 가속도 벡터는 영벡터입니다. 속력이 0인 점에서는 위 공식들을 그대로 적용할 수 없으며 다른 정칙 매개화가 가능한지 또는 특이점인지 별도로 조사해야 합니다.
+
+# 예제: 원과 나선
+
+반지름 $R>0$, 각속도 $\omega\ne0$인 원운동 $\mathbf r(t)=\langle R\cos(\omega t),R\sin(\omega t),0\rangle$에서 속력은 $R|\omega|$이고 가속도는 중심을 향합니다.
+
+$$
+\mathbf a=-\omega^2\mathbf r,\qquad a_T=0,\qquad a_N=R\omega^2,\qquad \kappa=1/R.
+$$
+
+반지름이 작은 원일수록 곡률이 큽니다. $\kappa>0$인 점의 곡률반경(radius of curvature)은 $1/\kappa$이며 접선과 주법선이 만드는 평면에 놓인 접촉원의 반지름입니다. 일반 곡선은 그 점 근방에서 접촉원으로 이차까지 근사할 수 있습니다. 예를 들어 호의 길이 매개화에서 $\mathbf r_{ss}=\kappa\mathbf N$이고 접촉원도 동일한 위치, 일계도함수, 이계도함수를 갖기 때문입니다.
+
+<img src="/images/calculus/11_Vectors_and_Space/circle-curvature.svg" alt="반지름 2인 원과 곡률 1/2, 접선 및 중심 방향의 가속도" width={800} height={480} />
+
+공간 나선 $\mathbf r(t)=\langle2\cos t,2\sin t,t\rangle$의 경우는 다음과 같습니다.
+
+$$
+\begin{aligned}
+\mathbf v&=\langle-2\sin t,2\cos t,1\rangle,\\
+\mathbf a&=\langle-2\cos t,-2\sin t,0\rangle,\\
+\mathbf v\times\mathbf a&=\langle2\sin t,-2\cos t,4\rangle,\\
+v&=\sqrt5,\qquad \kappa=\frac{2\sqrt5}{5\sqrt5}=\frac25,\\
+a_T&=0,\qquad a_N=2.
+\end{aligned}
+$$
+
+<img src="/images/calculus/11_Vectors_and_Space/helix-frame.svg" alt="나선의 t=π/2에서 단위 접선, 주법선, 종법선" width={800} height={480} />
+
+같은 반지름 2인 평면 원의 곡률 $1/2$보다 나선의 곡률 $2/5$가 작습니다. 위쪽으로 이동하는 성분이 있으므로 같은 방향각 변화에 대해 더 긴 공간 거리를 이동하기 때문입니다. 이처럼 곡률은 곡선의 굽음을 정량화하며, 다음 장부터는 여러 독립변수 방향의 변화와 곡면의 접평면을 조사합니다.

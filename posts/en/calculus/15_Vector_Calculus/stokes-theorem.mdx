@@ -1,0 +1,76 @@
+---
+title: "Stokes' Theorem"
+date: 2026-12-12
+category: '15. Vector_Calculus'
+order: 9
+---
+
+# Curl over a surface and circulation around its boundary
+
+Green's theorem relates boundary circulation to interior curl in the plane. Stokes' theorem extends the plane to an oriented surface in space. Assume $S$ is a compact, piecewise smooth oriented surface with piecewise smooth boundary $\partial S$. The field $\mathbf F$ is $C^1$ on an open neighborhood of $S$. The chosen unit normal $\mathbf n$ induces the boundary orientation.
+
+With the right thumb pointing along the normal, the curled fingers indicate positive boundary direction (interpreted in the local tangent plane). The boundary unit tangent $\mathbf T$ and the outward unit conormal $\boldsymbol\nu$ lying in the tangent plane satisfy $\boldsymbol\nu\times\mathbf T=\mathbf n$. Reversing the normal requires reversing the boundary direction as well.
+
+<Callout title="Stokes' theorem" type="important">
+
+The flux of curl across a surface equals the vector line integral along its positively oriented boundary.
+
+</Callout>
+
+
+$$
+\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,dS=\oint_{\partial S}\mathbf F\cdot d\mathbf r.
+$$
+
+
+<img src="/images/calculus/15_Vector_Calculus/stokes-orientation.svg" alt="Upward-oriented surface and its induced boundary circulation" width={800} height={480} />
+
+# Proof: applying Green's theorem in the parameter domain
+
+First suppose $S$ has a one-to-one regular $C^2$ parameterization $\mathbf r(u,v)$ on a planar domain $D$. Choose the normal along $\mathbf r_u\times\mathbf r_v$. Positive boundary orientation of the parameter domain maps to positive orientation on the surface. Define two scalar functions.
+
+
+$$
+A(u,v)=\mathbf F(\mathbf r(u,v))\cdot\mathbf r_u,\qquad B(u,v)=\mathbf F(\mathbf r(u,v))\cdot\mathbf r_v.
+$$
+
+
+On the boundary, $d\mathbf r=\mathbf r_u du+\mathbf r_v dv$, so Green's theorem applies.
+
+
+$$
+\oint_{\partial S}\mathbf F\cdot d\mathbf r=\oint_{\partial D}(A\,du+B\,dv)=\iint_D(B_u-A_v)\,du\,dv.
+$$
+
+
+The product and chain rules produce terms $\mathbf F\cdot\mathbf r_{vu}$ and $\mathbf F\cdot\mathbf r_{uv}$ that cancel. The remaining terms are as follows, where $D\mathbf F$ denotes the field's Jacobian matrix.
+
+
+$$
+\begin{aligned}B_u-A_v&=\mathbf r_v\cdot D\mathbf F\,\mathbf r_u-\mathbf r_u\cdot D\mathbf F\,\mathbf r_v\\&=(\nabla\times\mathbf F)\cdot(\mathbf r_u\times\mathbf r_v).\end{aligned}
+$$
+
+
+The last equality uses the component identity from the circulation-density derivation in the curl section, now for general vectors. Substituting into the definition of surface flux proves the theorem. If the surface decomposes into finitely many such patches, orient them consistently and add. The two induced directions along a shared edge oppose each other, so integrals cancel. This proof covers surfaces decomposable into finitely many regular parameterized patches. A full theorem for general piecewise smooth surfaces requires suitable patch decompositions and treatment of singularities by limits.
+
+# Example: why a disk can replace a paraboloid
+
+For $\mathbf F=(-y,x,z)$, curl is $(0,0,2)$. Let $S$ be the upward-oriented paraboloid $z=1-x^2-y^2$, $x^2+y^2\le1$. Its boundary is the unit circle at $z=0$. The vector area element is $(2x,2y,1)dxdy$, giving
+
+
+$$
+\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,dS=\iint_{x^2+y^2\le1}2\,dA=2\pi.
+$$
+
+
+The counterclockwise boundary parameterization is $\mathbf r(t)=(\cos t,\sin t,0)$. The dot product of field and velocity is 1, so the line integral is also $2\pi$. The upward disk with the same boundary has curl flux $2\pi$ as well. Both surfaces lie in the field's domain and induce the same boundary orientation, so Stokes' theorem equates their values. Flux of an arbitrary vector field can depend on the surface; here it is the flux of curl that is interchangeable.
+
+<img src="/images/calculus/15_Vector_Calculus/stokes-surfaces.svg" alt="Upward-oriented paraboloid and disk with the same boundary" width={800} height={480} />
+
+# Checking orientation on an inclined plane
+
+For $\mathbf F=(0,0,y)$ the curl is $(1,0,0)$. Parameterize the first-octant triangle of $x+y+z=1$ by $\mathbf r(u,v)=(1-u-v,u,v)$ with $u,v\ge0$, $u+v\le1$. The cross product is $(1,1,1)$ and the positive boundary is $(1,0,0)\to(0,1,0)\to(0,0,1)\to(1,0,0)$. Curl flux is the parameter triangle's area, $1/2$. The line integral is $\int_C y\,dz$; only the middle edge contributes, with $y=1-t$, $z=t$, giving $\int_0^1(1-t)dt=1/2$.
+
+# Hypotheses and relationships between theorems
+
+The circulation form of Green's theorem is Stokes' theorem for a plane with normal $(0,0,1)$. A closed oriented surface has no boundary, so the flux of curl of a $C^1$ field through it is zero. But if the field is undefined at even one point on the surface, the hypotheses fail. For instance, the angle field defined off the $z$ axis cannot be used with Stokes' theorem on a planar disk bounded by a circle around that axis. The divergence theorem in the next section relates flux through a closed surface itself to divergence in the enclosed solid.

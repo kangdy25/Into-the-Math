@@ -1,0 +1,57 @@
+---
+title: "Double Integrals over General Regions"
+date: 2026-12-12
+category: '14. Multiple_Integrals'
+order: 3
+---
+
+
+# Beyond rectangular domains
+
+A plate or lake bounded by curves cannot be treated directly as a rectangle. Enclose the bounded region $D$ in a rectangle $R$ and extend $f$ by zero outside $D$ to obtain $\tilde f$. When this extension is Riemann integrable, define the integral over the general region by
+
+
+
+$$
+\iint_D f\,dA:=\iint_R\tilde f\,dA,\qquad A(D)=\iint_D 1\,dA.
+$$
+
+Choosing a larger rectangle changes nothing because the added integral is zero. A boundary has Jordan content zero when it can be covered by finitely many rectangles of arbitrarily small total area. If a closed bounded region has such a boundary and $f$ is continuous on the region, its extension is integrable. The upper-minus-lower sum on cells near the boundary is controlled by the total oscillation times the area of a boundary cover; other cells are controlled by uniform continuity or by being identically zero. The graph of a continuous function on a compact interval has zero content: uniform continuity lets us cover it by narrow rectangles with uniformly small height oscillations. Finite unions of such graphs and segments satisfy the condition.
+
+# Vertically and horizontally simple regions
+
+For continuous $g_1,g_2$ on $[a,b]$ with $g_1\le g_2$, a vertically simple (Type I) region and its integral take the following form. A horizontally simple (Type II) region is defined analogously using $h_1,h_2$.
+
+
+
+$$
+\begin{aligned}D_I&=\{(x,y):a\le x\le b,\ g_1(x)\le y\le g_2(x)\},\\\iint_{D_I}f\,dA&=\int_a^b\int_{g_1(x)}^{g_2(x)}f(x,y)\,dy\,dx,\\D_{II}&=\{(x,y):c\le y\le d,\ h_1(y)\le x\le h_2(y)\},\\\iint_{D_{II}}f\,dA&=\int_c^d\int_{h_1(y)}^{h_2(y)}f(x,y)\,dx\,dy.\end{aligned}
+$$
+
+This follows from the extended Riemann Fubini theorem in Section 2 applied to the zero extension. Each inner section consists of a continuous restriction with at most two boundary jumps, so it is integrable. Outer bounds describe a projection interval; inner bounds describe entry and exit at the fixed outer coordinate. If a vertical line meets the region in two separated intervals, a single pair of bounds cannot describe the whole region. Split it into simple regions and add their integrals.
+
+<img src="/images/calculus/14_Multiple_Integrals/parabolic-region.svg" alt="Vertical and horizontal slices between a parabola and a line" width={800} height={480} />
+
+# Example: integrating the same region in two orders
+
+Integrate $f(x,y)=x+y$ over the bounded region $D$ between $y=x^2$ and $y=x$. Intersections are $(0,0),(1,1)$. Vertical slices satisfy $x^2\le y\le x$, while horizontal slices satisfy $y\le x\le\sqrt y$. Each representation covers the same region exactly once.
+
+
+
+$$
+\begin{aligned}\int_0^1\int_{x^2}^{x}(x+y)\,dy\,dx&=\int_0^1(\tfrac32x^2-x^3-\tfrac12x^4)\,dx=\tfrac3{20},\\\int_0^1\int_y^{\sqrt y}(x+y)\,dx\,dy&=\int_0^1(\tfrac12y+y^{3/2}-\tfrac32y^2)\,dy=\tfrac3{20}.\end{aligned}
+$$
+
+Integrating 1 instead gives area $1/6$ and mean $(3/20)/(1/6)=9/10$. The mean depends on the domain geometry. A variable outer coordinate in an inner limit is treated as fixed because we first work on a single section.
+
+# Example: reversing order avoids an antiderivative problem
+
+The following integral involves $e^{y^2}$, which has no elementary antiderivative in $y$, but reversing the order makes it tractable. The domain is the triangle $0\le x\le y\le1$.
+
+
+
+$$
+\int_0^1\int_x^1 e^{y^2}\,dy\,dx=\int_0^1\int_0^y e^{y^2}\,dx\,dy=\int_0^1 ye^{y^2}\,dy=\frac{e-1}{2}.
+$$
+
+The general procedure is to draw the inequalities, find the new outer projection, and determine the start and end of each new slice. Merely swapping $dx$ and $dy$ changes the domain. Continuity and decomposition into finitely many simple regions justify the reversal. For disks and other regions with square-root Cartesian bounds, polar coordinates in the next section can be more efficient.

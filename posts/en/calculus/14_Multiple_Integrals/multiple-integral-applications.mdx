@@ -1,0 +1,97 @@
+---
+title: "Applications of Multiple Integrals"
+date: 2026-12-12
+category: '14. Multiple_Integrals'
+order: 10
+---
+
+
+# A general form for totals and spatial averages
+
+Multiple integration obtains a total by multiplying a local physical quantity by a small spatial element. Use $dA$ on a plane region $D$ and $dV$ in a solid $E$. The average of an integrable scalar field $f$ is its total integral divided by the size of the region, assumed positive and finite.
+
+
+
+$$
+\bar f_D=\frac{1}{A(D)}\iint_D f\,dA,\qquad \bar f_E=\frac{1}{V(E)}\iiint_E f\,dV.
+$$
+
+A continuous function on a compact region has its average between its minimum and maximum. If the region is connected, the intermediate value property ensures a point actually attains that average. A weighted average uses a nonnegative density with positive total mass. For a temperature distribution, a uniform volume average and a mass-weighted average can differ when density is nonuniform.
+
+# Mass and center of mass
+
+For a planar plate with density $\sigma(x,y)$ kg/m², a small patch has approximate mass $\sigma\Delta A$. The total mass and first moments about the coordinate axes are limits of such sums. The center of mass is the point that preserves the first moments of the entire distribution.
+
+
+
+$$
+\begin{aligned}M&=\iint_D\sigma\,dA,\\M_y&=\iint_D x\sigma\,dA,&M_x&=\iint_D y\sigma\,dA,\\\bar x&=M_y/M,&\bar y&=M_x/M.\end{aligned}
+$$
+
+For a solid with density $\rho(x,y,z)$ kg/m³, the same principle can be written in vector form.
+
+
+
+$$
+M=\iiint_E\rho\,dV,\qquad \bar{\mathbf r}=\frac1M\iiint_E(x,y,z)\rho\,dV.
+$$
+
+First moments have units kg·m; division by mass gives meters. If the density and region are invariant under reflection of one coordinate, the corresponding first moment vanishes. With constant density the center of mass is the centroid. It lies in the convex hull of the body, but need not lie inside the material itself: a uniform annular plate has its center of mass at the origin in the hole.
+
+# Example: triangular plate with increasing density
+
+Use meters for coordinates and take the plate $D=\{(x,y):0\le x\le1,\ 0\le y\le1-x\}$ with density $\sigma=2x$ kg/m² (the coefficient 2 is numerical in kg/m³). Density increases to the right. Its mass and two moments are
+
+
+
+$$
+\begin{aligned}M&=\int_0^1 2x(1-x)\,dx=\frac13,\\M_y&=\int_0^1 2x^2(1-x)\,dx=\frac16,\\M_x&=\int_0^1 x(1-x)^2\,dx=\frac1{12},\\(\bar x,\bar y)&=(1/2,1/4).\end{aligned}
+$$
+
+<img src="/images/calculus/14_Multiple_Integrals/density-centroid.svg" alt="Uniform centroid and nonuniform center of mass of a triangular plate" width={800} height={480} />
+
+Compared with the uniform centroid $(1/3,1/3)$, the center moves right and downward. The right side becomes heavier, but that part of the triangle is narrower vertically, decreasing the average height as well. In the stated numerical unit system the units are respectively kg, kg·m, and m.
+
+# Moment of inertia and rotational energy
+
+A mass element $dm$ at distance $s$ from an axis has speed $s|\omega|$ at angular velocity $\omega$. Summing its kinetic energy $dK=\tfrac12s^2\omega^2dm$ gives $K=\tfrac12I\omega^2$, where $I=\int s^2\,dm$ is the mass moment of inertia. For a plate and a solid about the $z$-axis, respectively,
+
+
+
+$$
+I_z=\iint_D(x^2+y^2)\sigma\,dA,\qquad I_z=\iiint_E(x^2+y^2)\rho\,dV.
+$$
+
+The units are kg·m². For a plate in the $xy$-plane, $I_x=\iint_D y^2\sigma\,dA$ and $I_y=\iint_D x^2\sigma\,dA$, so the perpendicular-axis theorem gives $I_z=I_x+I_y$. A general solid has a $z^2$ term in $I_x$ as well, and this theorem does not apply. Also, an axis through the center of mass and a parallel axis at perpendicular distance $d$ satisfy $I=I_{\rm cm}+Md^2$. To prove it, expand $\|\mathbf p-\mathbf d\|^2$, where $\mathbf p$ is the perpendicular position vector relative to the center-of-mass axis. The cross term integrates to zero since $\int\mathbf p\,dm=0$.
+
+# Example: moment of inertia of a uniform ball
+
+For a ball of radius $R$ and mass $M$, the constant volume density is $\rho_m=3M/(4\pi R^3)$. In spherical coordinates, squared distance to the $z$-axis is $\rho^2\sin^2\phi$. Distinguishing density from radial distance gives
+
+
+
+$$
+\begin{aligned}I_z&=\rho_m\int_0^{2\pi}\int_0^\pi\int_0^R\rho^4\sin^3\phi\,d\rho\,d\phi\,d\theta\\&=\rho_m(2\pi)\frac43\frac{R^5}5=\frac25MR^2.\end{aligned}
+$$
+
+The angular integral equals $4/3$ by writing $\sin^3\phi=\sin\phi(1-\cos^2\phi)$ and substituting $u=\cos\phi$. If the same mass is distributed only on a thin spherical shell of radius $R$, its moment of inertia differs because the mass distribution differs. Rotation depends not just on total mass but also on how far mass lies from the axis.
+
+# Probability density and the Gaussian integral
+
+A joint probability density $p(x,y)$ is nonnegative and integrates to 1 over the plane. The probability of a region $D$ is $\iint_Dp\,dA$, and expectations use the same weighted-average principle as centers of mass. Infinite domains require improper integrals; for nonnegative functions, Tonelli’s theorem introduced in Section 2 justifies the limiting and iterated integrals. For example, $G=\int_{-\infty}^{\infty}e^{-x^2}\,dx$ is finite because $e^{-x^2}\le e^{-|x|}$ for $|x|\ge1$.
+
+
+
+$$
+\begin{aligned}G^2&=\iint_{\mathbb R^2}e^{-(x^2+y^2)}\,dA\\&=2\pi\int_0^\infty re^{-r^2}\,dr=\pi,\\G&=\sqrt\pi.\end{aligned}
+$$
+
+This computation can also be justified without Tonelli. The disk of radius $L$ lies inside the square $[-L,L]^2$, which in turn lies inside the disk of radius $\sqrt2 L$. Comparison of nonnegative integrals and the limiting disk values show that the square integrals tend to $\pi$. On each finite square, Fubini for continuous functions makes the integral the square of a one-dimensional integral.
+
+
+
+$$
+p(x,y)=\frac1\pi e^{-(x^2+y^2)},\qquad P(x^2+y^2\le a^2)=1-e^{-a^2}\quad(a\ge0).
+$$
+
+This density depends only on radius, so polar coordinates simplify probabilities of disks. Both mean coordinates vanish by symmetry. Distinguishing integration dimension, physical units, domain, the relevant density, and coordinate transformation is the common core of these applications. The next chapter integrates scalar and vector fields distributed along curves and surfaces as well as over regions.

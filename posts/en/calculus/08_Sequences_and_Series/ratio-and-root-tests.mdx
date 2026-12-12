@@ -1,0 +1,88 @@
+---
+title: "Ratio and Root Tests"
+date: 2026-12-12
+category: '08. Sequences_and_Series'
+order: 12
+---
+
+# A systematic geometric comparison
+
+Direct comparison can be inconvenient for terms involving factorials or high powers. Examining the ratio of adjacent magnitudes or the nth root of each magnitude naturally leads to comparison with a geometric series. Both tests can establish absolute convergence, and both are inconclusive at the boundary value 1.
+
+# The ratio test
+
+Suppose $a_n\ne0$ for every sufficiently large $n$, and the following limit exists in the extended real sense.
+
+$$
+L=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|.
+$$
+
+<Callout title="The ratio test" type="default">
+
+If $0\le L<1$, the series converges absolutely. If $L>1$ or $L=+\infty$, it diverges. If $L=1$, the test is inconclusive.
+
+</Callout>
+
+For $L<1$, choose $q$ with $L<q<1$. Eventually, for $n\ge m$, we have $|a_{n+1}|\le q|a_n|$. Repeating the inequality gives
+
+$$
+|a_{m+k}|\le |a_m|q^k\qquad(k\ge0).
+$$
+
+The right side forms a convergent geometric series, so direct comparison proves absolute convergence. If $L>1$, choose $1<q<L$ (or any finite $q>1$ if $L=+\infty$). Eventually the reverse inequality $|a_{n+1}|\ge q|a_n|$ holds, so term magnitudes do not approach zero. The divergence test proves divergence. In fact, the proof needs no exact ratio limit if ratios are eventually bounded above by a fixed $q<1$ or below by a fixed $q>1$.
+
+## Example: factorials
+
+Let $a_n=4^n/n!$, where $n!=1\cdot2\cdots n$ and $0!=1$.
+
+$$
+\left|\frac{a_{n+1}}{a_n}\right|=\frac4{n+1}\longrightarrow0.
+$$
+
+The series converges absolutely. Initial terms may increase as long as the tail eventually decays sufficiently rapidly. For $n\ge7$, the ratio is at most $1/2$. For $N\ge7$, the tail after the first $N$ terms thus obeys
+
+$$
+\sum_{n=N+1}^{\infty}|a_n|\le2|a_{N+1}|=\frac{2\cdot4^{N+1}}{(N+1)!}.
+$$
+
+Conversely, $a_n=n!/4^n$ has ratio $(n+1)/4$ tending to infinity and diverges. For such examples, canceling factorials in the ratio is the key rather than computing the factorial values.
+
+# The root test
+
+The root test compares term magnitudes through their nth roots. Unlike the ratio test, zero terms are allowed. Its general form uses the limit superior. For a nonnegative sequence $c_n$, its limit superior is the extended-real limit of its tail suprema: $\limsup c_n=\lim_{m\to\infty}\sup_{n\ge m}c_n$. When an ordinary limit exists, it equals the limit superior.
+
+$$
+L=\limsup_{n\to\infty}\sqrt[n]{|a_n|}.
+$$
+
+<Callout title="The root test" type="default">
+
+If $L<1$, the series converges absolutely. If $L>1$, it diverges. If $L=1$, the test is inconclusive.
+
+</Callout>
+
+If $L<1$, choose $L<q<1$. For all sufficiently large $n$, we have $\sqrt[n]{|a_n|}\le q$, hence $|a_n|\le q^n$, and geometric comparison gives absolute convergence. If $L>1$, choose $1<q<L$. Infinitely many indices satisfy $\sqrt[n]{|a_n|}>q$; otherwise the tail supremum would eventually be at most $q$, contradicting the definition of limit superior. At these indices $|a_n|>q^n$, so the terms do not tend to zero.
+
+## Example: terms expressed as powers
+
+$$
+a_n=\left(\frac{2n+1}{3n+2}\right)^n,
+\qquad \sqrt[n]{|a_n|}=\frac{2n+1}{3n+2}\longrightarrow\frac23.
+$$
+
+Therefore the series converges absolutely. As another example, let $a_n=2^{-n}$ for even $n$ and $a_n=3^{-n}$ for odd $n$. Adjacent-term ratios tend to zero along one subsequence and to infinity along the other. The ordinary ratio limit does not exist, but the root limit superior is $1/2$, proving convergence.
+
+<img src="/images/calculus/08_Sequences_and_Series/ratio-root.svg" alt="Ratios 4/(n+1) for 4^n/n! and nth-root values 1/2 and 1/3 for alternating subsequences" width={800} height={480} />
+
+# The boundary value 1 and test selection
+
+For a p-series, both ratio and root expressions have limit 1 for every fixed real $p$:
+
+$$
+\lim_{n\to\infty}\left(\frac n{n+1}\right)^p=1,
+\qquad\lim_{n\to\infty}n^{-p/n}=1.
+$$
+
+For the second limit, take logarithms and observe that $-p(\ln n)/n\to0$. The case $p=1$ diverges and $p=2$ converges, demonstrating that neither test can decide at the boundary value 1. Because absolute values are used, both limits are also 1 in conditionally convergent examples such as the alternating harmonic series.
+
+Choose a convergence test suited to the form of the terms. If terms do not approach zero, use the divergence test; for rational expressions, consider comparison; for decreasing positive logarithmic terms, the integral test; for regular alternating signs, the alternating series test. Factorials favor the ratio test, and powers with the index in the exponent favor the root test. Establishing convergence is distinct from evaluating a sum or guaranteeing truncation error. The next chapter applies these tests to variable-dependent power series to determine their radii and intervals of convergence.

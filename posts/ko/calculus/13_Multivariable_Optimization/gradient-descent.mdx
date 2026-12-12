@@ -1,0 +1,104 @@
+---
+title: "경사하강법"
+date: 2026-12-12
+category: '13. Multivariable_Optimization'
+order: 8
+---
+
+# 감소 방향에서 반복식으로
+
+함수값을 비교할 후보를 연립방정식으로 직접 찾기 어려운 경우, 현재 점에서 조금씩 목적함수를 낮추는 반복 방법을 사용합니다. 미분 가능한 $f:\mathbb R^n\to\mathbb R$의 그래디언트는 단위 방향 중 최대 증가율을 주므로 $-\nabla f$는 그래디언트가 영벡터가 아닐 때 감소 방향입니다. Chapter 12의 전미분 정의에 의해 $\nabla f(\mathbf x)\ne0$이면
+
+$$
+f(\mathbf x-\eta\nabla f(\mathbf x))=f(\mathbf x)-\eta\|\nabla f(\mathbf x)\|^2+o(\eta)\quad(\eta\to0^+).
+$$
+
+따라서 충분히 작은 양수 $\eta$에 대해서 실제 값이 감소합니다. 경사하강법(gradient descent)은 이 이동을 반복합니다.
+
+$$
+\mathbf x_{k+1}=\mathbf x_k-\eta_k\nabla f(\mathbf x_k),\qquad k=0,1,2,\ldots.
+$$
+
+$\mathbf x_0$는 초기값이고 $\eta_k>0$는 학습률(learning rate) 또는 보폭(step size)입니다. 실제 이동거리는 $\eta_k\|\nabla f(\mathbf x_k)\|$이므로 학습률 자체가 입력 공간의 거리인 것은 아닙니다. 모든 성분을 동시에 갱신할 때 우변의 그래디언트는 동일한 이전 벡터 $\mathbf x_k$에서 계산해야 합니다. 제약이 없는 실수 공간의 유클리드 노름을 전제로 하며, 제약 문제에 그대로 적용하면 가능집합을 벗어날 수 있습니다.
+
+# 예제: 이차함수에서 학습률을 정확히 분석
+
+$f(x,y)=\tfrac12(x^2+9y^2)$는 유일한 전역 최소점이 원점인 이차함수입니다. 일정한 학습률 $\eta$에서는
+
+$$
+x_k=(1-\eta)^kx_0,\qquad y_k=(1-9\eta)^ky_0.
+$$
+
+모든 초기점에서 원점으로 수렴할 필요충분조건은 두 기하수열의 공비 절댓값이 모두 1보다 작은 것입니다. 따라서
+
+$$
+0<\eta<\frac29.
+$$
+
+예를 들어 $(x_0,y_0)=(2,1)$과 $\eta=0.2$에서 첫 세 번의 반복은 다음과 같습니다.
+
+$$
+(x_1,y_1)=(1.6,-0.8),\quad (x_2,y_2)=(1.28,0.64),\quad (x_3,y_3)=(1.024,-0.512).
+$$
+
+$y$의 부호가 번갈아 바뀌지만 두 성분의 크기가 매번 0.8배로 줄어듭니다. 함수값은 처음 $6.5$이고 매번 $0.64$배가 됩니다. $\eta=2/9$에서는 $y$ 성분의 공비가 $-1$이어서 일반적으로 수렴하지 않으며, $\eta=1/4$에서는 공비가 $-5/4$이므로 $y_0\ne0$일 때 발산합니다. 아주 작은 학습률은 안정적일 수 있지만 수렴이 느립니다.
+
+<img src="/images/calculus/13_Multivariable_Optimization/gradient-paths.svg" alt="타원 등고선에서 학습률에 따른 경사하강 경로 비교" width={800} height={480} />
+
+일반 대칭 양의 정부호 행렬 $H$에 대한 이차함수 $f(\mathbf x)=\tfrac12(\mathbf x-\mathbf x_*)^TH(\mathbf x-\mathbf x_*)$에서는 오차 벡터가 $\mathbf e_{k+1}=(I-\eta H)\mathbf e_k$로 갱신됩니다. 직교 고유벡터 기저에서 각 성분은 $1-\eta\lambda_i$배가 됩니다. 따라서 모든 초기점에서의 수렴조건은 $0<\eta<2/\lambda_{\max}$이고 수렴 속도를 지배하는 최악의 비율은 $\max_i|1-\eta\lambda_i|$입니다. 최솟값과 최댓값 고유값의 비율이 크게 차이 나면 하나의 학습률이 모든 방향에 동시에 적합하기 어렵습니다.
+
+# 감소 보장과 정지점으로의 접근
+
+일반 함수에 대한 충분조건을 유도합니다. $f$가 전 공간에서 $C^1$이고 그래디언트가 상수 $L>0$에 대해 립시츠 연속(Lipschitz continuous)이라 가정합니다. 이 가정은 그래디언트의 변화가 입력 이동에 비례하는 상계로 제어된다는 뜻입니다.
+
+$$
+\|\nabla f(\mathbf y)-\nabla f(\mathbf x)\|\le L\|\mathbf y-\mathbf x\|.
+$$
+
+$C^2$ 함수에서 모든 점의 헤시안 연산자 노름이 $L$ 이하이면 선분을 따라 그래디언트를 적분하여 이 조건을 얻을 수 있습니다. 먼저 $\mathbf s=\mathbf y-\mathbf x$라 놓고 미적분학의 기본정리를 적용합니다.
+
+$$
+\begin{aligned}f(\mathbf y)-f(\mathbf x)-\nabla f(\mathbf x)^T\mathbf s&=\int_0^1[\nabla f(\mathbf x+t\mathbf s)-\nabla f(\mathbf x)]^T\mathbf s\,dt\\&\le\int_0^1 Lt\|\mathbf s\|^2dt=\frac L2\|\mathbf s\|^2.\end{aligned}
+$$
+
+이 부등식을 감소 보조정리(descent lemma)라고 합니다. $\mathbf s=-\eta\nabla f(\mathbf x)$를 대입하면
+
+$$
+f(\mathbf x_{k+1})\le f(\mathbf x_k)-\eta(1-L\eta/2)\|\nabla f(\mathbf x_k)\|^2.
+$$
+
+고정 학습률 $0<\eta<2/L$이면 계수 $c=\eta(1-L\eta/2)>0$입니다. 또한 $f$가 아래로 유계이며 하계가 $b$라 가정하면 반복 부등식을 합해
+
+$$
+c\sum_{k=0}^{N-1}\|\nabla f(\mathbf x_k)\|^2\le f(\mathbf x_0)-f(\mathbf x_N)\le f(\mathbf x_0)-b.
+$$
+
+음이 아닌 항들의 부분합이 유계이므로 급수는 수렴하고 $\|\nabla f(\mathbf x_k)\|\to0$입니다. 또한 처음 $N$개 반복 중 가장 작은 그래디언트 제곱노름은 $(f(\mathbf x_0)-b)/(cN)$ 이하입니다. 이 결론은 점 자체의 수렴이나 전역 최소의 달성을 보장하지 않습니다. 수렴 부분수열이 있다면 연속성으로 그 극한은 정지점입니다.
+
+# 실패 사례와 볼록성의 역할
+
+$f(x,y)=x^2-y^2$에서 원점은 안장점입니다. 원점에서 시작하면 모든 반복이 원점에 머뭅니다. $y_0=0$인 $x$축 위에서도 $0<\eta<1$이면 원점으로 접근합니다. 그러나 $y_0\ne0$이면 $y_k=(1+2\eta)^ky_0$가 되어 원점에서 멀어집니다. 작은 그래디언트는 정지성의 지표이지 최적성의 증거가 아닙니다. 앞의 감소 보조정리에서 사용한 하계 가정도 이 함수에는 성립하지 않습니다.
+
+볼록 집합 $U$에서 함수가 볼록(convex)이라는 것은 임의의 두 점 $\mathbf x,\mathbf y\in U$와 $0\le t\le1$에 대해
+
+$$
+f((1-t)\mathbf x+t\mathbf y)\le(1-t)f(\mathbf x)+tf(\mathbf y).
+$$
+
+라는 뜻입니다. 미분 가능한 경우 위 부등식을 정리한 후 $t\to0^+$로 보내면 $f(\mathbf y)\ge f(\mathbf x)+\nabla f(\mathbf x)^T(\mathbf y-\mathbf x)$를 얻습니다. 따라서 볼록 함수의 정지점은 전역 최소입니다. 그러나 볼록성만으로 정지점의 존재나 임의 학습률의 수렴이 보장되지는 않습니다. 예를 들어 $e^x$는 아래로 유계인 볼록 함수지만 최솟값을 갖지 않습니다. 알고리즘 구현에서 함수값의 변화, 그래디언트 노름, 최대 반복 수를 함께 검사할 수 있으며, 정지 기준은 정확한 최적해의 증명이 아니라 계산 종료를 위한 허용오차입니다. 학습률은 선 탐색(line search) 등으로 조정할 수 있지만 그 구체적인 수렴 정리는 추가 가정을 요구합니다.
+
+# 볼록 목적함수의 함수값 수렴률
+
+볼록이고 그래디언트가 $L$-립시츠인 함수가 실제 최소점 $\mathbf x_*$를 가지며 $0<\eta\le1/L$인 고정 학습률을 사용한다고 가정합니다. $\mathbf g_k=\nabla f(\mathbf x_k)$라 놓으면 볼록성의 일계 부등식과 감소 보조정리를 합하여
+
+$$
+\begin{aligned}f(\mathbf x_{k+1})-f(\mathbf x_*)&\le \mathbf g_k^T(\mathbf x_k-\mathbf x_*)-\frac\eta2\|\mathbf g_k\|^2\\&=\frac{\|\mathbf x_k-\mathbf x_*\|^2-\|\mathbf x_{k+1}-\mathbf x_*\|^2}{2\eta}.\end{aligned}
+$$
+
+마지막 등식은 반복식에 제곱노름을 전개하여 얻습니다. $k=0,\ldots,N-1$에 대해 합하면 우변의 중간 항들이 소거됩니다. 함수값이 감소한다는 사실을 사용하면 각 좌변은 마지막 함수값 차이 이상이므로
+
+$$
+0\le f(\mathbf x_N)-f(\mathbf x_*)\le\frac{\|\mathbf x_0-\mathbf x_*\|^2}{2\eta N}.
+$$
+
+이는 함수값 오차가 $O(1/N)$ 이하임을 의미합니다. 또한 첫 부등식과 최적값의 정의에 의해 모든 최소점에 대한 거리는 증가하지 않습니다. 따라서 반복점은 유계이고 수렴 부분수열을 가지며, 연속성과 위 함수값 수렴으로 그 극한 $\bar{\mathbf x}$는 최소점입니다. 다시 최소점 $\bar{\mathbf x}$에 대한 거리의 비증가성을 적용하면 수렴 부분수열의 거리가 0으로 향하므로 전체 반복도 그 점으로 수렴합니다. 이 결론에는 유한차원, 볼록성, 최소점 존재, 전역 립시츠 조건 및 명시한 학습률이 모두 사용되었습니다. 비볼록 함수의 정지성 결론과 혼동해서는 안 됩니다.

@@ -1,0 +1,85 @@
+---
+title: "극좌표에서의 미분과 적분"
+date: 2026-12-12
+category: '10. Parametric_and_Polar'
+order: 7
+---
+
+# 각도 변화와 좌표의 변화율
+
+극좌표 곡선 $r=f(\theta)$에서는 $r$과 방향이 동시에 변합니다. $r'$만으로는 평면에서의 이동이나 접선 기울기를 판단할 수 없습니다. $f$가 미분 가능하다고 가정하고 $r'=dr/d\theta$라 쓰면, 곱의 미분법으로
+
+$$
+\begin{aligned}
+x'&=r'\cos\theta-r\sin\theta,\\
+y'&=r'\sin\theta+r\cos\theta.
+\end{aligned}
+$$
+
+여기서 프라임은 $x$가 아니라 $\theta$에 관한 미분입니다. 단위 방향 $e_r=(\cos\theta,\sin\theta)$와 그에 수직인 $e_\theta=(-\sin\theta,\cos\theta)$를 정의하면 위 식은 다음처럼 간결하게 표현됩니다.
+
+$$
+P'=r'e_r+re_\theta,\qquad \|P'\|^2=(r')^2+r^2.
+$$
+
+반지름 변화와 각도에 따른 회전 성분이 직교하므로 두 성분의 제곱을 더합니다. $r=0$이면서 $r'=0$일 때만 속력에 해당하는 $\|P'\|$가 0입니다. 실제 시간 $t$에 따라 각도가 변하고 $r$도 별도로 시간의 함수라면 $dP/dt=\dot r e_r+r\dot\theta e_\theta$입니다. 이때에만 시간당 길이 단위의 속력을 얻습니다.
+
+<img src="/images/calculus/10_Parametric_and_Polar/polar-tangent-components.svg" alt="반지름 변화 성분과 각도 변화 성분의 합으로 얻는 접선 방향" width={800} height={480} />
+
+# 접선의 기울기와 원점에서의 접선
+
+$r$이 연속 미분 가능하고 분모가 0이 아닌 점에서는 매개변수 미분 공식에 의해
+
+$$
+\frac{dy}{dx}=\frac{r'\sin\theta+r\cos\theta}{r'\cos\theta-r\sin\theta}.
+$$
+
+분자가 0이고 분모가 0이 아니면 수평 접선, 반대이면 수직 접선입니다. $r(\alpha)=0$이고 $r'(\alpha)\ne0$이면 $P'(\alpha)=r'(\alpha)e_r(\alpha)$이므로 원점에서 접선은 각도 $\alpha$의 직선입니다. $r'(\alpha)$까지 0이면 위의 판정은 사용할 수 없습니다. 하지만 원점으로 접근하는 점들의 할선 방향이 $e_r(\theta)$와 평행하므로, $\theta\to\alpha$일 때 $r\ne0$인 점이 충분히 존재하면 접선 직선은 여전히 각도 $\alpha$의 방향입니다. 서로 다른 각도에서 원점을 지나는 경우에는 각 가지의 접선을 별도로 구합니다.
+
+# 예제: 심장형 곡선의 접선
+
+$r=1+\cos\theta$를 미분하면 $r'=-\sin\theta$입니다. 삼각함수 항등식을 사용하여 좌표 변화율을 정리합니다.
+
+$$
+\begin{aligned}
+x'&=-\sin\theta(1+2\cos\theta),\\
+y'&=2\cos^2\theta+\cos\theta-1\\
+&=(2\cos\theta-1)(1+\cos\theta).
+\end{aligned}
+$$
+
+$0\le\theta<2\pi$에서 수평 접선은 $\cos\theta=1/2$, 즉 $\theta=\pi/3,5\pi/3$에서 나타납니다. 두 점은 $(3/4,\pm3\sqrt3/4)$입니다. 수직 접선은 $\theta=0,2\pi/3,4\pi/3$에서 나타납니다. 대응 점은 $(2,0)$과 $(-1/4,\pm\sqrt3/4)$입니다. $\theta=\pi$에서는 두 변화율이 모두 0이므로 목록에서 제외하고 별도로 검사합니다. 이 점의 할선 방향은 $\pi$에 가까워지므로 뾰족점의 접선은 $x$축입니다.
+
+<img src="/images/calculus/10_Parametric_and_Polar/cardioid-tangents.svg" alt="심장형 곡선의 수평 수직 접선 및 원점의 뾰족점" width={800} height={480} />
+
+# 이계도함수와 각도에 대한 미분
+
+$r$이 두 번 연속 미분 가능하고 $x'\ne0$이면 매개변수 이계도함수 공식이 적용됩니다. $e_r'=e_\theta$, $e_\theta'=-e_r$를 이용하면
+
+$$
+P''=(r''-r)e_r+2r'e_\theta.
+$$
+
+$$
+\frac{d^2y}{dx^2}=\frac{r^2+2(r')^2-rr''}{(r'\cos\theta-r\sin\theta)^3}.
+$$
+
+분자는 $x'y''-y'x''$입니다. 직교 단위 방향의 순서가 양의 방향이므로 성분을 대입하면 $(r')(2r')-r(r''-r)$가 됩니다. 예를 들어 반지름 $a>0$인 원에서는 $r'=r''=0$이므로 위쪽 반원에서 $d^2y/dx^2=-1/(a\sin^3\theta)$입니다. 이는 $y=\sqrt{a^2-x^2}$의 이계도함수와 일치합니다.
+
+# 적분 변수의 변환과 방향
+
+극좌표에서 적분할 때 $d\theta$는 각도의 변화량이고 $dr$은 반지름의 변화량이며, $dx$와 $dy$는 두 직교좌표의 변화량입니다. 한 곡선에서 연속함수 $F(x,y)$에 대한 $x$방향 누적량은 치환적분으로 다음과 같이 나타냅니다. $x$가 단조인 구간에서는 일반적인 정적분이고, 단조가 아닌 경우는 각 단조 가지에서 방향을 보존한 정적분의 합으로 해석합니다.
+
+$$
+\int F(x,y)\,dx=\int_\alpha^\beta F(r\cos\theta,r\sin\theta)(r'\cos\theta-r\sin\theta)\,d\theta.
+$$
+
+왼쪽 적분은 $\alpha$부터 $\beta$까지의 매개화된 경로에 따른 누적량입니다. $F=1$이면 결과는 $x(\beta)-x(\alpha)$이므로 폐곡선을 한 바퀴 돌 때 0입니다. 그러나 이동 거리는 0이 아닙니다. 이동 거리에서는 $\sqrt{r^2+(r')^2}$가 필요하며, 넓이에서는 별도의 부채꼴 근사가 필요합니다. 각도 적분에 어떤 인수가 곱해지는지는 누적하려는 양의 정의에 달려 있습니다.
+
+예를 들어 $r=2$, $0\le\theta\le\pi$인 위쪽 반원에서 $\int y\,dx$를 구하면
+
+$$
+\int_0^\pi (2\sin\theta)(-2\sin\theta)\,d\theta=-2\pi.
+$$
+
+위쪽 반원의 기하학적 넓이는 $2\pi$이지만 오른쪽에서 왼쪽으로 이동하는 방향 때문에 부호 있는 적분은 음수입니다. 방향, 길이, 넓이의 차이는 다음 단원에서 더 분명해집니다.

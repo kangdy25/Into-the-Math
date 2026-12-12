@@ -1,0 +1,48 @@
+---
+title: "Functions of Several Variables"
+date: 2026-12-12
+category: '12. Partial_Derivatives'
+order: 1
+---
+
+# From several inputs to one value
+
+Temperature varies with position and time; the volume of a cylinder depends on radius and height. Restricting the input to a single real number obscures the influence of other factors. A function of several variables generalizes the input to an ordered tuple. Collecting $n$ independent variables into a vector $\mathbf x=(x_1,\ldots,x_n)$, we define a scalar-valued function by
+
+$$
+f:D\subseteq\mathbb R^n\longrightarrow\mathbb R,\qquad \mathbf x\longmapsto f(\mathbf x).
+$$
+
+Every point of the domain $D$ must have exactly one output. The codomain here is the entire real line, whereas the range is the set of attained values. Input and output dimensions are independent: $f(x,y)=x^2+y^2$ has two inputs and one output, while $\mathbf F(x,y)=(x+y,x-y)$ has two inputs and two outputs. The latter is vector-valued and will return in the discussion of Jacobians.
+
+# Constraints on the domain
+
+When a formula is given without a specified domain, its natural domain is the largest set on which every operation is real and defined. Denominators must be nonzero, square-root arguments nonnegative, and real logarithm arguments positive. Both restrictions apply to the following function.
+
+$$
+f(x,y)=\frac{\sqrt{4-x^2-y^2}}{x-1},\qquad D=\{(x,y):x^2+y^2\le4,\ x\ne1\}.
+$$
+
+The circular boundary is included, but every point on the vertical line $x=1$ is excluded. This is the intersection of the two individual restrictions. Including a boundary does not guarantee a closed set if some points are missing: $(1+1/n,0)$ lies in the domain for sufficiently large $n$, but its limit $(1,0)$ does not.
+
+<img src="/images/calculus/12_Partial_Derivatives/domain-disk.svg" alt="Disk of radius 2 with the segment x=1 excluded" width={800} height={480} />
+
+# Example: determining a range
+
+The natural domain of $g(x,y)=\sqrt{9-x^2-y^2}$ is the closed disk of radius 3. Its radicand is between 0 and 9, so the output is between 0 and 3. We must also show that every intermediate value is attained rather than merely bounded. For arbitrary $c\in[0,3]$, choose
+
+$$
+(x,y)=(\sqrt{9-c^2},0),\qquad g(x,y)=c.
+$$
+
+Thus the range is exactly $[0,3]$. The graph is the upper hemisphere, not the entire sphere. Allowing both positive and negative heights for the same input would violate the single-output requirement.
+
+# Independent variables and model units
+
+For a cylinder with radius $r$ and height $h$ measured in meters, the volume model is $V(r,h)=\pi r^2h$. Its physical domain is $r,h>0$, or includes zero if degenerate cylinders are allowed. The mathematical natural domain and modeling domain need not coincide. The value $V(2,3)=12\pi$ is in cubic meters. Doubling both inputs multiplies the volume by eight.
+
+$$
+V(\lambda r,\lambda h)=\lambda^3V(r,h)\quad(\lambda>0).
+$$
+
+This is homogeneity of degree three. Sensitivity to changing the radius alone differs from sensitivity to changing height alone. The next sections visualize these changes with graphs and level curves before quantifying them using partial derivatives.

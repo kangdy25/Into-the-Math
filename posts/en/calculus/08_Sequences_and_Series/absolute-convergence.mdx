@@ -1,0 +1,77 @@
+---
+title: "Absolute and Conditional Convergence"
+date: 2026-12-12
+category: '08. Sequences_and_Series'
+order: 11
+---
+
+# Convergence after removing signs
+
+A real series may converge by cancellation between positive and negative terms, or without depending on cancellation. Distinguishing these possibilities is important when deciding which rearrangements and termwise operations are legitimate.
+
+<Callout title="Absolute and conditional convergence" type="default">
+
+A series $\sum a_n$ converges absolutely if $\sum |a_n|$ converges. It converges conditionally if $\sum a_n$ converges but $\sum |a_n|$ diverges.
+
+</Callout>
+
+# Proof that absolute convergence implies convergence
+
+Suppose the partial sums of the absolute-value series converge. For any $\varepsilon>0$, the Cauchy criterion gives $\sum_{k=n+1}^m |a_k|<\varepsilon$ for all sufficiently large $m>n$. By the triangle inequality,
+
+$$
+\left|\sum_{k=n+1}^m a_k\right|\le\sum_{k=n+1}^m|a_k|<\varepsilon.
+$$
+
+Thus the original partial sums are Cauchy and converge by real completeness. Any remainder bound for the absolute-value series also bounds the error of the original series. Taking limits gives
+
+$$
+\left|\sum_{k=N+1}^{\infty}a_k\right|\le\sum_{k=N+1}^{\infty}|a_k|.
+$$
+
+The converse fails: the alternating harmonic series converges but its absolute-value series diverges. Nor does divergence of the absolute-value series by itself imply divergence of the original series.
+
+## Example: classification by signs and exponents
+
+Classify $\sum_{n=1}^{\infty}(-1)^{n+1}/n^p$ for real $p$. If $p>1$, the absolute-value series is a convergent p-series, giving absolute convergence. If $0<p\le1$, the magnitudes $n^{-p}$ decrease to zero, so the alternating series converges, but the absolute-value series diverges. This is conditional convergence. If $p\le0$, the terms do not tend to zero and the series diverges.
+
+## Example: signs that do not strictly alternate
+
+The series $\sum_{n=1}^{\infty}\sin(n)/n^2$ does not alternate regularly, but satisfies
+
+$$
+0\le\left|\frac{\sin n}{n^2}\right|\le\frac1{n^2}.
+$$
+
+Direct comparison proves absolute convergence. Applying the integral-test remainder bound shows that the error after the first $N$ terms is at most $\int_N^\infty x^{-2}dx=1/N$.
+
+# Positive and negative parts
+
+Define the positive part and the magnitude of the negative part of each term by
+
+$$
+a_n^+=\frac{|a_n|+a_n}{2},\qquad a_n^-=\frac{|a_n|-a_n}{2}.
+$$
+
+Both are nonnegative, with $a_n=a_n^+-a_n^-$ and $|a_n|=a_n^++a_n^-$. Absolute convergence implies convergence of both part series by comparison. For a conditionally convergent series, both part series instead diverge to positive infinity. To see this, suppose $\sum a_n^+$ converges. Since $\sum a_n$ also converges, the difference of their partial sums has a limit, giving convergence of $\sum a_n^-$. Then $\sum|a_n|$ would converge, a contradiction. The same argument applies to the negative part.
+
+# Rearrangements and preservation of the sum
+
+A rearrangement uses a bijection $\sigma$ of the natural numbers to form $\sum a_{\sigma(n)}$. Each term must appear exactly once. Every rearrangement of an absolutely convergent series has its original sum. To prove this, choose $N$ such that $\sum_{k>N}|a_k|<\varepsilon$. Every sufficiently late rearranged partial sum contains the original first $N$ terms. Its difference from the original sum consists of still-omitted original tail terms, with absolute magnitude below $\varepsilon$. More explicitly, compare with a finite original partial sum beyond the maximum original index already used in the rearrangement, then take its limit to obtain the bound.
+
+For a conditionally convergent series, the situation differs. Fix any target real number $T$. Add unused positive terms in their original order until the partial sum exceeds $T$, then unused negative terms until it falls below $T$, and repeat. Both part series diverge in magnitude, so each stage finishes in finitely many steps. Each overshoot or undershoot is bounded by the magnitude of the last term added. The original terms tend to zero, so these bounds tend to zero, and intermediate partial sums lie between stage endpoints. All positive and negative terms are eventually used in their respective orders; zero terms can be inserted separately one at a time. This rearrangement therefore sums to $T$. This is the finite real target portion of the Riemann rearrangement theorem.
+
+## Example: rearranging the alternating harmonic series
+
+Let its original sum be $S$, and place one negative term after every two positive terms. The partial sum $T_{3m}$ after $m$ blocks contains $2m$ odd-denominator terms and $m$ even-denominator terms. Using the harmonic partial sums $H_N$, simplify
+
+$$
+\begin{aligned}
+T_{3m}&=H_{4m}-\tfrac12 H_{2m}-\tfrac12H_m\\
+&=(H_{4m}-H_{2m})+\tfrac12(H_{2m}-H_m).
+\end{aligned}
+$$
+
+The original even partial sums satisfy $S_{2m}=H_{2m}-H_m$, so both parenthesized differences tend to $S$. Hence $T_{3m}\to3S/2$. Intermediate terms within each block tend to zero, giving $3S/2$ as the full rearranged sum. Because $S\ge S_2=1/2>0$, this differs from the original sum. Even without omitting a term, changing order can change a conditionally convergent series' sum.
+
+<img src="/images/calculus/08_Sequences_and_Series/rearrangement.svg" alt="Partial sums of the original alternating harmonic series and the two-positive one-negative rearrangement" width={800} height={480} />

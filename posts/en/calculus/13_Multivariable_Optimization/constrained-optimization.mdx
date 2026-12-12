@@ -1,0 +1,64 @@
+---
+title: "Constrained Optimization"
+date: 2026-12-12
+category: '13. Multivariable_Optimization'
+order: 5
+---
+
+# Objective functions and feasible sets
+
+Optimization seeks to maximize or minimize an objective value. Unlike unconstrained optimization, constrained optimization restricts the admissible combinations of variables. Given an objective $f$, equality constraints $g_i$, and inequality constraints $h_j$, the feasible set can be written as
+
+$$
+D=\{\mathbf x\in U:g_i(\mathbf x)=0\ (1\le i\le m),\ h_j(\mathbf x)\le0\ (1\le j\le p)\}.
+$$
+
+Here $U$ is the underlying domain of the functions, and $m,p$ count the constraints. An empty feasible set has no solution. Local extrema are also defined relative to neighborhoods within $D$. An inequality constraint is active at a point where $h_j=0$ and inactive where $h_j<0$. For example, $x^2+y^2\le1$ is inactive in the interior and active on the circle. Equality constraints must always hold and typically reduce the dimension of admissible directions.
+
+# Why the interior and boundary are examined separately
+
+A continuous objective on a closed bounded feasible set attains global extrema. At a differentiable interior extremum the gradient must vanish; nondifferentiable interior points are candidates too. At a boundary, arbitrary directions are not generally allowed. Parameterize each boundary curve and optimize the restriction. If the boundary has several smooth pieces, include the interior critical points of each piece, its endpoints, and corners. This is particularly convenient for finite candidate sets, although in general the candidates themselves may form a continuum.
+
+# Example: optimizing distance on a triangle
+
+Minimize and maximize the squared distance $f(x,y)=(x-2)^2+(y-1)^2$ from $(2,1)$ on the following triangle. Distance and squared distance have the same ordering because both are nonnegative.
+
+$$
+D=\{(x,y):x\ge0,\ y\ge0,\ x+y\le2\}.
+$$
+
+The unique unconstrained stationary point $(2,1)$ is infeasible because $x+y=3$. The extrema must therefore lie on the boundary. On each edge below the parameter $t$ ranges over $[0,2]$.
+
+$$
+\begin{aligned}f(t,0)&=(t-2)^2+1,\\ f(0,t)&=4+(t-1)^2,\\ f(t,2-t)&=(t-2)^2+(1-t)^2.\end{aligned}
+$$
+
+The first edge has derivative $2(t-2)$ and no interior stationary point. The second is stationary at $t=1$ with value 4. The third has derivative $4t-6$, giving $t=3/2$ and $f(3/2,1/2)=1/2$. The vertex values are
+
+$$
+f(0,0)=5,\qquad f(2,0)=1,\qquad f(0,2)=5.
+$$
+
+The minimum is $1/2$ at $(3/2,1/2)$. The maximum is 5, attained at both $(0,0)$ and $(0,2)$. The gradient at the minimizer is $(-1,-1)$, not zero, but it is perpendicular to the boundary tangent $(1,-1)$. Thus the change along the two-sided feasible tangent vanishes. Moving inward increases the squared distance, consistent with a boundary minimum.
+
+<img src="/images/calculus/13_Multivariable_Optimization/triangle-projection.svg" alt="Triangle boundary and nearest feasible point to an exterior point" width={800} height={480} />
+
+# Example: comparing interior and boundary candidates
+
+Optimize $f(x,y)=x^2+2y^2$ on the unit disk $x^2+y^2\le1$. Its only interior stationary point is the origin, with value zero. Parameterize the boundary by $(x,y)=(\cos t,\sin t)$, $0\le t\le 2\pi$. Then
+
+$$
+F(t)=1+\sin^2 t,\qquad F\prime(t)=2\sin t\cos t.
+$$
+
+The boundary minimum is 1 at $(\pm1,0)$ and its maximum is 2 at $(0,\pm1)$. The two endpoints of the periodic parameterization represent the same point, which must still be included among candidates. Comparing the interior value zero with boundary values 1 and 2 gives a global minimum at the origin and global maxima at $(0,\pm1)$. Extrema of the boundary restriction need not be extrema relative to the entire domain. At $(1,0)$, for example, the boundary value is minimal, but an inward move decreases the objective.
+
+# Example: eliminating a variable with an equality
+
+Minimize $x+2y$ for positive $x,y$ whose product is fixed at 12. Eliminating $y=12/x$ gives a single-variable problem.
+
+$$
+F(x)=x+\frac{24}{x},\quad F\prime(x)=1-\frac{24}{x^2},\quad F\prime\prime(x)=\frac{48}{x^3}\quad(x>0).
+$$
+
+The derivative changes from negative to positive at $x=2\sqrt6$, where $y=\sqrt6$. Since $F$ tends to infinity as $x\to0^+$ and as $x\to\infty$, the unique global minimum is $4\sqrt6$. The feasible set is unbounded, yet a minimum exists. Other equalities may not permit a global solution for one variable: on the circle, $y=\pm\sqrt{1-x^2}$ requires separate branches and endpoints. The next section develops Lagrange multipliers, using tangent and normal directions without eliminating a variable globally.

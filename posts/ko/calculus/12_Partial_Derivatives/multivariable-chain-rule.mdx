@@ -1,0 +1,74 @@
+---
+title: "다변수 연쇄법칙"
+date: 2026-12-12
+category: '12. Partial_Derivatives'
+order: 8
+---
+
+# 경로를 따라 변하는 함수
+
+온도 $T(x,y)$가 위치에 따라 변하고 입자가 $x=x(t)$, $y=y(t)$를 따라 움직이면 입자가 경험하는 온도는 합성함수 $T(x(t),y(t))$입니다. $T$가 해당 위치에서 전미분 가능하고 경로가 미분 가능할 때 전미분의 일차 근사를 경로 증분에 적용하여 다음을 얻습니다.
+
+$$
+\frac{d}{dt}T(x(t),y(t))=T_x\frac{dx}{dt}+T_y\frac{dy}{dt}.
+$$
+
+각 항은 해당 방향의 온도 변화율에 그 방향 속도를 곱한 값입니다. 온도가 켈빈이고 위치가 미터, 시간이 초라면 각 항의 단위는 켈빈/초입니다. 시간 자체가 독립변수인 장 $T(x,y,t)$에서는 명시적 시간 변화 $T_t$도 더해야 합니다.
+
+# 여러 내부변수와 독립변수
+
+$z=f(x,y)$, $x=x(s,t)$, $y=y(s,t)$라면 $s$를 변화시킬 때 두 내부변수가 모두 변할 수 있습니다. $t$를 고정한 편미분과 $s$를 고정한 편미분을 구분하여
+
+$$
+\begin{aligned}z_s&=f_xx_s+f_yy_s,\\z_t&=f_xx_t+f_yy_t.\end{aligned}
+$$
+
+<img src="/images/calculus/12_Partial_Derivatives/chain-tree.svg" alt="s와 t에서 x와 y를 거쳐 z에 도달하는 의존성 그래프" width={800} height={480} />
+
+예를 들어 $f(x,y)=x^2+xy$, $x=s+t$, $y=st$라고 합시다. $(s,t)=(1,2)$이면 $(x,y)=(3,2)$이고 $f_x=8$, $f_y=3$입니다. 내부 함수의 편미분은 $x_s=x_t=1$, $y_s=2$, $y_t=1$입니다.
+
+$$
+z_s=8+3\cdot2=14,\qquad z_t=8+3\cdot1=11.
+$$
+
+직접 합성한 식 $(s+t)^2+(s+t)st$를 각각 편미분해도 같은 값이 나옵니다. 연쇄법칙에서 바깥 도함수는 내부 함수의 출력점에서 평가해야 한다는 점에 유의합니다.
+
+# 일반 행렬식과 차원
+
+벡터값 함수의 전미분도 스칼라 함수와 같은 나머지 조건으로 정의하되 출력의 절댓값을 유클리드 노름으로 바꿉니다. $G:U\subseteq\mathbb R^n\to\mathbb R^m$, $F:V\subseteq\mathbb R^m\to\mathbb R^p$이고 $G(U)\subseteq V$라 합시다. $G$가 $\mathbf a$에서, $F$가 $G(\mathbf a)$에서 전미분 가능하면
+
+$$
+D(F\circ G)(\mathbf a)=DF(G(\mathbf a))\,DG(\mathbf a).
+$$
+
+미분행렬의 행은 출력 성분, 열은 입력 성분에 대응합니다. $DG$는 $m\times n$, $DF$는 $p\times m$이므로 곱은 $p\times n$입니다. 내부 차원 $m$이 일치해야 하며 순서를 뒤집을 수 없습니다. 성분별로는 다음과 같습니다.
+
+$$
+\frac{\partial(F\circ G)_i}{\partial x_j}=\sum_{k=1}^m\frac{\partial F_i}{\partial y_k}(G(\mathbf x))\frac{\partial G_k}{\partial x_j}(\mathbf x).
+$$
+
+# 나머지항을 이용한 증명
+
+$A=DG(\mathbf a)$, $B=DF(G(\mathbf a))$로 놓습니다. 증분 $\mathbf h$에 대해 $G$의 출력 증분 $\mathbf k=A\mathbf h+r(\mathbf h)$이며 $\|r(\mathbf h)\|=o(\|\mathbf h\|)$입니다. 유한차원 선형사상은 유계이므로 $\|\mathbf k\|=O(\|\mathbf h\|)$입니다. 이제 $F$의 미분 가능성을 적용합니다.
+
+$$
+F(G(\mathbf a+\mathbf h))-F(G(\mathbf a))=BA\mathbf h+B r(\mathbf h)+s(\mathbf k).
+$$
+
+$\|Br(\mathbf h)\|/\|\mathbf h\|\to0$이며 $\|s(\mathbf k)\|=o(\|\mathbf k\|)$입니다. $\mathbf k\ne0$이면 다음 곱으로 마지막 항을 제어합니다.
+
+$$
+\frac{\|s(\mathbf k)\|}{\|\mathbf h\|}=\frac{\|s(\mathbf k)\|}{\|\mathbf k\|}\frac{\|\mathbf k\|}{\|\mathbf h\|}\longrightarrow0.
+$$
+
+$\mathbf k=0$이면 $s(\mathbf0)=0$이므로 동일한 결론이 나옵니다. 따라서 합성함수의 선형 근사는 $BA$이며 연쇄법칙이 증명됩니다. 단지 편도함수의 존재만으로는 이 증명을 적용할 수 없습니다.
+
+# 응용: 음함수와 역전파
+
+$H(x,y(x))=0$인 미분 가능한 가지에서 $H$가 전미분 가능하고 $H_y\ne0$이면 연쇄법칙으로 $H_x+H_y y\prime=0$이므로
+
+$$
+y\prime=-\frac{H_x}{H_y}.
+$$
+
+이 식 자체는 미분 가능한 가지의 존재를 증명하지 않습니다. 그 존재를 보장하는 음함수 정리는 별도의 결과입니다. 또한 신경망의 합성 $F_L\circ\cdots\circ F_1$에서 각 층의 미분행렬을 역순으로 평가하여 손실의 미분을 구하는 역전파(backpropagation)는 같은 연쇄법칙의 계산적 적용입니다. 열벡터 그래디언트를 사용하면 행렬의 전치가 등장하며 야코비안 단원에서 구체화합니다.

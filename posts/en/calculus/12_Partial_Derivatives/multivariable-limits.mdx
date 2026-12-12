@@ -1,0 +1,52 @@
+---
+title: "Limits and Continuity in Several Variables"
+date: 2026-12-12
+category: '12. Partial_Derivatives'
+order: 3
+---
+
+# Approaching a point from every direction
+
+In one variable we approach from the left or right; in a plane there are infinitely many approaches along lines, curves, and even oscillating paths. When $\mathbf a$ is an accumulation point of the domain $D$, meaning other domain points occur arbitrarily close to it, the limit is defined by the following condition.
+
+$$
+\begin{aligned}&\lim_{\mathbf x\to\mathbf a}f(\mathbf x)=L\\ &\iff\forall\varepsilon>0\ \exists\delta>0:\\ &0<\|\mathbf x-\mathbf a\|<\delta,\ \mathbf x\in D\\ &\qquad\Longrightarrow |f(\mathbf x)-L|<\varepsilon.\end{aligned}
+$$
+
+A single $\delta$ must work for every admissible point sufficiently near the target. Finding a separate $\delta$ for each path does not suffice. Uniqueness and the sum, product, and quotient laws follow by applying the single-variable inequality proofs to the distance $\|\mathbf x-\mathbf a\|$. The quotient law requires a nonzero denominator limit.
+
+<img src="/images/calculus/12_Partial_Derivatives/limit-disk.svg" alt="Delta disk and multiple approaches in the limit definition" width={800} height={480} />
+
+# Path counterexamples and their limitations
+
+Define $f(x,y)=xy/(x^2+y^2)$ away from the origin. Substitution along $y=mx$ gives
+
+$$
+f(x,mx)=\frac{m}{1+m^2}\qquad(x\ne0).
+$$
+
+The values are 0 when $m=0$ and $1/2$ when $m=1$, so the limit does not exist. Conversely, agreement on every line does not prove existence. The following function demonstrates the distinction.
+
+$$
+g(x,y)=\frac{x^2y}{x^4+y^2},\qquad g(x,mx)=\frac{mx}{x^2+m^2}\quad(m\ne0,\ x\ne0).
+$$
+
+Every line with slope $m\ne0$ yields limit zero, as do both coordinate axes. Yet on the parabola $y=x^2$, we have $g(x,x^2)=1/2$, so the full limit fails to exist. Existence is stronger than a line test.
+
+<img src="/images/calculus/12_Partial_Derivatives/path-counterexample.svg" alt="Line approaches versus the parabolic approach y=x²" width={800} height={480} />
+
+# Example: controlling all approaches at once
+
+Consider the limit of $h(x,y)=x^2y/(x^2+y^2)$ at the origin. Set $r=\sqrt{x^2+y^2}$; then $|x|\le r$ and $|y|\le r$. Comparing numerator and denominator gives
+
+$$
+|h(x,y)|\le\frac{r^3}{r^2}=r\qquad(r>0).
+$$
+
+For any $\varepsilon>0$, choose $\delta=\varepsilon$. Then $0<r<\delta$ implies $|h|<\varepsilon$, proving the limit is zero. Polar-coordinate proofs likewise require a bound independent of angle. Holding the angle fixed as $r$ tends to zero does not cover general approaches.
+
+# Continuity and the sequential criterion
+
+A function is continuous at $\mathbf a\in D$ if for every $\varepsilon>0$ some $\delta>0$ ensures $|f(\mathbf x)-f(\mathbf a)|<\varepsilon$ for all domain points with $\|\mathbf x-\mathbf a\|<\delta$. At accumulation points this is equivalent to equality of limit and value. Defining the preceding $h$ to be zero at the origin makes a continuous extension; no value at the origin can make $g$ continuous.
+
+The sequential criterion states that every sequence $\mathbf x_k\in D\setminus\{\mathbf a\}$ converging to $\mathbf a$ must satisfy $f(\mathbf x_k)\to L$. The definition immediately implies this condition. Conversely, if the limit condition fails, there is an $\varepsilon_0>0$ such that for every $k$ we can choose a point at distance less than $1/k$ with output error at least $\varepsilon_0$. This sequence converges in the input but not to $L$ in the output, a contradiction. This proves the criterion without relying on a collection of selected paths.

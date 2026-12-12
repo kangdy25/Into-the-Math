@@ -1,0 +1,80 @@
+---
+title: "Harmonic and p-Series"
+date: 2026-12-12
+category: '08. Sequences_and_Series'
+order: 6
+---
+
+# Decay rates and accumulation
+
+Geometric terms decay exponentially. Terms such as $1/n$ or $1/n^2$, which decay as reciprocal powers, accumulate differently. The harmonic series is
+
+$$
+\sum_{n=1}^{\infty}\frac1n=1+\frac12+\frac13+\cdots.
+$$
+
+The individual terms tend to zero, but the sum diverges. First prove this using blocks, independently of integration.
+
+# Divergence by dyadic blocks
+
+The block from $2^{j-1}+1$ through $2^j$ contains $2^{j-1}$ terms, each at least $1/2^j$. Thus for every integer $j\ge1$,
+
+$$
+\sum_{n=2^{j-1}+1}^{2^j}\frac1n\ge\frac{2^{j-1}}{2^j}=\frac12.
+$$
+
+Let $H_N=\sum_{n=1}^N1/n$. Adding the initial term and $k$ blocks gives
+
+$$
+H_{2^k}\ge 1+\frac k2\longrightarrow\infty.
+$$
+
+The partial sums are nondecreasing, so the full sequence tends to positive infinity. The block lengths grow, yet each block contributes at least $1/2$. This is why shrinking individual terms alone cannot establish series convergence.
+
+# Complete classification of p-series
+
+For a real parameter $p$, a p-series is
+
+$$
+\sum_{n=1}^{\infty}\frac1{n^p}.
+$$
+
+<Callout title="Convergence of p-series" type="default">
+
+The series converges for $p>1$ and diverges for $p\le1$.
+
+</Callout>
+
+For $p\le1$, we have $n^{-p}\ge n^{-1}$ for natural $n\ge1$. Its partial sums dominate the harmonic partial sums, so it diverges. For $p>1$, the terms decrease and the same dyadic blocks satisfy
+
+$$
+\sum_{n=2^{j-1}+1}^{2^j}\frac1{n^p}
+\le 2^{j-1}(2^{j-1})^{-p}=2^{(1-p)(j-1)}.
+$$
+
+The right side is a term of a geometric series with ratio $2^{1-p}<1$. Every partial sum is bounded by the partial sum at a sufficiently large block endpoint, which in turn is bounded by the fixed number
+
+$$
+1+\sum_{j=1}^{\infty}2^{(1-p)(j-1)}=1+\frac1{1-2^{1-p}}.
+$$
+
+All terms are positive and the partial sums are bounded above, so the series converges. This bound is not the actual sum of the series. The argument rests on completeness and does not require the integral test of a later section.
+
+<img src="/images/calculus/08_Sequences_and_Series/p-series-comparison.svg" alt="Different growth patterns for partial sums of p-series with p=1/2, 1, and 2" width={800} height={480} />
+
+# The link to logarithms and improper integrals
+
+The function $1/x$ decreases for positive $x$. Compare the integral over each unit interval with rectangles at its endpoints to obtain
+
+$$
+\ln(N+1)=\int_1^{N+1}\frac{dx}{x}\le H_N
+\le1+\int_1^N\frac{dx}{x}=1+\ln N.
+$$
+
+Thus $H_N$ grows on a logarithmic scale. Such slow divergence makes numerical experiments alone unreliable for distinguishing convergence from divergence. For instance, $H_{1000}$ is approximately 7.4855, yet no real number bounds every partial sum from above.
+
+## Example: classification by exponent
+
+The series $\sum n^{-3/2}$ converges because $p=3/2>1$, whereas $\sum n^{-3/4}$ diverges because $p=3/4<1$. The series $\sum n^0$ also diverges, with $p=0$. Even an exponent just above 1 guarantees convergence, but it may be very slow. Convergence and rapid approximation are distinct questions.
+
+For $p=2$, the identity $\sum 1/n^2=\pi^2/6$ is a separate, deeper theorem. The comparison proof above does not derive this exact value. Instead, the classification of p-series supplies reference series for later comparisons involving rational expressions and radicals.

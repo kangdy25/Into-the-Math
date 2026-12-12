@@ -1,0 +1,54 @@
+---
+title: 'The Intermediate Value Theorem'
+date: 2026-12-11
+category: '02. Limits_and_Continuity'
+order: 9
+---
+
+# Existence of values guaranteed by continuity
+
+Suppose the temperature is 10 degrees in the morning and 18 degrees in the afternoon. If temperature is a continuous function of time, at some intermediate instant it must equal 15 degrees. We need not know exactly when to conclude that the value is attained. The intermediate value theorem expresses this idea as an existence theorem for real-valued functions.
+
+<Callout title="Intermediate value theorem" type="default">
+
+Assume $a<b$ and $f:[a,b]\to\mathbb R$ is continuous. If $N$ lies between $f(a)$ and $f(b)$, then there exists $c\in[a,b]$ such that $f(c)=N$. If $N$ lies strictly between the endpoint values, $c$ can be found in $(a,b)$.
+
+</Callout>
+
+The theorem assumes no monotonicity and does not conclude that the point attaining the intermediate value is unique. Nor does it claim that all outputs lie between the endpoint values. A function may exceed that range in the interior while still attaining every intermediate value.
+
+<img src="/images/calculus/02_Limits_and_Continuity/intermediate-value.svg" alt="Continuous function intersecting the horizontal line y=1 between its endpoints" width={800} height={480} />
+
+# Proof using completeness
+
+We prove the case $f(a)<N<f(b)$. The opposite order follows by applying the argument to $-f$, and equality with an endpoint value is immediate. Consider the set
+
+$$
+S=\{x\in[a,b]:f(x)<N\}.
+$$
+
+It is nonempty because $a\in S$, and $b$ is an upper bound. Completeness of the reals gives $c=\sup S$. Since $f(b)>N$ and $f$ is continuous at $b$, a sufficiently small left neighborhood of $b$ also has $f(x)>N$. Thus $c<b$. Similarly, elements of $S$ exist in a right neighborhood of $a$, so $c>a$.
+
+If $f(c)<N$, continuity gives a point sufficiently close to the right of $c$ with $f(x)<N$, contradicting the fact that $c$ is an upper bound of $S$. If $f(c)>N$, continuity gives a sufficiently small left neighborhood of $c$ on which $f(x)>N$. But the definition of supremum guarantees, for every $\delta>0$, an element of $S$ satisfying $c-\delta<x\le c$, another contradiction. Both possibilities are excluded, so $f(c)=N$.
+
+Completeness supplies the supremum in this proof, while continuity determines the function value there.
+
+# Existence of zeros and bisection
+
+## Example: establishing existence of an equation's solution
+
+Does $x^3+x-1=0$ have a solution in $(0,1)$? The polynomial $f(x)=x^3+x-1$ is continuous on $[0,1]$, with $f(0)=-1$ and $f(1)=1$. Because zero lies between these values, the intermediate value theorem gives a solution $c\in(0,1)$.
+
+To narrow down the solution, check signs at midpoints. Since $f(1/2)=-3/8<0$, the bracket can be reduced to $[1/2,1]$. The next midpoint is $3/4$, and $f(3/4)=11/64>0$, so the bracket becomes $[1/2,3/4]$. At each step, terminate if the midpoint is a zero; otherwise retain the half with endpoint values of opposite signs.
+
+If the initial interval has length 1, after $n$ halvings its length is $2^{-n}$. Using its midpoint as an approximation gives distance at most $2^{-n-1}$ from a solution in that interval. This procedure is called the bisection method. In this example we can also establish uniqueness: if $v>u$, then
+
+$$
+f(v)-f(u)=(v-u)(v^2+uv+u^2+1)>0,
+$$
+
+so the function is strictly increasing. Uniqueness follows from this additional monotonicity, not from the intermediate value theorem itself.
+
+# Why the hypotheses matter
+
+Define $g(x)=-1$ for $x<0$ and $g(x)=1$ for $x\ge0$ on $[-1,1]$. Although $g(-1)=-1$ and $g(1)=1$, the function never equals zero. Without continuity, endpoint signs do not guarantee a zero. Conversely, a function with equal endpoint signs can have an interior zero. For instance, $f(x)=x^2$ has value 1 at both endpoints of $[-1,1]$ but vanishes at zero. A sign change at the endpoints is therefore sufficient, not necessary, for existence of a zero of a continuous function.

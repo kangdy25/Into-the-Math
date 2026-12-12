@@ -1,0 +1,103 @@
+---
+title: "Differentiation and Integration of Vector-Valued Functions"
+date: 2026-12-12
+category: '11. Vectors_and_Space'
+order: 9
+---
+
+# Difference vectors and derivatives
+
+When a position or other vector quantity depends on a real parameter $t$, its rate of change is also a vector. At a point $t$ in an open interval, the vector-valued function is differentiable when the following limit exists.
+
+$$
+\mathbf r'(t)=\lim_{h\to0}\frac{\mathbf r(t+h)-\mathbf r(t)}h.
+$$
+
+By the componentwise limit theorem, differentiability of $\mathbf r=\langle r_1,\ldots,r_n\rangle$ is equivalent to differentiability of all components, and its derivative is
+
+$$
+\mathbf r'(t)=\langle r_1'(t),\ldots,r_n'(t)\rangle.
+$$
+
+Componentwise scalar results imply that differentiability entails continuity. The definition also yields the linear approximation $\mathbf r(t+h)=\mathbf r(t)+h\mathbf r'(t)+\mathbf e(h)$, where $\|\mathbf e(h)\|/|h|\to0$. If $\mathbf r'(t)\ne\mathbf0$, secant directions approach the tangent line direction. Using a new real parameter $\lambda$, the tangent line is
+
+$$
+\boldsymbol\ell(\lambda)=\mathbf r(t)+\lambda\mathbf r'(t),\qquad \lambda\in\mathbb R.
+$$
+
+When $\mathbf r'(t)=\mathbf0$, this expression gives a point rather than a line. A geometric tangent is not necessarily absent: $\langle t^3,0,0\rangle$ has zero derivative at $t=0$ but traces the $x$-axis.
+
+# Derivation of differentiation rules
+
+For differentiable vector functions $\mathbf r,\mathbf q$ and scalar function $c$, componentwise differentiation gives sum and scalar-multiplication rules. A dot product is a sum of component products; each cross product component is a difference of two products. Applying the scalar product rule gives the following laws.
+
+$$
+\begin{aligned}
+(\mathbf r+\mathbf q)'&=\mathbf r'+\mathbf q',\\
+(c\mathbf r)'&=c'\mathbf r+c\mathbf r',\\
+(\mathbf r\cdot\mathbf q)'&=\mathbf r'\cdot\mathbf q+\mathbf r\cdot\mathbf q',\\
+(\mathbf r\times\mathbf q)'&=\mathbf r'\times\mathbf q+\mathbf r\times\mathbf q'.
+\end{aligned}
+$$
+
+Cross product order must be retained. For differentiable reparametrization $t=\phi(s)$ the componentwise chain rule gives the following relation. At points where the norm is nonzero, differentiating $\|\mathbf r\|=\sqrt{\mathbf r\cdot\mathbf r}$ also gives its rate of change.
+
+$$
+\begin{aligned}
+\frac{d}{ds}\mathbf r(\phi(s))&=\mathbf r'(\phi(s))\phi'(s),\\
+\frac{d}{dt}\|\mathbf r\|&=\frac{\mathbf r\cdot\mathbf r'}{\|\mathbf r\|}.
+\end{aligned}
+$$
+
+In particular a differentiable vector of constant magnitude satisfies $\mathbf r\cdot\mathbf r'=0$. If that constant magnitude is nonzero, its instantaneous change is perpendicular to its direction. This connects to the changing unit tangent in curvature.
+
+# Example: tangent to a helix
+
+Find the tangent to $\mathbf r(t)=\langle2\cos t,2\sin t,t\rangle$ at $t=\pi/2$.
+
+$$
+\begin{aligned}
+\mathbf r'(t)&=\langle-2\sin t,2\cos t,1\rangle,\\
+\mathbf r(\pi/2)&=\langle0,2,\pi/2\rangle,\\
+\mathbf r'(\pi/2)&=\langle-2,0,1\rangle,\\
+\boldsymbol\ell(\lambda)&=\langle-2\lambda,2,\pi/2+\lambda\rangle.
+\end{aligned}
+$$
+
+<img src="/images/calculus/11_Vectors_and_Space/helix-tangent.svg" alt="Tangent line and direction at t=π/2 on a helix" width={800} height={480} />
+
+# Integration of vector-valued functions
+
+A definite vector integral is defined as a limit of vector Riemann sums. As the partition mesh tends to zero, convergence of every component Riemann sum ensures convergence of the vector sum. In particular continuous components are integrable. The components of the result are scalar definite integrals.
+
+$$
+\int_a^b\mathbf r(t)\,dt=
+\left\langle\int_a^b r_1(t)\,dt,\ldots,\int_a^b r_n(t)\,dt\right\rangle.
+$$
+
+For $a\le b$ and integrable components, apply the triangle inequality to each Riemann sum and pass to the limit to obtain the following bound. Integrability of the norm follows from componentwise Riemann integrability and continuity of the norm, and is immediate for continuous functions.
+
+$$
+\left\|\int_a^b\mathbf r(t)\,dt\right\|\le\int_a^b\|\mathbf r(t)\|\,dt.
+$$
+
+Linearity and the fundamental theorem of calculus also hold componentwise. Differentiating the accumulated integral of a continuous vector function $\mathbf v$ recovers $\mathbf v$; integrating the derivative of a continuously differentiable $\mathbf r$ gives its endpoint difference. On a connected interval the constant of an indefinite integral is a vector of independent component constants.
+
+$$
+\frac d{dt}\int_a^t\mathbf v(u)\,du=\mathbf v(t),\qquad
+\int_a^b\mathbf r'(t)\,dt=\mathbf r(b)-\mathbf r(a).
+$$
+
+# Example: recovering position from a rate
+
+Given initial position $\mathbf r(0)=\langle1,-1,2\rangle$ and rate $\mathbf v(t)=\langle2t,\cos t,3\rangle$, recover position. By the fundamental theorem add accumulated displacement to the initial position.
+
+$$
+\begin{aligned}
+\mathbf r(t)&=\mathbf r(0)+\int_0^t\mathbf v(u)\,du\\
+&=\langle1+t^2,-1+\sin t,2+3t\rangle,\\
+\mathbf r(\pi)-\mathbf r(0)&=\langle\pi^2,0,3\pi\rangle.
+\end{aligned}
+$$
+
+Differentiating recovers the given rate and evaluating at $t=0$ recovers the initial position. Zero net displacement in the second component does not mean there was no intermediate motion; positive and negative changes cancel. The next lesson distinguishes displacement, obtained by integrating a vector, from distance traveled, obtained by integrating its magnitude.

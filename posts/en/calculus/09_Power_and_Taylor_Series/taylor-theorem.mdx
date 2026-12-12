@@ -1,0 +1,76 @@
+---
+title: "Taylor's Theorem and Remainders"
+date: 2026-12-12
+category: '09. Power_and_Taylor_Series'
+order: 6
+---
+
+# Attaching an Exact Error to an Approximation
+
+Matching derivatives does not by itself quantify the error of a Taylor polynomial. Expressing the remainder $R_N(x)=f(x)-P_N(x)$ turns an approximation into an exact identity and permits quantitative error control. Throughout the following derivations assume that $f$ has $N+1$ continuous derivatives on the closed interval between the center $a$ and the evaluation point $x$.
+
+# Integral Remainder
+
+<Callout title="Taylor's theorem with integral remainder" type="default">
+
+$$
+f(x)=P_N(x)+\frac1{N!}\int_a^x f^{(N+1)}(t)(x-t)^N\,dt.
+$$
+
+</Callout>
+
+For $N=0$ this is the fundamental theorem of calculus. For a general proof, denote the integral remainder by $I_N$. When $N\ge1$, integrate by parts using $f^{(N)}(t)$ as an antiderivative of $f^{(N+1)}(t)$:
+
+$$
+\begin{aligned}
+I_N&=\left[\frac{f^{(N)}(t)(x-t)^N}{N!}\right]_a^x\\
+&\quad+\frac1{(N-1)!}\int_a^x f^{(N)}(t)(x-t)^{N-1}\,dt\\
+&=I_{N-1}-\frac{f^{(N)}(a)}{N!}(x-a)^N.
+\end{aligned}
+$$
+
+Iterating this relation from $I_0=f(x)-f(a)$ gives $I_N=f(x)-P_N(x)$, proving the theorem. Oriented integration ensures validity also when $x<a$.
+
+# Lagrange Remainder and Error Bound
+
+For $x\ne a$, substitute $t=a+u(x-a)$ into the integral form. The variable $u$ ranges from zero to one, automatically accounting for the orientation:
+
+$$
+R_N(x)=\frac{(x-a)^{N+1}}{N!}\int_0^1 f^{(N+1)}(a+u(x-a))(1-u)^N\,du.
+$$
+
+The weight $(1-u)^N$ is nonnegative and has integral $1/(N+1)$. By the weighted mean value theorem of Chapter 05, the weighted average equals a derivative value at an interior point $\xi$ between $a$ and $x$. Because the weight is positive in the interior, a nonconstant continuous derivative has an average strictly between its extremes; if constant, any interior point suffices.
+
+$$
+R_N(x)=\frac{f^{(N+1)}(\xi)}{(N+1)!}(x-a)^{N+1}.
+$$
+
+This is the Lagrange remainder. The point $\xi$ is generally unknown, but if $|f^{(N+1)}(t)|\le M$ throughout the closed interval, then
+
+$$
+|f(x)-P_N(x)|\le\frac{M|x-a|^{N+1}}{(N+1)!}.
+$$
+
+This is a guaranteed upper bound, not the actual error. At $x=a$ the error is zero and no intermediate point is needed.
+
+# Example: Approximating Sine
+
+For $f(x)=\sin x$ centered at zero, $P_3(x)=x-x^3/6$. Since its fourth derivative vanishes at zero, $P_4=P_3$. Because $|f^{(5)}(x)|=|\cos x|\le1$ for all real $x$, the fourth-order theorem gives
+
+$$
+\left|\sin x-\left(x-\frac{x^3}{6}\right)\right|\le\frac{|x|^5}{120}.
+$$
+
+At $x=0.5$ radians, the approximation is $23/48\approx0.479167$ and the bound is $1/3840\approx0.000260417$. The actual error is about 0.000258872. Accounting for a vanishing next coefficient yields a sharper bound than applying the theorem directly at order three.
+
+<img src="/images/calculus/09_Power_and_Taylor_Series/sine-error-band.svg" alt="Sine and the fifth-power error envelope around its cubic polynomial" width={800} height={480} />
+
+# Example: Error on an Entire Interval
+
+For the degree-$N$ approximation of $e^x$ centered at zero on $|x|\le1$, all required derivatives have magnitude at most $e$. Hence
+
+$$
+\sup_{|x|\le1}|e^x-P_N(x)|\le\frac{e}{(N+1)!}.
+$$
+
+With $N=9$, $e/10!\approx7.49\times10^{-7}$, guaranteeing absolute error below $10^{-6}$ across the interval. The bound for $N=8$ is about $7.49\times10^{-6}$ and cannot provide that guarantee. This does not prove that degree eight actually fails; it means this bound is insufficient. Whether the remainder tends to zero as $N\to\infty$ is the central question of the next section.

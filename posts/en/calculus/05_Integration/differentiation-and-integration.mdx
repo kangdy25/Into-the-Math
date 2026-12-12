@@ -1,0 +1,104 @@
+---
+title: "The Relationship Between Differentiation and Integration"
+date: 2026-12-12
+category: '05. Integration'
+order: 10
+---
+
+# In what sense are the operations inverses?
+
+Differentiation removes constant information. Integrating with a variable endpoint fixes the initial accumulation at zero. Thus, to describe differentiation and integration as inverse operations, we must specify the domain and initial-value conditions.
+
+For a continuous function $f$, fix $a$ and define the accumulation operator $T$. Denote differentiation by $D$:
+
+$$
+(Tf)(x)=\int_a^x f(t)\,dt,\qquad DF=F'.
+$$
+
+Part I of the Fundamental Theorem guarantees $D(Tf)=f$. Conversely, if $F$ has a continuous derivative, Part II gives
+
+$$
+(TDF)(x)=\int_a^x F'(t)\,dt=F(x)-F(a).
+$$
+
+Thus the operations are two-sided inverses on the corresponding spaces when the original function satisfies $F(a)=0$. If a general initial value $F(a)=s_0$ is specified, we must add $s_0$ to the integral to recover the original function.
+
+# Example: Reading an accumulation graph
+
+Consider $f(x)=x-1$ on $[0,3]$. The Fundamental Theorem gives
+
+$$
+A(x)=\int_0^x(t-1)\,dt=\frac{x^2}{2}-x.
+$$
+
+Since $A'(x)=x-1$, $A$ decreases before 1 and increases afterward. Although $A(1)=-1/2$, we have $A(2)=0$. A sign change of the original function $f$ relates to an extremum of the accumulation function, whereas a zero of the accumulation function means that the signed contributions so far cancel. These points are generally distinct.
+
+<img src="/images/calculus/05_Integration/accumulation-function.svg" alt="The zero 1 of f=x−1 corresponds to the minimum of A=x²/2−x, whose zeros are 0 and 2" width={800} height={480} />
+
+Moreover, $A''(x)=1$, so the accumulation function is convex. In general, if $f$ is differentiable, $A''=f'$ connects the increase and decrease of the original function to the concavity of the accumulation function. At discontinuities of $f$, however, the differentiation relationship must be examined separately.
+
+# Variable upper and lower limits
+
+Suppose $f$ is continuous, $g$ is differentiable, and $g(x)$ lies in the interval where $f$ is integrable. Applying the chain rule to the composition of the accumulation function and $g$ gives
+
+$$
+\frac{d}{dx}\int_a^{g(x)}f(t)\,dt=f(g(x))g'(x).
+$$
+
+If the lower limit also varies as $u(x)$ and the upper limit varies as $v(x)$, use the accumulation function $A$ from a fixed reference point $a$ to write the integral as $A(v(x))-A(u(x))$. Therefore
+
+$$
+\frac{d}{dx}\int_{u(x)}^{v(x)} f(t)\,dt
+=f(v(x))v'(x)-f(u(x))u'(x).
+$$
+
+Each boundary's rate of movement multiplies the corresponding function value. The formula assumes continuous $f$ and differentiable boundary functions; if the integrand itself also depends on the external variable $x$, an additional term may appear.
+
+## Example: Differentiating without knowing an antiderivative
+
+Find the derivative of
+
+$$
+G(x)=\int_x^{x^2} e^{-t^2}\,dt.
+$$
+
+The integrand is continuous on the real line, and both boundary functions are differentiable. Hence
+
+$$
+G'(x)=2xe^{-x^4}-e^{-x^2}.
+$$
+
+For instance, $G'(1)=e^{-1}$. At $x=1$ the integration interval has zero length, so $G(1)=0$, but its derivative is nonzero because the boundaries move at different rates. For $0<x<1$ the lower limit exceeds the upper limit, yet the orientation convention ensures that the formula still holds.
+
+# The net change theorem and physical interpretation
+
+Suppose a physical quantity $Q(t)$ has a continuous rate of change $r(t)=Q'(t)$. For times $t_0,t_1$,
+
+$$
+Q(t_1)=Q(t_0)+\int_{t_0}^{t_1}r(t)\,dt.
+$$
+
+This relationship is called the net change theorem. The sign of the rate indicates the direction of change; the initial value is information that cannot be recovered from integration alone. For example, let an object moving along a line have velocity $v(t)=3t^2-6t$ m/s and initial position $s(0)=10$ m. Time is measured in seconds, and the coefficients carry the corresponding units.
+
+$$
+\begin{aligned}
+s(3)&=10+\int_0^3(3t^2-6t)\,dt\\
+&=10+[t^3-3t^2]_0^3=10.
+\end{aligned}
+$$
+
+After three seconds the object returns to its initial position. Yet its velocity is negative on $(0,2)$ and positive on $(2,3)$. Since $s(2)=6$, it first moves 4 m in the negative direction, then 4 m in the positive direction. The total distance is 8 m, agreeing with the integral of the absolute velocity.
+
+# Accumulation at points of discontinuity
+
+Even if $f$ is merely bounded and Riemann integrable, $|A(y)-A(x)|\le M|y-x|$ makes the accumulation function continuous. At individual points where $f$ is continuous, the difference-quotient proof of Part I still works. However, differentiability at every point does not follow.
+
+For instance, define a function on $[-1,1]$ equal to 0 for $t<0$ and 1 for $t\ge0$. Its accumulation function based at zero is
+
+$$
+A(x)=\begin{cases}0,&x\le0,\\x,&x>0.\end{cases}
+$$
+
+<img src="/images/calculus/05_Integration/step-accumulation.svg" alt="A step function and its continuous accumulation function with a corner at zero" width={800} height={480} />
+
+The function $A$ is continuous, but the left and right derivatives at zero are 0 and 1. Integrability is not the same condition as existence of an antiderivative. Understanding this difference helps distinguish the hypotheses of a theorem from computational procedures when using the integration techniques in the next chapter.

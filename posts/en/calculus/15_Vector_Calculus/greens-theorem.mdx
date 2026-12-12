@@ -1,0 +1,82 @@
+---
+title: "Green's Theorem"
+date: 2026-12-12
+category: '15. Vector_Calculus'
+order: 5
+---
+
+# Connecting a closed boundary to interior variation
+
+Green's theorem converts circulation or outward flux around a plane boundary into an integral of partial derivatives over the region. Let $D$ be a bounded planar region with boundary $C=\partial D$ consisting of finitely many piecewise smooth simple closed curves. Assume $\mathbf F=(P,Q)$ is $C^1$ on an open neighborhood of $\overline D$. Positive boundary orientation leaves the region on the left as one travels. Outer boundaries are therefore counterclockwise and hole boundaries clockwise.
+
+<Callout title="Circulation form of Green's theorem" type="important">
+
+The positively oriented boundary integral equals the integral of the difference of cross-partials over the interior.
+
+</Callout>
+
+
+$$
+\oint_{\partial D}P\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dA.
+$$
+
+
+<img src="/images/calculus/15_Vector_Calculus/green-orientation.svg" alt="Positive orientations of outer and inner boundaries of a region with a hole" width={800} height={480} />
+
+# Proof: cancellation on simple regions
+
+Suppose $D$ is vertically simple, with $a\le x\le b$ and $g_1(x)\le y\le g_2(x)$. The bottom boundary travels right and the top travels left. On vertical edges $dx=0$, so
+
+
+$$
+\begin{aligned}\oint_{\partial D}P\,dx&=\int_a^b[P(x,g_1(x))-P(x,g_2(x))]dx\\&=-\int_a^b\int_{g_1(x)}^{g_2(x)}P_y(x,y)\,dy\,dx.\end{aligned}
+$$
+
+
+If $D$ is horizontally simple, with $c\le y\le d$ and $h_1(y)\le x\le h_2(y)$, its right boundary travels upward and its left boundary downward. Horizontal edges have $dy=0$.
+
+
+$$
+\begin{aligned}\oint_{\partial D}Q\,dy&=\int_c^d[Q(h_2(y),y)-Q(h_1(y),y)]dy\\&=\int_c^d\int_{h_1(y)}^{h_2(y)}Q_x(x,y)\,dx\,dy.\end{aligned}
+$$
+
+
+Adding the two identities proves the result for regions simple in both directions. For a region finitely decomposable into such pieces, apply the theorem on each piece and add. Interior edges occur in opposite directions and cancel. Hole boundaries remain. Extending this argument to general piecewise smooth regions requires suitable domain approximation and justification of convergence of boundary integrals. The proof here covers finitely decomposable regions.
+
+<img src="/images/calculus/15_Vector_Calculus/green-cancellation.svg" alt="Opposite orientations cancel along an edge shared by two subregions" width={800} height={480} />
+
+# Flux form and area formulas
+
+Applying the circulation form to $P\,dy-Q\,dx$ gives the outward flux form.
+
+
+$$
+\oint_{\partial D}\mathbf F\cdot\mathbf n\,ds=\iint_D(P_x+Q_y)\,dA.
+$$
+
+
+Here $\mathbf n$ is the outward unit normal. To compute area choose $P=-y/2$, $Q=x/2$, so $Q_x-P_y=1$, or use $P=0,Q=x$.
+
+
+$$
+A(D)=\frac12\oint_{\partial D}(x\,dy-y\,dx)=\oint_{\partial D}x\,dy.
+$$
+
+
+For the ellipse $x=a\cos t$, $y=b\sin t$, $0\le t\le2\pi$, $a,b>0$, the integrand $x y\,\!\prime-y x\,\!\prime=ab$ gives area $\pi ab$. Clockwise orientation gives a negative result, so check direction.
+
+# Example: converting a boundary integral to a double integral
+
+Let $D$ be the triangle $0\le y\le x\le1$ with $\mathbf F=(-y^2,x^2)$. Then $Q_x-P_y=2x+2y$ and $P_x+Q_y=0$. Circulation and outward flux are therefore
+
+
+$$
+\oint_{\partial D}\mathbf F\cdot d\mathbf r=\int_0^1\int_0^x(2x+2y)\,dy\,dx=1,\qquad\oint_{\partial D}\mathbf F\cdot\mathbf n\,ds=0.
+$$
+
+
+For a direct check, the positive boundary travels $(0,0)\to(1,0)\to(1,1)\to(0,0)$. The first edge contributes zero, the second 1, and the diagonal contributes $-t^2dt+t^2dt=0$. The computations agree. Zero flux does not imply zero circulation.
+
+# Singularities and hole boundaries
+
+The field $(-y,x)/(x^2+y^2)$ from Section 3 is undefined at the origin, so the theorem cannot be applied to the unit disk. Apply it instead to an annulus $a\le r\le b$ with $0<a<b$. Inside, $Q_x-P_y=0$; the outer circle contributes $2\pi$, while the clockwise inner circle contributes $-2\pi$. Their sum is zero. Omitting the inner boundary would be a failure to include the hypotheses and entire boundary, not a failure of the theorem. Green's theorem becomes the planar form of the divergence theorem and a planar special case of Stokes' theorem.

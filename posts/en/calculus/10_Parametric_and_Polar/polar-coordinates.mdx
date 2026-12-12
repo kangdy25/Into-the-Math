@@ -1,0 +1,57 @@
+---
+title: "Polar Coordinates"
+date: 2026-12-12
+category: '10. Parametric_and_Polar'
+order: 4
+---
+
+# Describing position by distance and direction
+
+Cartesian coordinates use displacements along perpendicular directions. In many settings it is more natural to specify how far to move from an origin along a chosen direction. Polar coordinates directly express the structure of rotating objects, circular regions, and phenomena spreading from a center.
+
+The pole is the Cartesian origin $O$. The polar axis is the ray along the positive $x$-axis. The angle $\theta$ is measured in radians counterclockwise from that ray, and $r$ is a signed radial coordinate. If $r>0$, move a distance $r$ in direction $\theta$; if $r<0$, move a distance $|r|$ in the opposite direction. For $r=0$, the result is the pole regardless of angle.
+
+# Coordinates and points
+
+Scaling the unit circle point $(\cos\theta,\sin\theta)$ by $r$ gives the Cartesian coordinates associated with $(r,\theta)$.
+
+$$
+P(r,\theta)=(r\cos\theta,r\sin\theta).
+$$
+
+The actual distance from the origin is therefore $|r|$. The angle specifies a direction, and the radial coordinate has units of length. The angle itself has no length unit.
+
+<img src="/images/calculus/10_Parametric_and_Polar/polar-point.svg" alt="Radial coordinate, angle, and a negative-radius representation of the same point" width={800} height={480} />
+
+# Nonuniqueness of polar coordinates
+
+Periodicity and half-turn identities of the trigonometric functions imply that the following coordinates describe the same point for any integer $k$.
+
+$$
+(r,\theta)\sim(r,\theta+2k\pi)\sim(-r,\theta+(2k+1)\pi).
+$$
+
+The symbol $\sim$ means equality of the associated points, not equality of ordered pairs. For a nonzero point these are all the equivalent representations. Equal distances force equal absolute radial coordinates. If their signs agree, equality of unit directions forces an angle difference that is an integer multiple of $2\pi$. If signs differ, the directions must be opposite and the difference an odd multiple of $\pi$. The origin is exceptional: every $(0,\theta)$ is the same point.
+
+For uniqueness away from the origin, require $r>0$ and $0\le\theta<2\pi$. The interval is half-open because $0$ and $2\pi$ represent the same direction. Another convention is $-\pi<\theta\le\pi$, but a calculation should use its chosen convention consistently.
+
+# Example: negative radius and angle normalization
+
+Express the point $(-2,-\pi/6)$ using a positive radius and a standard angle. Changing the sign of the radius and adding $\pi$ gives $(2,5\pi/6)$. Cartesian conversion verifies this:
+
+$$
+\begin{aligned}
+(-2\cos(-\pi/6),-2\sin(-\pi/6))&=(-\sqrt3,1),\\
+(2\cos(5\pi/6),2\sin(5\pi/6))&=(-\sqrt3,1).
+\end{aligned}
+$$
+
+Replacing a negative angle by a positive one arbitrarily or taking the absolute value of the radius alone can change the point. Radius sign and direction must be handled together.
+
+# Coordinate curves and small displacements
+
+The equation $r=c>0$ represents a circle of radius $c$. For $\theta=\alpha$, restricting $r\ge0$ produces a ray from the origin, while allowing all real $r$ produces the whole line through the origin. Unlike the parallel grid lines of Cartesian coordinates, polar coordinate curves consist of mutually perpendicular circles and rays.
+
+<img src="/images/calculus/10_Parametric_and_Polar/polar-grid.svg" alt="Polar grid of concentric circles and radial rays" width={800} height={480} />
+
+With radius fixed, an angle change $\Delta\theta$ produces an arc of length $|r\Delta\theta|$. With angle fixed, changing radius gives displacement of magnitude $|\Delta r|$. Combining these perpendicular contributions for simultaneous small changes underlies the polar arc length formula. A given angular width also corresponds to a larger region at greater radius, a fact essential to the area formula and the change of variables in Chapter 14.

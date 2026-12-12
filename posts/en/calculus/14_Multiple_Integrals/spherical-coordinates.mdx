@@ -1,0 +1,77 @@
+---
+title: "Spherical Coordinates"
+date: 2026-12-12
+category: '14. Multiple_Integrals'
+order: 7
+---
+
+
+# Describing space with a distance and two angles
+
+Our convention for spherical coordinates is $(\rho,\theta,\phi)$, where $\rho$ is distance from the origin, $\theta$ the azimuth in the $xy$-plane, and $\phi$ the polar angle measured from the positive $z$-axis. Other texts may interchange the angle names, so check definitions rather than symbols. Set $\rho\ge0$, $0\le\theta<2\pi$, $0\le\phi\le\pi$. Since the planar projection has length $\rho\sin\phi$,
+
+
+
+$$
+\begin{aligned}x&=\rho\sin\phi\cos\theta,\\y&=\rho\sin\phi\sin\theta,\\z&=\rho\cos\phi,\qquad \rho=\sqrt{x^2+y^2+z^2}.\end{aligned}
+$$
+
+For $\rho>0$, $\phi=\arccos(z/\rho)$. Determine $\theta$ from the quadrant of the planar projection. At the origin neither angle is unique, and on the $z$-axis the azimuth is not unique. The surface $\rho=c>0$ is a sphere, $\phi=c$ a cone extending from the origin (a plane for polar angle $\pi/2$), and $\theta=c$ a half-plane. For example, $(1,1,\sqrt2)$ has coordinates $(2,\pi/4,\pi/4)$. Unlike latitude, the polar angle is $\pi/2$ at the equator.
+
+<img src="/images/calculus/14_Multiple_Integrals/spherical-point.svg" alt="Spatial meanings of polar angle, azimuth, and radial distance" width={800} height={480} />
+
+# Three directional lengths and the volume element
+
+A small radial change corresponds to length $d\rho$, a polar-angle change to $\rho\,d\phi$, and an azimuthal change to $\rho\sin\phi\,d\theta$. These three directions are mutually orthogonal. To verify this, differentiate the transformation $T(\rho,\theta,\phi)$ in each variable:
+
+
+
+$$
+\begin{aligned}T_\rho&=(\sin\phi\cos\theta,\sin\phi\sin\theta,\cos\phi),\\T_\theta&=\rho\sin\phi(-\sin\theta,\cos\theta,0),\\T_\phi&=\rho(\cos\phi\cos\theta,\cos\phi\sin\theta,-\sin\phi).\end{aligned}
+$$
+
+Each pair has zero dot product, and their norms are respectively $1$, $\rho\sin\phi$, and $\rho$. The differential approximates a small coordinate cell by a rectangular box, whose volume is the product of the three lengths. Section 8 states the general theorem that makes this approximation into an integration formula. Hence the spherical volume element is
+
+
+
+$$
+dV=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta.
+$$
+
+<img src="/images/calculus/14_Multiple_Integrals/spherical-cell.svg" alt="The three directional lengths of a spherical coordinate cell" width={800} height={480} />
+
+The vanishing factor $\sin\phi$ at the poles reflects the fact that changing azimuth does not move the point. The transformation is singular at the origin and the axis, but these sets have zero volume. For continuous functions on bounded solids, apply the theorem away from them and let the removed volume tend to zero. Choose angle ranges without multiple coverage and use radians.
+
+# Example: volumes of a ball and a spherical sector
+
+For an origin-centered ball of radius $R>0$, all three bounds are constant, so the integral separates.
+
+
+
+$$
+V=\int_0^{2\pi}\int_0^\pi\int_0^R\rho^2\sin\phi\,d\rho\,d\phi\,d\theta=\frac{4\pi R^3}3.
+$$
+
+Next find the portion of the unit ball satisfying $z\ge\sqrt{x^2+y^2}$. This inequality becomes $\rho\cos\phi\ge\rho\sin\phi$, so away from the origin it requires $0\le\phi\le\pi/4$. The azimuth makes one turn and $0\le\rho\le1$.
+
+<img src="/images/calculus/14_Multiple_Integrals/sphere-cone.svg" alt="Spherical sector inside the unit ball above a cone" width={800} height={480} />
+
+
+
+$$
+V=\frac{2\pi}3\left(1-\frac{\sqrt2}2\right).
+$$
+
+This is the fraction $(1-\sqrt2/2)/2$ of the unit ball. More generally, the solid angle of a directional range is its area on the unit sphere, $\Omega=\int\int\sin\phi\,d\phi\,d\theta$. The spherical sector of radius $R$ has volume $R^3\Omega/3$. Solid angle is measured in steradians; the full sphere subtends $4\pi$ steradians.
+
+# Example: integrating a central singularity
+
+For a function $f=\rho^{-p}$ singular at the origin of the unit ball, first integrate over the part with radius greater than $\epsilon$. Away from the origin the transformation is valid, and the angular integral equals $4\pi$.
+
+
+
+$$
+\iiint_{\epsilon\le\rho\le1}\rho^{-p}\,dV=4\pi\int_\epsilon^1\rho^{2-p}\,d\rho.
+$$
+
+For $p<3$, the limit is $4\pi/(3-p)$; for $p=3$ it diverges logarithmically, and for $p>3$ it diverges as a power. The convergence thresholds in dimensions 1, 2, and 3 are respectively 1, 2, and 3 because the radial power in the volume element changes. For example, an inverse-square function is volume-integrable near the origin in three dimensions but not area-integrable in two. Convergence at infinite radial distance instead requires $p>3$; do not confuse the two conditions.

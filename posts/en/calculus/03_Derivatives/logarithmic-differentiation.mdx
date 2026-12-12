@@ -1,0 +1,75 @@
+---
+title: 'Logarithmic Differentiation'
+date: 2026-12-11
+category: '03. Derivatives'
+order: 12
+---
+
+# Transforming products into sums before differentiating
+
+When several factors are multiplied or an exponent depends on the variable, logarithmic properties may be more useful than repeated application of the product rule. Logarithmic differentiation transforms the original function by a logarithm, applies the chain rule, and recovers the original derivative.
+
+Assume $f$ is differentiable and nonzero on an open interval. Continuity implies it has constant sign there. For positive $f$ use $\ln f$, and for negative $f$ use $\ln(-f)$. Both cases are expressed by
+
+$$
+\frac{d}{dx}\ln|f(x)|=\frac{f'(x)}{f(x)}.
+$$
+
+Thus $f'(x)=f(x)D(\ln|f(x)|)$. The ratio $f'/f$ is the rate relative to the current function value. If the original function is measured in kg and input in s, this ratio has units of inverse seconds. For a dimensional quantity, take the logarithm of a dimensionless ratio to a fixed reference quantity with the same units. The reference is constant, so the derivative formula is unchanged.
+
+# Example: nested products and quotients
+
+For $x>0$, differentiate
+
+$$
+y=\frac{x^3\sqrt{x+1}}{(x+2)^4}.
+$$
+
+All factors are positive on this interval, allowing the product and quotient properties of logarithms.
+
+$$
+\ln y=3\ln x+\frac12\ln(x+1)-4\ln(x+2).
+$$
+
+Differentiate both sides and multiply by $y$.
+
+$$
+\begin{aligned}
+\frac{y'}y&=\frac3x+\frac1{2(x+1)}-\frac4{x+2},\\
+y'&=\frac{x^3\sqrt{x+1}}{(x+2)^4}
+\left(\frac3x+\frac1{2(x+1)}-\frac4{x+2}\right).
+\end{aligned}
+$$
+
+At $x=1$, $y=\sqrt2/81$ and the relative rate is $3+1/4-4/3=23/12$. Hence $y'=23\sqrt2/972$. This form exhibits the relative contribution of each factor without expanding the products and quotients.
+
+# A variable base and a variable exponent
+
+If $u(x)>0$ and both $u,v$ are differentiable, define $y=u(x)^{v(x)}$ as $e^{v(x)\ln u(x)}$. Then
+
+$$
+\begin{aligned}
+\ln y&=v\ln u,\\
+y'&=u^v\left(v'\ln u+v\frac{u'}u\right).
+\end{aligned}
+$$
+
+This includes both the general power and exponential derivative formulas. If $v$ is constant, $v'=0$; if $u$ is a positive constant, $u'=0$. When both vary, both terms must be included.
+
+For example, for $y=x^x$ ($x>0$), we have $\ln y=x\ln x$, so
+
+$$
+y'=x^x(\ln x+1).
+$$
+
+At $x=1$, both the function value and derivative equal 1. Neither the fixed-exponent power rule nor the fixed-base exponential rule alone produces this result.
+
+# Handling zeros of the original function
+
+For $f(x)=(x-1)^2(x+2)$ and $x\ne1,-2$,
+
+$$
+D(\ln|f(x)|)=\frac2{x-1}+\frac1{x+2}.
+$$
+
+Thus on those intervals $f'(x)=2(x-1)(x+2)+(x-1)^2=3(x-1)(x+1)$. But the logarithmic derivation is invalid at the two zeros. Applying the product rule directly to the original polynomial gives the same derivative for all real numbers, with $f'(1)=0$ and $f'(-2)=9$. Extending a logarithmically derived result to excluded points requires a separate justification of this kind.

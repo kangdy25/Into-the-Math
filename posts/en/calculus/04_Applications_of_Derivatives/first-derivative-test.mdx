@@ -1,0 +1,61 @@
+---
+title: "The First Derivative Test"
+date: 2026-12-12
+category: '04. Applications_of_Derivatives'
+order: 5
+---
+
+# Changes of direction near critical points
+
+Fermat's theorem identifies candidates for extrema without deciding whether they are genuine extrema. The first derivative test compares how the function behaves to the left and right of a candidate. It uses monotonicity from the mean value theorem rather than relying on a derivative at a single point.
+
+<Callout title="The first derivative test" type="default">
+
+Suppose $f$ is continuous on an open interval containing $c$ and differentiable there except possibly at $c$. For a sufficiently small $\delta>0$, assume the derivative signs on $(c-\delta,c)$ and $(c,c+\delta)$ are as follows:
+
+| Left | Right | Conclusion |
+|---|---|---|
+| $+$ | $-$ | Strict local maximum |
+| $-$ | $+$ | Strict local minimum |
+| $+$ | $+$ | No extremum |
+| $-$ | $-$ | No extremum |
+
+</Callout>
+
+For instance, if $f'>0$ on the left, apply the mean value theorem to $[x,c]$ for each nearby $x<c$. Continuity at $c$ and interior differentiability imply $f(c)-f(x)>0$. If $f'<0$ on the right, applying the theorem to $[c,x]$ gives $f(x)-f(c)<0$. Values on both sides are smaller than $f(c)$. The remaining cases follow similarly. The argument does not require differentiability at $c$ itself.
+
+# Example: a polynomial sign chart
+
+Analyze $f(x)=x^3-3x^2+2$.
+
+$$
+f'(x)=3x(x-2).
+$$
+
+The critical numbers are zero and two. The factors give the following signs.
+
+| Interval | Derivative | Behavior |
+|---|---|---|
+| $(-\infty,0)$ | $+$ | Increasing |
+| $(0,2)$ | $-$ | Decreasing |
+| $(2,\infty)$ | $+$ | Increasing |
+
+The local maximum value is two at $x=0$, and the local minimum is negative two at $x=2$. The cubic is unbounded above and below, so neither value is an absolute extremum.
+
+<img src="/images/calculus/04_Applications_of_Derivatives/first-derivative-test.svg" alt="A cubic with three monotonic intervals and a local maximum at x=0 and minimum at x=2" width={800} height={480} />
+
+Testing a representative point is safe only when there is a reason the sign cannot change within the interval. Here the derivative is continuous and has no zeros inside each interval, so the intermediate value theorem guarantees a constant sign. General derivatives need not be continuous; isolated numerical samples alone are not a proof.
+
+# Nondifferentiable extrema and holes in the domain
+
+For $f(x)=|x-2|+1$, the derivative is negative one when $x<2$ and one when $x>2$. Continuity at $x=2$ allows the test, giving a local minimum value of one. In contrast, for $f(x)=1/x^2$, zero is not only a point where the derivative is absent: the function itself is undefined there. It is neither an extremum point nor a critical number. Checking the domain prevents mistaking an asymptote for an extremum.
+
+# When derivative signs are not constant
+
+The test is sufficient, not necessary. Define $f(0)=0$ and $f(x)=x^4(2+\sin(1/x))$ for $x\ne0$. Since $f(x)\ge x^4>0$, zero is a strict minimum. However,
+
+$$
+f'(x)=4x^3(2+\sin(1/x))-x^2\cos(1/x)
+$$
+
+ takes both positive and negative values arbitrarily close to zero on the right. Substituting $x=1/(2n\pi)$ and $x=1/((2n+1)\pi)$ gives opposite signs for sufficiently large positive integers $n$. An extremum can therefore exist by definition even when a simple sign chart cannot classify it.

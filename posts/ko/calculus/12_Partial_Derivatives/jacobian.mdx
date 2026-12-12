@@ -1,0 +1,68 @@
+---
+title: "야코비안"
+date: 2026-12-12
+category: '12. Partial_Derivatives'
+order: 11
+---
+
+# 벡터값 함수의 미분행렬
+
+스칼라값 함수는 하나의 그래디언트로 일차 변화를 나타낼 수 있지만 여러 출력이 있는 함수에는 각 출력의 변화율이 모두 필요합니다. $\mathbf F:U\subseteq\mathbb R^n\to\mathbb R^m$의 성분을 $F_1,\ldots,F_m$이라고 합니다. 모든 편도함수가 존재할 때 야코비 행렬(Jacobian matrix)은 출력 성분을 행으로, 입력 성분을 열로 배열합니다.
+
+$$
+J_{\mathbf F}(\mathbf x)=\begin{pmatrix}\frac{\partial F_1}{\partial x_1}&\cdots&\frac{\partial F_1}{\partial x_n}\\\vdots&\ddots&\vdots\\\frac{\partial F_m}{\partial x_1}&\cdots&\frac{\partial F_m}{\partial x_n}\end{pmatrix}\in\mathbb R^{m\times n}.
+$$
+
+각 행은 해당 성분 그래디언트의 전치이고 각 열은 하나의 입력 방향으로 변화시킨 전체 출력벡터의 편도함수입니다. 성분들이 전미분 가능하면 유한 개의 나머지항을 벡터로 모아도 노름을 증분 노름으로 나눈 극한은 0입니다. 따라서 야코비 행렬은 전미분의 행렬 표현입니다.
+
+$$
+\mathbf F(\mathbf a+\mathbf h)=\mathbf F(\mathbf a)+J_{\mathbf F}(\mathbf a)\mathbf h+o(\|\mathbf h\|).
+$$
+
+편미분만 존재하는 점에서는 행렬을 적을 수 있어도 위의 근사식이 성립하지 않을 수 있습니다. 그래디언트는 스칼라 함수의 열벡터, 그 야코비안은 한 행의 행렬이라는 관례를 유지합니다.
+
+# 예제: 입력 두 개와 출력 세 개
+
+함수 $\mathbf F(x,y)=(x^2+xy,\sin y,e^x)$를 생각합니다. 각 출력에 대해 두 편미분을 구하면
+
+$$
+J_{\mathbf F}(x,y)=\begin{pmatrix}2x+y&x\\0&\cos y\\e^x&0\end{pmatrix}.
+$$
+
+$(0,0)$에서 출력은 $(0,0,1)$이고 야코비 행렬의 두 열은 $(0,0,1)^T$와 $(0,1,0)^T$입니다. 입력 증분이 $(0.01,-0.02)$이면 출력의 일차 예측은 다음과 같습니다.
+
+$$
+\mathbf F(0.01,-0.02)\approx(0,-0.02,1.01).
+$$
+
+실제 첫 번째 출력은 $-0.0001$이고 나머지는 $\sin(-0.02)$와 $e^{0.01}$입니다. 일차 근사에서 어떤 행이 0이라는 사실은 해당 출력의 고차 변화까지 0임을 의미하지 않습니다. 이 예의 $3\times2$ 행렬에는 행렬식이 정의되지 않습니다. 야코비 행렬과 야코비 행렬식은 구분해야 합니다.
+
+# 좌표 변환과 국소적 격자
+
+극좌표에서 직교좌표로의 변환 $\mathbf P(r,\theta)=(r\cos\theta,r\sin\theta)$를 예로 듭니다. 각 열은 반지름과 각도의 변화에 따른 위치변화를 나타냅니다.
+
+$$
+J_{\mathbf P}=\begin{pmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{pmatrix},\qquad \det J_{\mathbf P}=r.
+$$
+
+$r>0$에서 첫째 열은 길이 1인 반지름 방향, 둘째 열은 길이 $r$인 원주 접선 방향입니다. 두 열은 직교하며 작은 입력 직사각형은 일차 근사에서 두 열을 변으로 하는 평행사변형으로 변환됩니다. 두 변의 길이와 각도에서 면적의 국소 비율이 $r$임을 확인할 수 있습니다.
+
+<img src="/images/calculus/12_Partial_Derivatives/jacobian-polar.svg" alt="극좌표 격자 조각과 야코비안의 일차 평행사변형" width={800} height={480} />
+
+$r=0$에서는 각도를 바꾸어도 같은 원점이 나오므로 두 번째 열이 0이 됩니다. 행렬식이 0인 것은 선형 근사가 한 방향의 정보를 잃는다는 뜻입니다. 일반적으로 정사각 미분행렬이 가역일 때 국소 역함수가 존재한다는 정리는 $C^1$ 가정 아래의 역함수 정리이며 여기서 증명하지 않습니다. Chapter 14에서는 행렬식의 절댓값을 적분의 면적 및 부피 변화율로 사용합니다.
+
+# 합성 및 역전파의 행렬 예제
+
+$\mathbf G(s,t)=(s+t,st)$, $L(u,v)=u^2+3v$를 합성합니다. $(s,t)=(1,2)$에서 $\mathbf G=(3,2)$이며
+
+$$
+J_{\mathbf G}=\begin{pmatrix}1&1\\2&1\end{pmatrix},\qquad J_L=\begin{pmatrix}6&3\end{pmatrix}.
+$$
+
+연쇄법칙으로 $J_{L\circ\mathbf G}=J_L J_{\mathbf G}=(12,9)$입니다. 열벡터 그래디언트로 나타내면 전치의 곱 순서가 뒤집힙니다.
+
+$$
+\nabla(L\circ\mathbf G)=J_{\mathbf G}^T\nabla L=\begin{pmatrix}12\\9\end{pmatrix}.
+$$
+
+이 값은 $L\circ\mathbf G=(s+t)^2+3st$를 직접 미분한 결과와 같습니다. 스칼라 손실에 대한 역전파는 전체 합성행렬을 명시적으로 저장하지 않고 각 단계의 전치 야코비안과 전달된 그래디언트의 곱을 구할 수 있습니다. 이때 입력과 출력의 차원을 정확히 추적하면 곱의 방향 오류를 예방할 수 있습니다.

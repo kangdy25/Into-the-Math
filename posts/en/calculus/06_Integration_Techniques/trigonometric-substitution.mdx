@@ -1,0 +1,72 @@
+---
+title: "Trigonometric Substitution"
+date: 2026-12-12
+category: '06. Integration_Techniques'
+order: 4
+---
+
+# Choosing a variable to remove a radical
+
+Trigonometric substitution simplifies a quadratic expression inside a square root using a trigonometric identity. Ordinary substitution often starts by finding an inner derivative; trigonometric substitution frequently expresses the original variable $x$ itself as a function of an angle. Determine the original domain and the new variable's range first so that absolute values arising from square roots are handled correctly.
+
+# Three basic structures
+
+Let $a>0$. Choose the substitution according to the type of radical.
+
+$$
+\begin{aligned}\sqrt{a^2-x^2}:&\quad x=a\sin\theta,\\\sqrt{a^2+x^2}:&\quad x=a\tan\theta,\\\sqrt{x^2-a^2}:&\quad x=a\sec\theta.\end{aligned}
+$$
+
+The first uses $1-\sin^2\theta=\cos^2\theta$. Since $\cos\theta\ge0$ for $-\pi/2\le\theta\le\pi/2$, the radical becomes $a\cos\theta$. The second uses $1+\tan^2\theta=\sec^2\theta$. Since $\sec\theta>0$ on $-\pi/2<\theta<\pi/2$, the radical becomes $a\sec\theta$.
+
+For the third, when $x>a$, choose $0<\theta<\pi/2$ to obtain $\sqrt{x^2-a^2}=a\tan\theta$. When $x<-a$, it is convenient to use $x=-a\sec\theta$ with the same positive angle range. In general, $\sqrt{a^2\tan^2\theta}=a|\tan\theta|$; the sign must be checked before removing the absolute value.
+
+<img src="/images/calculus/06_Integration_Techniques/substitution-triangles.svg" alt="Right-triangle sides and angle θ for the three substitutions with positive x" width={800} height={480} />
+
+The triangles show ratios for positive $x$. For negative $x$, use the signs of trigonometric functions and the appropriate angle range rather than assigning negative lengths to triangle sides.
+
+# Example: a circular cross-section
+
+For $\int\sqrt{9-x^2}\,dx$, let $x=3\sin\theta$. Then $dx=3\cos\theta\,d\theta$ and $\sqrt{9-x^2}=3\cos\theta$. On the open interval $-3<x<3$,
+
+$$
+\begin{aligned}\int\sqrt{9-x^2}\,dx&=9\int\cos^2\theta\,d\theta\\&=\frac92\theta+\frac94\sin2\theta+C.\end{aligned}
+$$
+
+Because $\theta=\arcsin(x/3)$ and $\sin2\theta=2\sin\theta\cos\theta=2x\sqrt{9-x^2}/9$,
+
+$$
+\int\sqrt{9-x^2}\,dx=\frac{x}{2}\sqrt{9-x^2}+\frac92\arcsin(x/3)+C.
+$$
+
+The original function is continuous on $[-3,3]$. For the definite integral, transform the angular limits to $-\pi/2$ and $\pi/2$, obtaining $9\pi/2$, the area of the upper semicircle of radius 3. The derivative of the substitution vanishes at the endpoints, which does not invalidate the definite substitution theorem.
+
+# Example: a reciprocal power of a sum of squares
+
+Apply $x=2\tan\theta$ to $\int (x^2+4)^{-3/2}\,dx$. Then $dx=2\sec^2\theta\,d\theta$ and $(x^2+4)^{3/2}=8\sec^3\theta$.
+
+$$
+\begin{aligned}\int\frac{dx}{(x^2+4)^{3/2}}&=\frac14\int\cos\theta\,d\theta\\&=\frac14\sin\theta+C\\&=\frac{x}{4\sqrt{x^2+4}}+C.\end{aligned}
+$$
+
+The last expression follows from $\sin\theta=x/\sqrt{x^2+4}$. Differentiation combines the two numerator terms to recover $(x^2+4)^{-3/2}$. The result holds on the entire real line.
+
+# Example: a difference of squares in the denominator
+
+For $\int dx/\sqrt{x^2-4}$, first assume $x>2$. With $x=2\sec\theta$, we have $dx=2\sec\theta\tan\theta\,d\theta$ and the radical is $2\tan\theta$.
+
+$$
+\begin{aligned}\int\frac{dx}{\sqrt{x^2-4}}&=\int\sec\theta\,d\theta\\&=\ln|\sec\theta+\tan\theta|+C\\&=\ln|x+\sqrt{x^2-4}|+C.\end{aligned}
+$$
+
+The final step absorbs $\ln 2$ into the constant. For $x<-2$, differentiating the same final expression also gives the correct integrand. Indeed, writing $s=\sqrt{x^2-4}$ gives $s'=x/s$ and $(1+s')/(x+s)=1/s$. The expression $x+s$ never vanishes on the negative branch either, so the absolute value in the logarithm matters. Integration constants on the two connected intervals are independent.
+
+# Completing the square and choosing a method
+
+When the radical does not initially have a standard form, complete the square. For instance, $x^2+6x+13=(x+3)^2+4$. Substituting $u=x+3$ first reduces the following example to the reciprocal-power integral already evaluated.
+
+$$
+\int\frac{dx}{(x^2+6x+13)^{3/2}}=\frac{x+3}{4\sqrt{x^2+6x+13}}+C.
+$$
+
+Trigonometric substitution is not always the shortest method. The integral $\int x\sqrt{9-x^2}\,dx$ admits the direct substitution $u=9-x^2$, making the introduction of an angle unnecessary. Inspect the original differential structure first, and use trigonometric substitution when the radical itself is the obstacle. For definite integrals, always check the correspondence between the original and angular intervals and the presence of singularities.

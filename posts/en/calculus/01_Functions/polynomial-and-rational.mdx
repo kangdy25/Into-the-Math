@@ -1,0 +1,75 @@
+---
+title: 'Polynomial and Rational Functions'
+date: 2026-12-11
+category: '01. Functions'
+order: 7
+---
+
+# Polynomial structure and degree
+
+A polynomial function is a finite linear combination of nonnegative integer powers. For real coefficients $a_0,\ldots,a_n$, write
+
+$$
+P(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_0
+$$
+
+If $a_n\ne0$, its degree is $n$. The zero polynomial is the special case in which every coefficient is zero; we leave its degree unspecified here. The natural domain is all real numbers. Negative integer powers and fractional powers are generally not polynomial terms. For example, $x^2-3x+2$ is a polynomial, whereas $x^{-1}+x^{1/2}$ is not.
+
+## Zeros and factors
+
+If $P(r)=0$, then $r$ is a zero. By the polynomial division algorithm, there exist a polynomial $Q$ and constant $c$ such that $P(x)=(x-r)Q(x)+c$. Substituting $x=r$ gives $c=P(r)$. Thus $P(r)=0$ if and only if $x-r$ is a factor of $P$; this is the factor theorem.
+
+A zero $r$ has multiplicity $m$ when $P(x)=(x-r)^mQ(x)$ with $Q(r)\ne0$. By continuity of polynomials, the sign of $Q$ is constant near $r$. Consequently, the graph crosses the horizontal axis when $m$ is odd and does not change sign when $m$ is even. The precise definition of continuity is developed in the next chapter.
+
+For example, $P(x)=(x+1)(x-2)^2$ has zeros $-1$ and 2 with multiplicities 1 and 2, respectively. It is negative for $x<-1$ and positive for $-1<x<2$ and $x>2$. Its leading term is $x^3$, so it grows without bound positively at the right end and negatively at the left end.
+
+## The role of the leading term
+
+For $x\ne0$, $P(x)/x^n=a_n+a_{n-1}/x+\cdots+a_0/x^n$. As $|x|$ grows, terms whose denominators are positive powers of $x$ approach zero. Thus the leading term controls the sign and magnitude of a polynomial far from the origin. This is a statement about approximation, not an identity $P(x)=a_nx^n$ at every input.
+
+# Rational functions and excluded inputs
+
+A rational function is a quotient of polynomials $P,Q$, with $Q$ not the zero polynomial:
+
+$$
+R(x)=\frac{P(x)}{Q(x)},\qquad Q(x)\ne0.
+$$
+
+Its natural domain excludes all real zeros of the denominator. Common factors of the numerator and denominator may be canceled algebraically, but the original domain must be retained. The type of discontinuity at an excluded input may depend on whether a denominator zero remains after cancellation.
+
+## Example: an omitted point and asymptotes
+
+The domain of
+
+$$
+R(x)=\frac{x^2-1}{(x-1)(x-2)}
+$$
+
+is $\mathbb R\setminus\{1,2\}$. For $x\ne1,2$,
+
+$$
+R(x)=\frac{x+1}{x-2}=1+\frac3{x-2}.
+$$
+
+As $x$ approaches 1, values approach $-2$, but the function value itself does not exist. The point $(1,-2)$ is therefore marked with an open circle. At $x=2$, the denominator remains zero after cancellation; function values grow without bound positively on the right and negatively on the left. The line $x=2$ is a vertical asymptote. As $|x|$ increases, $3/(x-2)$ approaches zero, so $y=1$ is a horizontal asymptote.
+
+<img src="/images/calculus/01_Functions/rational-function.svg" alt="Rational function with a hole at x=1, vertical asymptote x=2, and horizontal asymptote y=1" width={800} height={480} />
+
+The $x$-intercept is $(-1,0)$ and the $y$-intercept is $(0,-1/2)$. The denominator zeros 1 and 2 cannot be intercepts. Even when drawing the simplified expression, we must mark the omitted point.
+
+# Degrees of quotients and polynomial division
+
+Let $m,n$ be the degrees of $P,Q$, respectively. If $P$ is nonzero, dividing numerator and denominator by $x^n$ reveals the behavior for large $|x|$. If $m<n$, the quotient approaches zero; if $m=n$, it approaches the ratio of leading coefficients. If $m>n$, polynomial division gives a quotient $S$ and remainder $T$:
+
+$$
+\frac{P(x)}{Q(x)}=S(x)+\frac{T(x)}{Q(x)},
+\qquad \deg T<\deg Q
+$$
+
+If the remainder is zero, the final term is zero. Otherwise it approaches zero as $|x|$ increases. For example,
+
+$$
+\frac{x^2+2x+3}{x-1}=x+3+\frac6{x-1}
+$$
+
+so $y=x+3$ is an oblique asymptote. The algebraic structure of polynomial and rational functions will be used in limit calculations, curve analysis, and integration by partial fractions.

@@ -1,0 +1,73 @@
+---
+title: "Riemann Sums"
+date: 2026-12-12
+category: '05. Integration'
+order: 5
+---
+
+# Partitions and sample points
+
+The previous section divided an interval into equal pieces. However, a function may vary more rapidly in one region than another, so equal widths are not essential. A Riemann sum represents accumulation using an arbitrary finite partition and sample points.
+
+For a closed interval with $a<b$, a partition $P$ is a finite ordered sequence of points:
+
+$$
+P:\quad a=x_0<x_1<\cdots<x_n=b.
+$$
+
+The width of each subinterval $[x_{i-1},x_i]$ is $\Delta x_i=x_i-x_{i-1}$, and its selected sample point, or tag, is $\xi_i$. The mesh of a partition is its largest width:
+
+$$
+\|P\|=\max_{1\le i\le n}\Delta x_i.
+$$
+
+<Callout title="Riemann sum" type="default">
+
+For a function $f:[a,b]\to\mathbb R$, a partition $P$, and tags $\xi_i\in[x_{i-1},x_i]$, the Riemann sum is the finite sum
+
+$$
+S(f,P,\xi)=\sum_{i=1}^n f(\xi_i)\Delta x_i.
+$$
+
+</Callout>
+
+Negative function values contribute negative terms. A Riemann sum itself is a finite real number for a fixed partition. The definite integral is defined when such sums possess a limit independent of the choice of partitions and tags. Increasing the number of pieces alone does not imply that all widths shrink. For instance, repeatedly dividing only the second half of $[0,1]$ while leaving $[0,1/2]$ intact keeps $\|P\|=1/2$.
+
+# Example: A nonuniform partition
+
+Consider $f(x)=x^2$ on $[0,2]$ with partition points 0, 0.5, 1.5, and 2. The widths are $1/2,1,1/2$. Choosing midpoints as tags gives $1/4,1,7/4$.
+
+$$
+\begin{aligned}
+S&=\left(\frac14\right)^2\frac12+1^2\cdot1+\left(\frac74\right)^2\frac12\\
+&=\frac{41}{16}.
+\end{aligned}
+$$
+
+<img src="/images/calculus/05_Integration/riemann-sums.svg" alt="Three rectangles of widths 0.5, 1, and 0.5 with midpoint tags" width={800} height={480} />
+
+This is an exact Riemann sum, but not necessarily the exact integral. Applying the preceding section's sum-of-squares calculation to $[0,2]$ gives a limiting value of $8/3$. The error of this approximation is $8/3-41/16=5/48$.
+
+# Upper and lower sums
+
+For a bounded function $f$, define $m_i=\inf f$ and $M_i=\sup f$ over the respective subinterval. Here inf and sup denote the greatest lower bound and least upper bound on that subinterval. If the function is not continuous, these bounds need not be attained.
+
+$$
+L(f,P)=\sum_{i=1}^n m_i\Delta x_i,\qquad U(f,P)=\sum_{i=1}^n M_i\Delta x_i.
+$$
+
+Every selection of tags satisfies $L(f,P)\le S(f,P,\xi)\le U(f,P)$. Adding partition points is called refinement. Under refinement a lower sum cannot decrease and an upper sum cannot increase: the infimum on a smaller interval is at least the original infimum, and the supremum is at most the original supremum. Any two partitions have a common refinement containing all their points. Thus the lower sum for one partition cannot exceed the upper sum for any other partition.
+
+## Oscillation of a continuous function
+
+A continuous function on a closed bounded interval is uniformly continuous. Given any positive $\eta$, there is a $\delta>0$ that works throughout the interval: $|x-y|<\delta$ implies $|f(x)-f(y)|<\eta$.
+
+This theorem can be proved using the Bolzano–Weierstrass theorem (every bounded real sequence has a convergent subsequence). If uniform continuity failed, for some $\eta>0$ one could repeatedly choose points with $|x_k-y_k|<1/k$ but $|f(x_k)-f(y_k)|\ge\eta$. Select a convergent subsequence of $x_k$; the corresponding $y_k$ converge to the same point. The limit belongs to the closed interval, and continuity forces the difference in function values to approach zero, a contradiction. We use Bolzano–Weierstrass here as a result from sequence theory.
+
+Consequently, if $\|P\|<\delta$, each subinterval satisfies $M_i-m_i\le\eta$, and
+
+$$
+U(f,P)-L(f,P)\le\eta(b-a).
+$$
+
+All choices of tags are therefore confined to a narrow range of values. The next section connects this observation with a rigorous criterion for integrability.

@@ -1,0 +1,84 @@
+---
+title: "The Hessian"
+date: 2026-12-12
+category: '12. Partial_Derivatives'
+order: 12
+---
+
+# How the gradient changes
+
+First derivatives describe local slopes; second derivatives describe how those slopes vary with position. For a scalar function $f:U\subseteq\mathbb R^n\to\mathbb R$ whose first partials themselves have partial derivatives, the Hessian is the Jacobian of the gradient.
+
+$$
+H_f=J_{\nabla f},\qquad (H_f)_{ij}=\partial_j(\partial_i f).
+$$
+
+With the subscript convention established earlier, the two-variable Hessian is
+
+$$
+H_f=\begin{pmatrix}f_{xx}&f_{xy}\\f_{yx}&f_{yy}\end{pmatrix}.
+$$
+
+For a $C^2$ function, equality of mixed partials gives $H_f^T=H_f$, so the Hessian is symmetric. Existence of all second partials alone does not guarantee symmetry: the counterexample in the higher-partials section has unequal off-diagonal entries at the origin. A general Jacobian may be rectangular, whereas a scalar function’s Hessian is square with dimension equal to the input dimension.
+
+# Derivation of second-order directional change
+
+Assume $f$ is $C^2$ and define $\phi(t)=f(\mathbf a+t\mathbf v)$ near $\mathbf a$ along a line, with $\mathbf v$ fixed. Applying the chain rule twice yields
+
+$$
+\begin{aligned}\phi\prime(t)&=\nabla f(\mathbf a+t\mathbf v)^T\mathbf v,\\\phi\prime\prime(t)&=\mathbf v^T H_f(\mathbf a+t\mathbf v)\mathbf v.\end{aligned}
+$$
+
+Thus $\phi\prime\prime(0)=\mathbf v^T H_f(\mathbf a)\mathbf v$. A unit vector gives a second-order rate per squared unit input distance; a general vector gives the second derivative with respect to the parameter. On a curved path the velocity itself changes, producing an additional term. For a twice differentiable path $\mathbf r(t)$,
+
+$$
+\frac{d^2}{dt^2} f(\mathbf r(t))=\mathbf r\prime(t)^T H_f(\mathbf r(t))\mathbf r\prime(t)+\nabla f(\mathbf r(t))\cdot\mathbf r\prime\prime(t).
+$$
+
+The acceleration term is zero for a straight line. This distinguishes repeated differentiation in a fixed direction from the second derivative along an arbitrary path.
+
+# Example: a quadratic with a mixed term
+
+For $f(x,y)=x^2+3xy+2y^2$, the gradient and Hessian are
+
+$$
+\nabla f=\begin{pmatrix}2x+3y\\3x+4y\end{pmatrix},\qquad H_f=\begin{pmatrix}2&3\\3&4\end{pmatrix}.
+$$
+
+Both diagonal entries are positive, so the second-order rate is positive along each coordinate axis. But in the direction $(2,-1)/\sqrt5$, the second-order rate is
+
+$$
+\frac15\begin{pmatrix}2&-1\end{pmatrix}\begin{pmatrix}2&3\\3&4\end{pmatrix}\begin{pmatrix}2\\-1\end{pmatrix}=0.
+$$
+
+This is a zero direction of the quadratic form. Moreover, the direction $(3,-2)/\sqrt{13}$ gives a negative rate, $-2/13$. Positive diagonal entries therefore do not ensure positive second-order change in every direction. The three traces in the figure illustrate the distinction.
+
+<img src="/images/calculus/12_Partial_Derivatives/hessian-directions.svg" alt="Positive, zero, and negative second-order change in different directions" width={800} height={480} />
+
+The Hessian determinant is $2\cdot4-3^2=-1$. Determining the sign of a quadratic form is central to extremum classification; general criteria are developed in Chapter 13.
+
+# From first-order to second-order approximation
+
+For a $C^2$ function and a small increment $\mathbf h$ at $\mathbf a$, apply the single-variable Taylor theorem to the straight path $\phi(t)=f(\mathbf a+t\mathbf h)$. Its integral remainder gives
+
+$$
+\begin{aligned}f(\mathbf a+\mathbf h)={}&f(\mathbf a)+\nabla f(\mathbf a)^T\mathbf h\\&+\int_0^1(1-t)\mathbf h^T H_f(\mathbf a+t\mathbf h)\mathbf h\,dt.\end{aligned}
+$$
+
+Continuity of the Hessian makes the difference from $H_f(\mathbf a)$ uniformly small on the entire path, for $t\in[0,1]$. If every matrix entry differs by at most $\varepsilon$, the absolute quadratic form of the difference is at most $\varepsilon(\sum_i |h_i|)^2\le n\varepsilon\|\mathbf h\|^2$. Replacing the path Hessian by $H_f(\mathbf a)$ thus leaves an error of $o(\|\mathbf h\|^2)$.
+
+$$
+\begin{aligned}f(\mathbf a+\mathbf h)={}&f(\mathbf a)+\nabla f(\mathbf a)^T\mathbf h\\&+\frac12\mathbf h^T H_f(\mathbf a)\mathbf h+o(\|\mathbf h\|^2).\end{aligned}
+$$
+
+This is the starting point for the multivariable Taylor theorem and extremum tests in the next chapter. At a zero gradient the quadratic term may be the first nonzero change, but if it vanishes in some or all directions higher-order information may be needed.
+
+# Application: the structure of least-squares loss
+
+For fixed real matrix $A\in\mathbb R^{m\times n}$ and observation vector $\mathbf b\in\mathbb R^m$, define $L(\mathbf w)=\frac12\|A\mathbf w-\mathbf b\|^2$. The residual $\mathbf r=A\mathbf w-\mathbf b$ has components $r_i$ with $\partial r_i/\partial w_j=A_{ij}$. Differentiating the sum of squares gives
+
+$$
+\nabla L=A^T(A\mathbf w-\mathbf b),\qquad H_L=A^TA.
+$$
+
+For any vector $\mathbf v$, $\mathbf v^TH_L\mathbf v=\|A\mathbf v\|^2\ge0$. This property is called positive semidefiniteness. If there is a nonzero direction with $A\mathbf v=0$, second-order change vanishes in that direction. In this example the residual itself is unchanged along that direction, so the loss is constant. The Hessian is more than a list of second partials: it exposes flat directions and curvature in optimization.

@@ -1,0 +1,96 @@
+---
+title: "삼각함수의 적분"
+date: 2026-12-12
+category: '06. Integration_Techniques'
+order: 3
+---
+
+# 항등식을 이용한 적분 구조의 변환
+
+삼각함수의 미분과 기본 원시함수는 앞 장에서 다뤘습니다. 그러나 삼각함수의 거듭제곱이나 서로 다른 주파수의 곱은 그 공식에 바로 들어맞지 않습니다. 삼각함수의 적분(trigonometric integrals)에서는 항등식으로 적분함수를 다시 쓰고, 치환적분에 필요한 미분 인자를 확보하는 것이 핵심입니다. 이 단원의 각도는 모두 라디안이며 거듭제곱 지수는 특별한 언급이 없으면 음이 아닌 정수입니다.
+
+# 사인과 코사인의 거듭제곱
+
+$\sin^m x\cos^n x$에서 $m$이 홀수이면 사인 하나를 분리하여 $u=\cos x$의 미분 인자로 사용합니다. $m=2k+1$이라 두면 $\sin^{2k}x=(1-\cos^2 x)^k$이므로
+
+$$
+\int\sin^{2k+1}x\cos^n x\,dx=-\int(1-u^2)^k u^n\,du.
+$$
+
+반대로 $n$이 홀수이면 코사인 하나를 분리하고 $u=\sin x$를 사용합니다. 두 지수가 모두 홀수이면 어느 쪽도 가능하므로 전개가 더 짧은 쪽을 선택합니다.
+
+## 예제: 홀수 거듭제곱
+
+$\int\sin^3 x\cos^2 x\,dx$에서 $u=\cos x$, $du=-\sin x\,dx$로 둡니다.
+
+$$
+\begin{aligned}\int\sin^3 x\cos^2 x\,dx&=-\int(1-u^2)u^2\,du\\&=-\frac{u^3}{3}+\frac{u^5}{5}+C\\&=-\frac{\cos^3 x}{3}+\frac{\cos^5 x}{5}+C.\end{aligned}
+$$
+
+미분하면 $\sin x\cos^2 x(1-\cos^2 x)$가 되어 원래 식으로 돌아옵니다.
+
+## 두 지수가 모두 짝수인 경우
+
+홀수 인자가 없다면 배각공식을 정리한 다음 항등식으로 차수를 낮춥니다.
+
+$$
+\sin^2 x=\frac{1-\cos 2x}{2},\qquad \cos^2 x=\frac{1+\cos 2x}{2}.
+$$
+
+예를 들어 $\sin^2 x\cos^2 x=\sin^2(2x)/4=(1-\cos4x)/8$이므로
+
+$$
+\int\sin^2 x\cos^2 x\,dx=\frac{x}{8}-\frac{\sin4x}{32}+C.
+$$
+
+$[0,\pi/2]$에서 이 적분은 $\pi/16$입니다. 함수는 음이 아니며 $\pi/4$에서 최댓값 $1/4$를 갖습니다. 배각을 반복하면 주파수는 늘어나더라도 거듭제곱은 낮아집니다.
+
+<img src="/images/calculus/06_Integration_Techniques/trig-power.svg" alt="sin²x cos²x와 그 적분 구간 0부터 π/2까지" width={800} height={480} />
+
+# 탄젠트와 시컨트의 거듭제곱
+
+$\sec^n x\tan^m x$는 $\cos x\ne0$인 연결 구간에서 다룹니다. 다음 두 미분 관계와 항등식이 선택의 기준입니다.
+
+$$
+\frac{d}{dx}\tan x=\sec^2 x,\quad \frac{d}{dx}\sec x=\sec x\tan x,\quad \sec^2 x=1+\tan^2 x.
+$$
+
+$n$이 양의 짝수이면 $\sec^2 x$를 분리하고 나머지 시컨트를 탄젠트로 바꿉니다. $m$이 홀수이고 $n\ge1$이면 $\sec x\tan x$를 분리하고 나머지 탄젠트의 짝수 거듭제곱을 시컨트로 바꿉니다.
+
+예를 들어 첫 번째 방법으로 $u=\tan x$를 선택하면
+
+$$
+\begin{aligned}\int\tan^2 x\sec^4 x\,dx&=\int u^2(1+u^2)\,du\\&=\frac{\tan^3 x}{3}+\frac{\tan^5 x}{5}+C.\end{aligned}
+$$
+
+두 방법에 해당하지 않는 경우에는 차수 낮추기나 부분적분을 시도합니다. 특히 $\int\sec^3 x\,dx$는 이후 삼각치환에서 자주 등장합니다. $u=\sec x$, $dv=\sec^2 x\,dx$로 부분적분하면
+
+$$
+\begin{aligned}I&=\sec x\tan x-\int\sec x\tan^2 x\,dx\\&=\sec x\tan x-I+\int\sec x\,dx.\end{aligned}
+$$
+
+$\sec x+\tan x$는 해당 구간에서 0이 되지 않고 그 도함수는 $\sec x(\sec x+\tan x)$입니다. 따라서 $\int\sec x\,dx=\ln|\sec x+\tan x|+C$이며
+
+$$
+\int\sec^3 x\,dx=\frac12\left(\sec x\tan x+\ln|\sec x+\tan x|\right)+C.
+$$
+
+코탄젠트와 코시컨트에도 유사한 전략을 쓸 수 있습니다. 단, $\frac{d}{dx}\cot x=-\csc^2 x$이고 $\frac{d}{dx}\csc x=-\csc x\cot x$이므로 부호가 달라집니다.
+
+# 서로 다른 주파수의 곱
+
+덧셈정리에서 곱을 합으로 바꾸는 항등식을 얻습니다.
+
+$$
+\begin{aligned}\sin A\cos B&=\tfrac12[\sin(A+B)+\sin(A-B)],\\\cos A\cos B&=\tfrac12[\cos(A-B)+\cos(A+B)],\\\sin A\sin B&=\tfrac12[\cos(A-B)-\cos(A+B)].\end{aligned}
+$$
+
+예를 들어 $A=3x$, $B=x$를 두 번째 식에 대입하면
+
+$$
+\int\cos3x\cos x\,dx=\frac{\sin2x}{4}+\frac{\sin4x}{8}+C.
+$$
+
+$[0,2\pi]$에서는 이 값의 끝점 차이가 0입니다. 서로 다른 정수 주파수의 코사인 곱이 한 주기 전체에서 상쇄되는 성질은 이후 푸리에 해석에서 직교성을 이해하는 기반이 됩니다. 두 주파수가 같으면 $\cos(A-B)=1$이 되어 상수항이 남으므로 같은 결론을 적용할 수 없습니다.
+
+삼각함수 적분은 공식을 외우는 것보다 항등식의 목적을 파악하는 것이 중요합니다. 홀수 인자를 미분에 사용하거나 차수를 낮추거나 주파수의 곱을 합으로 바꾸는 각 방법은 기본 적분으로 돌아가기 위한 서로 다른 경로입니다.

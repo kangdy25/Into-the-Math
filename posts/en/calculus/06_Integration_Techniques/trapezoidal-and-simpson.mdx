@@ -1,0 +1,130 @@
+---
+title: "The Trapezoidal and Simpson's Rules"
+date: 2026-12-12
+category: '06. Integration_Techniques'
+order: 8
+---
+
+# Connecting sampled function values
+
+A rectangle approximation replaces the function by a constant on each subinterval. The trapezoidal rule replaces it by the linear function joining two endpoints; Simpson's rule replaces it by the quadratic through three sample points. Constructing a polynomial that passes through given samples is called interpolation. Integrating the approximating curve exactly produces an approximation to the original integral.
+
+# Deriving the trapezoidal rule
+
+Let $a<b$, $h=(b-a)/n$, and $x_i=a+ih$. On one subinterval $[x_{i-1},x_i]$, the line joining the endpoints is
+
+$$
+\ell_i(x)=f(x_{i-1})+\frac{f(x_i)-f(x_{i-1})}{h}(x-x_{i-1}).
+$$
+
+Its integral is $h[f(x_{i-1})+f(x_i)]/2$. For positive function values this is a trapezoid's geometric area; the formula remains valid for signed values. Adding the contributions counts each interior sample twice and each endpoint once.
+
+$$
+T_n=\frac h2\left[f(x_0)+2\sum_{i=1}^{n-1}f(x_i)+f(x_n)\right].
+$$
+
+Thus $T_n=(L_n+R_n)/2$. For a continuous function, both endpoint sums converge to the integral, so the trapezoidal rule converges as well.
+
+## Deriving the error bound
+
+Assume $f$ is twice continuously differentiable and $|f''|\le K_2$. On a subinterval $[u,v]$, set $w(x)=(x-u)(v-x)$. Then $w(u)=w(v)=0$ and $w''=-2$. Two integrations by parts give
+
+$$
+\frac12\int_u^v w(x)f''(x)\,dx=\frac{v-u}{2}[f(u)+f(v)]-\int_u^v f(x)\,dx.
+$$
+
+Since $w\ge0$ and $\int_u^v w(x)\,dx=h^3/6$, the absolute error on one subinterval is at most $K_2h^3/12$. Summing gives
+
+$$
+|I-T_n|\le\frac{K_2(b-a)^3}{12n^2}.
+$$
+
+The same identity determines the sign: $T_n\ge I$ when $f''\ge0$ and $T_n\le I$ when $f''\le0$. This is opposite to the midpoint rule. For convex functions the two approximations can bracket the exact integral.
+
+# Deriving Simpson's rule
+
+Assume $n$ is a positive even integer. Group consecutive pairs of subintervals into panels with center $c=x_{2j-1}$ and endpoints $c-h,c+h$. In the coordinate $t=x-c$, let $p(t)=At^2+Bt+C$ be the quadratic passing through the three samples. Then
+
+$$
+\begin{aligned}C&=f(c),\\B&=\frac{f(c+h)-f(c-h)}{2h},\\A&=\frac{f(c-h)-2f(c)+f(c+h)}{2h^2}.\end{aligned}
+$$
+
+The odd term integrates to zero by symmetry. The constant and quadratic terms give
+
+$$
+\int_{-h}^{h}p(t)\,dt=\frac{2h^3}{3}A+2hC=\frac h3[f(c-h)+4f(c)+f(c+h)].
+$$
+
+Shared panel boundaries are counted twice, while each panel midpoint receives weight four. The composite Simpson rule is therefore
+
+$$
+S_n=\frac h3\left[f(x_0)+4\sum_{j=1}^{n/2}f(x_{2j-1})+2\sum_{j=1}^{n/2-1}f(x_{2j})+f(x_n)\right].
+$$
+
+This formula assumes equal spacing. Mechanically attaching these weights to odd $n$ or to a nonuniform partition is not justified by the derivation. The trapezoidal rule is exact for polynomials of degree at most one, whereas Simpson's rule is exact not only for quadratics but also for cubics. In centered coordinates, the cubic term $t^3$ gives zero in both the integral and the symmetric weighted sum.
+
+<img src="/images/calculus/06_Integration_Techniques/trapezoid-simpson.svg" alt="Two trapezoids and the Simpson interpolating parabola through three points of x⁴" width={800} height={480} />
+
+## Proof of the fourth-order error bound
+
+Although Simpson's rule uses quadratic interpolation, its error is controlled by the fourth derivative because it is exact through degree three. Assume $f$ has four continuous derivatives and $|f^{(4)}|\le K_4$. Translate one panel to $[-h,h]$ and set $F(t)=f(c+t)$. Four applications of the fundamental theorem express $F(t)$ as the sum of a cubic polynomial $P_3(t)$ based at $-h$ and an integral remainder.
+
+$$
+F(t)=P_3(t)+\int_{-h}^h\frac{(t-s)_+^3}{6}F^{(4)}(s)\,ds,\qquad z_+=\max(z,0).
+$$
+
+The remainder formula can be verified by differentiating four times and matching the values of derivatives of order zero through three at $-h$. The error functional $E(F)=\int_{-h}^hF(t)\,dt-\frac h3[F(-h)+4F(0)+F(h)]$ is linear and annihilates polynomials through degree three. Using the interchange of iterated integrals for a continuous function on a rectangle gives
+
+$$
+E(F)=\int_{-h}^h K(s)F^{(4)}(s)\,ds,\qquad K(s)=E\left(\frac{(t-s)_+^3}{6}\right).
+$$
+
+Here $E$ operates on $t$. Interchange is treated in detail by Fubini's theorem in Chapter 14; in this continuous case it follows from the common limit of rectangular Riemann sums regardless of summation order. For $0\le s\le h$, the positive part occurs on $[s,h]$, and only the sample at $h$ contributes. Hence
+
+$$
+K(s)=\frac{(h-s)^4}{24}-\frac{h(h-s)^3}{18}=-\frac{(h-s)^3(h+3s)}{72}.
+$$
+
+For negative $s$, symmetry gives $K(-s)=K(s)$. Indeed, $E$ is invariant under reflection, and $(t-s)_+^3-(s-t)_+^3=(t-s)^3$ is a cubic annihilated by $E$. Thus $K\le0$ and
+
+$$
+\int_{-h}^h |K(s)|\,ds=\frac{2}{72}\int_0^h(h-s)^3(h+3s)\,ds=\frac{h^5}{90}.
+$$
+
+The error on one panel is therefore at most $K_4h^5/90$. There are $n/2$ panels and $h=(b-a)/n$, giving the theorem.
+
+<Callout title="Simpson error bound" type="default">
+
+If $f$ has four continuous derivatives, $|f^{(4)}(x)|\le K_4$, and $n$ is a positive even integer, then
+
+$$
+|I-S_n|\le\frac{K_4(b-a)^5}{180n^4}.
+$$
+
+</Callout>
+
+Because $K\le0$, we also have $S_n\ge I$ when $f^{(4)}\ge0$. If the fourth derivative changes sign, this direction is not guaranteed.
+
+# Example: comparing accuracy
+
+Integrating $f(x)=e^x$ on $[0,1]$ gives $I=e-1$. We may choose $K_2=K_4=e$. The table applies both methods with the same number of subintervals, rounding to nine decimal places.
+
+| n | Trapezoidal | Simpson |
+|---:|---:|---:|
+| 2 | 1.753931092 | 1.718861152 |
+| 4 | 1.727221905 | 1.718318842 |
+| 8 | 1.720518592 | 1.718284155 |
+
+The exact value is approximately 1.718281828. To guarantee absolute error at most $10^{-5}$, require for the trapezoidal and Simpson rules, respectively,
+
+$$
+\frac{e}{12n^2}\le10^{-5},\qquad \frac{e}{180n^4}\le10^{-5}.
+$$
+
+The first requires $n\ge151$. The second requires $n\ge(e/(180\cdot10^{-5}))^{1/4}$, so the even integer $n=8$ suffices. The number of samples required for a common tolerance can differ considerably depending on the function's smoothness and the method's order.
+
+# Selecting a method
+
+For smooth functions, the higher order of Simpson's rule is advantageous. But when rapid variation, corners, or singularities prevent a bound on the fourth derivative, the theoretical fourth-order error guarantee cannot be claimed. For example, $1/\sqrt{x}$ has a convergent improper integral on $[0,1]$, but its undefined endpoint value prevents direct application of standard trapezoidal or Simpson rules. Substituting $x=u^2$ converts $\int_0^1 dx/\sqrt{x}$ to $\int_0^1 2\,du$, justified by the limit of finite cutoff integrals. Both rules are exact for the transformed continuous function.
+
+Before performing numerical integration, check the domain and integrability, determine the tolerance and relevant derivative bounds, and then select a method. Computed approximations can also contain rounding and data errors, which should be distinguished from theoretical quadrature error.

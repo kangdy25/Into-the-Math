@@ -1,0 +1,72 @@
+---
+title: 'Real Numbers and Their Properties'
+date: 2026-12-11
+category: '01. Functions'
+order: 2
+---
+
+# Number systems and the real line
+
+Most inputs, outputs, distances, and limits in calculus are real numbers. We write $\mathbb N=\{1,2,3,\ldots\}$ for the natural numbers and $\mathbb Z,\mathbb Q,\mathbb R$ for the integers, rationals, and reals. A rational number can be written as $p/q$ for integers $p,q$ with $q\ne0$. A real number that is not rational is irrational.
+
+$$
+\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R.
+$$
+
+For example, $-3$, $0$, and $2/7$ are rational, whereas $\sqrt2$ and $\pi$ are irrational. The real line represents each real number by a point and translates order into spatial position. But real numbers are not merely points in a drawing: they possess the following algebraic and order structure.
+
+## Field operations and order
+
+Addition and multiplication of reals satisfy associativity, commutativity, and the distributive law $a(b+c)=ab+ac$. The additive identity is 0 and the multiplicative identity is 1. Each $a$ has an additive inverse $-a$, and if $a\ne0$ it has a multiplicative inverse $1/a$. This algebraic structure is called a field.
+
+The order of the reals is compatible with the field operations. If $a<b$, then $a+c<b+c$ for every $c$. If $c>0$, then $ac<bc$; if $c<0$, then $ac>bc$. Consequently, multiplying or dividing an inequality by a negative number reverses its direction. Division by zero is undefined.
+
+## Why irrational numbers are needed
+
+Suppose $\sqrt2$ were rational and write it as a reduced fraction $p/q$ with positive integers $p,q$. Squaring yields $p^2=2q^2$, so $p^2$ is even. Since the square of an odd integer is odd, $p=2k$ for some integer $k$. Substitution gives $q^2=2k^2$, so $q$ is even for the same reason. This contradicts the assumption that $p/q$ is reduced. Therefore $\sqrt2$ is irrational.
+
+The proof shows that rational numbers alone cannot represent even the diagonal of a unit square. However, the informal idea of adding irrational numbers does not itself prove completeness of the real numbers.
+
+# Intervals and distance
+
+For real numbers $a<b$, the open interval $(a,b)$ consists of all real $x$ satisfying $a<x<b$. The closed interval $[a,b]$ consists of those satisfying $a\le x\le b$. Half-open intervals contain only one endpoint. In $(-\infty,b]$, infinity is not a real number; it indicates that the interval extends indefinitely to the left.
+
+The absolute value of a real number $x$ is defined by
+
+$$
+|x|=\begin{cases}x&x\ge0,\\-x&x<0\end{cases}
+$$
+
+The expression $|x-y|$ is the distance between two points on the real line. If $r>0$, then $|x-a|<r$ is equivalent to $a-r<x<a+r$. This representation is essential for describing input and output errors in limits.
+
+## The triangle inequality
+
+For all real $u,v$,
+
+$$
+|u+v|\le |u|+|v|.
+$$
+
+By definition, $-|u|\le u\le |u|$ and $-|v|\le v\le |v|$. Adding these inequalities gives $-(|u|+|v|)\le u+v\le |u|+|v|$, which is equivalent to the triangle inequality. Hence $|x-z|\le |x-y|+|y-z|$. Traveling through an intermediate point cannot be shorter than traveling directly.
+
+## Example: absolute value and intervals
+
+Solve $|2x-5|\le3$. This is equivalent to $-3\le2x-5\le3$. Adding 5 throughout and dividing by the positive number 2 gives $1\le x\le4$. The solution set is $[1,4]$, and equality holds in the original inequality at both endpoints. Equivalently, the solution consists of points at distance at most $3/2$ from the center $5/2$.
+
+# Completeness of the real numbers
+
+A set $S\subset\mathbb R$ is bounded above if there is a real number $M$ such that $x\le M$ for every $x\in S$. Such a number is an upper bound. The least upper bound is the supremum. The supremum need not belong to the set.
+
+<Callout title="Least upper bound axiom" type="default">
+
+Every nonempty subset of the real numbers that is bounded above has a real supremum. This is one formulation of completeness of the real numbers.
+
+</Callout>
+
+This is an axiom when the reals are characterized as a complete ordered field, not a consequence derived here from rational arithmetic alone. Deriving the axiom from a concrete construction of the real numbers belongs to real analysis.
+
+For instance, the supremum of $S=(0,1)$ is 1. Every element is less than 1; for any proposed upper bound $M<1$, we can select a point satisfying $\max(M,0)<x<1$, so no number smaller than 1 is an upper bound. Since $1\notin S$, the set has no greatest element.
+
+In the rational number system, the set $S=\{q\in\mathbb Q:q\ge0,\ q^2<2\}$ has no rational supremum. In the real numbers its supremum is $\sqrt2$. To establish this, use the density of the rationals: a rational number lies between any two distinct real numbers. Density follows from the Archimedean property and is used here as a preliminary result.
+
+Completeness is fundamental to later existence theorems, including convergence of bounded monotone sequences, the intermediate value theorem, and the extreme value theorem. Computing individual function values alone cannot guarantee that a limit or maximum actually exists.

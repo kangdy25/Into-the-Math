@@ -1,0 +1,59 @@
+---
+title: 'Asymptotes'
+date: 2026-12-11
+category: '02. Limits_and_Continuity'
+order: 6
+---
+
+# How a graph approaches a line
+
+An asymptote is a line describing a function's behavior in a specified limiting process. It is inaccurate to say that the graph can never meet its asymptote. Whether a line is an asymptote depends on the limiting behavior, not on intersections within finite regions.
+
+## Vertical asymptotes
+
+If at least one one-sided limit at $x=a$ is $+\infty$ or $-\infty$, the line $x=a$ is a vertical asymptote. For instance, $\ln x$ diverges to $-\infty$ as $x\to0^+$, so $x=0$ is a vertical asymptote. A left-hand limit need not exist. In contrast, $f(x)=(x^2-1)/(x-1)$ is undefined at $x=1$ but has limit 2 there, so that point does not determine a vertical asymptote.
+
+Zeros of the denominator of a rational function are candidates for vertical asymptotes. After canceling all common factors, check whether a denominator factor remains at the point. If the reduced numerator is nonzero there and the denominator retains $(x-a)^m$, the absolute value grows without bound nearby. The parity of $m$ and the sign of the remaining factor determine the signs on either side.
+
+## Horizontal asymptotes
+
+If $\lim_{x\to+\infty}f(x)=L$ or $\lim_{x\to-\infty}f(x)=L$ is finite, the line $y=L$ is a horizontal asymptote in the corresponding direction. The asymptotes may differ between directions. For example, the right horizontal asymptote of $f(x)=x/\sqrt{x^2+1}$ is $y=1$, and the left horizontal asymptote is $y=-1$.
+
+An example of a graph meeting its asymptote is $g(x)=\sin x/x$ for $x\ne0$. Since $|g(x)|\le1/|x|$, it approaches zero in both infinite directions. Yet $g(k\pi)=0$ for every nonzero integer $k$, so it meets its horizontal asymptote $y=0$ infinitely many times.
+
+# Oblique asymptotes
+
+A line $y=mx+b$ with nonzero slope is an oblique asymptote if
+
+$$
+\lim_{x\to\pm\infty}\bigl[f(x)-(mx+b)\bigr]=0
+$$
+
+in the relevant direction. The notation $\pm\infty$ means the two directions are tested separately. If the vertical difference approaches zero, so does the perpendicular distance from the graph point to the line: the distance from $(x,f(x))$ to $y=mx+b$ is $|f(x)-mx-b|/\sqrt{1+m^2}$.
+
+Assuming an asymptote exists, write $f(x)=mx+b+r(x)$, where $r(x)\to0$. Dividing by $x$ shows that $f(x)/x\to m$, and subtracting $mx$ shows that $f(x)-mx\to b$. The following limits thus provide a method for finding its slope and intercept:
+
+$$
+m=\lim_{x\to\pm\infty}\frac{f(x)}x,
+\qquad b=\lim_{x\to\pm\infty}(f(x)-mx).
+$$
+
+Conversely, if these two limits are finite in a given direction and $m\ne0$, the second limit directly establishes an oblique asymptote. If $m=0$, it is a horizontal asymptote.
+
+# Example: all line asymptotes of a rational function
+
+$$
+f(x)=\frac{x^2+1}{x-1},\qquad x\ne1.
+$$
+
+Polynomial division gives
+
+$$
+f(x)=x+1+\frac2{x-1}.
+$$
+
+At $x=1$, the numerator approaches 2 while the denominator approaches zero. The left limit is $-\infty$ and the right limit is $+\infty$, so $x=1$ is a vertical asymptote. In both infinite directions the remainder term approaches zero, making $y=x+1$ an oblique asymptote. There is no finite horizontal asymptote.
+
+<img src="/images/calculus/02_Limits_and_Continuity/oblique-asymptote.svg" alt="Rational function with vertical asymptote x=1 and oblique asymptote y=x+1" width={800} height={480} />
+
+If the numerator degree of a rational function is smaller than the denominator degree, the horizontal asymptote is $y=0$. Equal degrees give the ratio of leading coefficients. If the numerator degree exceeds the denominator degree by one, the linear quotient from polynomial division is an oblique asymptote. For a degree difference of at least two, the quotient is a higher-degree polynomial; the difference from that polynomial may approach zero, but the polynomial is not a line asymptote. These criteria describe end behavior; excluded finite points must be checked separately.

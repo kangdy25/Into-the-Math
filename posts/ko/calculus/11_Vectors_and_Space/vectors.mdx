@@ -1,0 +1,83 @@
+---
+title: "벡터의 정의와 연산"
+date: 2026-12-12
+category: '11. Vectors_and_Space'
+order: 1
+---
+
+# 위치와 변위의 구별
+
+온도나 질량은 하나의 실수로 나타낼 수 있지만, 물체가 어느 방향으로 얼마나 이동했는지를 나타내려면 여러 성분이 필요합니다. 이러한 방향과 크기를 함께 갖는 양을 벡터(vector), 하나의 실수로 나타내는 양을 스칼라(scalar)라고 합니다. 이 장에서는 유클리드 공간의 벡터를 다루며, 좌표축은 서로 수직이고 각 축의 길이 단위가 같다고 가정합니다.
+
+공간의 점 $P=(p_1,p_2,p_3)$는 위치를 나타냅니다. 점 $P$에서 점 $Q=(q_1,q_2,q_3)$로 향하는 변위는 좌표의 차로 결정됩니다. 출발점이 달라도 성분이 같은 변위는 같은 자유벡터(free vector)로 취급합니다. 원점을 $O$라 하면 위치벡터 $\overrightarrow{OP}$는 점과 일대일로 대응하지만, 점 자체와 변위라는 역할은 구분해야 합니다.
+
+$$
+\overrightarrow{PQ}=\langle q_1-p_1,q_2-p_2,q_3-p_3\rangle.
+$$
+
+# 성분과 표준기저
+
+벡터를 순서 있는 실수의 쌍 또는 세쌍으로 정의합니다. 일반적으로 $\mathbb R^n$은 $n$개의 실수를 순서대로 나열한 벡터의 공간입니다. 두 벡터가 같다는 것은 대응하는 모든 성분이 같다는 뜻입니다. 공간에서는 표준기저(standard basis) $\mathbf i,\mathbf j,\mathbf k$를 이용하여 모든 벡터를 유일하게 표현할 수 있습니다.
+
+$$
+\begin{aligned}
+\mathbf i&=\langle1,0,0\rangle,\quad \mathbf j=\langle0,1,0\rangle,\quad \mathbf k=\langle0,0,1\rangle,\\
+\mathbf u&=\langle u_1,u_2,u_3\rangle=u_1\mathbf i+u_2\mathbf j+u_3\mathbf k.
+\end{aligned}
+$$
+
+오른손 좌표계(right-handed coordinate system)를 기본으로 사용합니다. 양의 $x$축에서 양의 $y$축으로 오른손 손가락을 감았을 때 엄지가 양의 $z$축을 가리킵니다. 이 방향 규약은 이후 외적을 정의할 때 중요합니다.
+
+# 덧셈과 실수배
+
+$\mathbf u,\mathbf v\in\mathbb R^n$과 실수 $c$에 대해 덧셈과 실수배를 성분별로 정의합니다.
+
+$$
+(\mathbf u+\mathbf v)_i=u_i+v_i,\qquad (c\mathbf u)_i=cu_i\quad (1\le i\le n).
+$$
+
+기하학적으로 덧셈은 첫 벡터의 끝에 두 번째 벡터의 시작을 놓는 삼각형 법칙 또는 평행사변형 법칙으로 나타냅니다. 실제로 $\overrightarrow{PQ}+\overrightarrow{QR}=\overrightarrow{PR}$입니다. 좌표 차를 더하면 중간점 $Q$의 좌표가 소거되기 때문입니다. $c$가 양수이면 방향을 유지하면서 크기를 바꾸고, 음수이면 방향도 반전합니다. $c=0$이면 영벡터가 됩니다.
+
+각 성분이 실수의 연산 법칙을 따르므로 벡터의 교환법칙, 결합법칙과 분배법칙도 성립합니다. 예를 들어 $[c(\mathbf u+\mathbf v)]_i=c(u_i+v_i)=cu_i+cv_i$이므로 모든 성분에서 분배법칙이 성립합니다.
+
+$$
+\begin{aligned}
+\mathbf u+\mathbf v&=\mathbf v+\mathbf u,\\
+\mathbf u+(\mathbf v+\mathbf w)&=(\mathbf u+\mathbf v)+\mathbf w,\\
+c(\mathbf u+\mathbf v)&=c\mathbf u+c\mathbf v,\\
+(c+d)\mathbf u&=c\mathbf u+d\mathbf u,\\
+c(d\mathbf u)&=(cd)\mathbf u.
+\end{aligned}
+$$
+
+# 예제: 두 벡터의 합과 차
+
+$\mathbf u=\langle3,1\rangle$, $\mathbf v=\langle-1,2\rangle$이면 다음과 같습니다.
+
+$$
+\begin{aligned}
+\mathbf u+\mathbf v&=\langle2,3\rangle,\\
+\mathbf u-\mathbf v&=\langle4,-1\rangle,\\
+2\mathbf u-\mathbf v&=\langle7,0\rangle.
+\end{aligned}
+$$
+
+차 $\mathbf u-\mathbf v$는 두 벡터를 원점에서 그렸을 때 $\mathbf v$의 끝에서 $\mathbf u$의 끝으로 향합니다. 덧셈의 평행사변형과 차의 방향을 혼동하지 않아야 합니다.
+
+<img src="/images/calculus/11_Vectors_and_Space/vector-addition.svg" alt="벡터 u와 v의 평행사변형 덧셈과 끝점을 잇는 차" width={800} height={480} />
+
+# 예제: 선형결합과 내분점
+
+벡터의 실수배를 더한 것을 선형결합(linear combination)이라고 합니다. 점 $P=(1,2,-1)$, $Q=(5,0,3)$를 잇는 선분에서 $P$로부터 전체 거리의 $3/4$만큼 이동한 점 $R$을 구합니다. 위치벡터에 변위의 실수배를 더하면 됩니다.
+
+$$
+\begin{aligned}
+\overrightarrow{PQ}&=\langle4,-2,4\rangle,\\
+\overrightarrow{OR}&=\overrightarrow{OP}+\tfrac34\overrightarrow{PQ}\\
+&=\langle4,1/2,2\rangle.
+\end{aligned}
+$$
+
+일반적으로 $(1-t)\overrightarrow{OP}+t\overrightarrow{OQ}$는 $0\le t\le1$에서 선분을, 모든 실수 $t$에서 두 점이 서로 다를 때 직선을 나타냅니다. 가중치의 합이 1이므로 원점을 바꾸어도 같은 기하학적 점을 나타냅니다. 이 표현은 컴퓨터 그래픽의 선형 보간과 공간 직선의 매개화에 사용됩니다.
+
+영벡터는 모든 성분이 0인 유일한 벡터이며 특정한 방향을 갖지 않습니다. 두 변위가 서로 상쇄되면 합은 영벡터가 될 수 있습니다. 또한 힘을 합할 때처럼 물리량을 더하려면 같은 차원과 단위를 사용해야 합니다. 단순히 성분 개수가 같다고 물리적으로 서로 다른 양을 더할 수 있는 것은 아닙니다.

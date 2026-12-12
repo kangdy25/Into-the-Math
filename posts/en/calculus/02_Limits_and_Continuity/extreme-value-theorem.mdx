@@ -1,0 +1,60 @@
+---
+title: 'The Extreme Value Theorem'
+date: 2026-12-11
+category: '02. Limits_and_Continuity'
+order: 10
+---
+
+# Distinguishing maxima from suprema
+
+Outputs bounded above do not necessarily attain a maximum. For example, $f(x)=x$ on $(0,1)$ has range with supremum 1, but no input attains that value. A maximum is a supremum attained as a function value. A minimum is an infimum attained as a function value.
+
+On a domain $D$, if $f(c)\ge f(x)$ for every $x\in D$, then $f(c)$ is the absolute maximum. Reversing the inequality defines the absolute minimum. Several points may attain an extremum, but the maximum value and minimum value are each single numbers.
+
+<Callout title="Extreme value theorem" type="default">
+
+For finite real numbers $a\le b$, assume $f:[a,b]\to\mathbb R$ is continuous. Then there exist $c,d\in[a,b]$ such that for every $x\in[a,b]$,
+
+$$
+f(c)\le f(x)\le f(d).
+$$
+
+</Callout>
+
+Thus a continuous real-valued function on a closed, bounded interval attains both an absolute minimum and an absolute maximum. The theorem guarantees existence but does not give their locations or a computational method.
+
+# The key to the proof: compactness
+
+We use the Bolzano–Weierstrass theorem, a consequence of completeness of the reals, as a preliminary result. It states that every bounded real sequence has a convergent subsequence. Its proof requires a nested-interval or supremum argument from real analysis, so we explicitly assume it here. If a subsequence of points in a closed interval converges, its limit belongs to the same interval. We use these properties as follows.
+
+## First establish boundedness of the function
+
+Suppose $f$ were not bounded above. For every positive integer $n$, we could choose $x_n\in[a,b]$ with $f(x_n)>n$. The input sequence is bounded, so a subsequence $x_{n_k}$ converges to some $c\in[a,b]$. Continuity implies $f(x_{n_k})\to f(c)$. However, $f(x_{n_k})>n_k$, and $n_k$ increases without bound. Such a sequence cannot converge to the finite number $f(c)$, a contradiction. Applying the same argument to $-f$ establishes boundedness below.
+
+## Show that the supremum and infimum are attained
+
+The range is nonempty and bounded above, so $M=\sup f([a,b])$ exists. By the definition of supremum, for every positive integer $n$ we can select $y_n\in[a,b]$ satisfying
+
+$$
+M-\frac1n<f(y_n)\le M.
+$$
+
+Again, a convergent subsequence $y_{n_k}\to d\in[a,b]$ exists. The sequence version of the squeeze theorem gives $f(y_{n_k})\to M$, while continuity gives $f(y_{n_k})\to f(d)$. By uniqueness of limits, $f(d)=M$. The same argument finding a maximum of $-f$ establishes existence of a minimum of $f$.
+
+# Example: existence versus calculation
+
+Investigate $f(x)=(x-1)^2-2$ on $[-1,2]$. The polynomial is continuous and the interval is closed and bounded, so both absolute extrema exist. In this case they can be calculated without differentiation. Since $0\le(x-1)^2\le4$, we have $-2\le f(x)\le2$. The minimum $-2$ occurs at $x=1$, and the maximum 2 occurs at $x=-1$. The value at $x=2$ is -1, so the right endpoint gives neither extremum.
+
+<img src="/images/calculus/02_Limits_and_Continuity/extreme-values.svg" alt="Parabola on the closed interval -1 to 2, with maximum (-1,2) and minimum (1,-2)" width={800} height={480} />
+
+# Counterexamples when hypotheses are removed
+
+The function $f(x)=x$ is continuous on $(0,1)$ but has neither a maximum nor a minimum. Closedness is missing. The function $f(x)=x$ on $[0,\infty)$ is continuous on a closed domain but has no maximum. Boundedness is missing. Finally,
+
+$$
+g(x)=\begin{cases}x&0\le x<1,\\0&x=1\end{cases}
+$$
+
+is defined on the closed bounded interval $[0,1]$, but is discontinuous at 1 and has no maximum. These counterexamples show that none of the three hypotheses can be discarded in general. Particular functions may still have extrema without satisfying all hypotheses: for example, $x^2$ has a minimum on the entire real line. The theorem is a sufficient condition for existence of extrema.
+
+The intermediate and extreme value theorems provide the foundation for proving Rolle's theorem and the mean value theorem. In the next chapter we define rates of change, and later develop techniques for locating extrema when they exist.

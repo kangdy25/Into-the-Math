@@ -1,0 +1,69 @@
+---
+title: 'Basic Differentiation Rules'
+date: 2026-12-11
+category: '03. Derivatives'
+order: 5
+---
+
+# Rules that avoid repeatedly evaluating limits
+
+Differentiating a complicated expression need not require returning to the definition every time. We can build new functions from differentiable ones and derive their derivatives using limit laws. Assume below that $f,g$ are differentiable on the same open interval and $c,d$ are real constants.
+
+# Constants, scalar multiples, and sums
+
+The difference quotient of a constant function $f(x)=c$ is always zero, so $D(c)=0$. For the identity function $f(x)=x$ it is always 1, giving $D(x)=1$.
+
+<Callout title="Linearity of differentiation" type="default">
+
+$$
+D(cf+dg)=cf'+dg'.
+$$
+
+</Callout>
+
+To prove this, separate the difference quotient.
+
+$$
+\begin{aligned}
+&\frac{cf(x+h)+dg(x+h)-cf(x)-dg(x)}h\\
+&=c\frac{f(x+h)-f(x)}h+d\frac{g(x+h)-g(x)}h.
+\end{aligned}
+$$
+
+Both limits exist and are finite, so the sum and scalar-multiple laws for limits give the result. Subtraction corresponds to $d=-1$. Finite sums of more terms can be differentiated by the same argument. Infinite sums require additional convergence conditions, so this rule alone does not justify termwise differentiation of a series.
+
+# The power rule for positive integer exponents
+
+For a positive integer $n$, the binomial theorem gives
+
+$$
+(x+h)^n=x^n+nx^{n-1}h+\sum_{k=2}^n\binom nk x^{n-k}h^k.
+$$
+
+When $n=1$, the sum is empty and equals zero. Subtracting $x^n$, dividing by $h$, and letting $h\to0$ makes every term in the sum tend to zero. Thus, at every real $x$,
+
+$$
+D(x^n)=nx^{n-1}.
+$$
+
+For $n=1$ the result is read as the constant 1. For $n=0$, differentiate the constant function separately to obtain zero. Negative integer exponents will follow from the quotient rule, and general real exponents from exponential and logarithmic functions and the chain rule. Negative integer powers exclude $x=0$, while the general real-power formula holds at least for $x>0$.
+
+# Example: a polynomial and its tangent
+
+By linearity and the power rule, the derivative of $f(x)=4x^5-3x^3+7x-2$ is
+
+$$
+f'(x)=20x^4-9x^2+7.
+$$
+
+At $x=-1$, we have $f(-1)=-10$ and $f'(-1)=18$, so the tangent is
+
+$$
+y+10=18(x+1),\qquad y=18x+8.
+$$
+
+The constant term -2 disappears because vertical translation does not change slopes. However, it must still be included when computing the point through which the tangent passes.
+
+# What linearity does not imply
+
+Linearity does not mean that differentiation distributes over products in the same simple way. For instance, $D(x\cdot x)=2x$, whereas $D(x)D(x)=1$. A sum adds independent changes, while in a product the change of each factor is weighted by the current value of the other factor. The next section expresses this structure through the product and quotient rules.

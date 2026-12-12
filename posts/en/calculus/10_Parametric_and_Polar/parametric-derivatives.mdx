@@ -1,0 +1,79 @@
+---
+title: "Differentiation of Parametric Curves"
+date: 2026-12-12
+category: '10. Parametric_and_Polar'
+order: 2
+---
+
+# Coordinate rates and tangents
+
+If both components of a parametric curve $P(t)=(x(t),y(t))$ are differentiable, the displacement corresponding to a small parameter increment $h$ satisfies
+
+$$
+P(t+h)-P(t)=h(x'(t),y'(t))+o(|h|).
+$$
+
+The little-o term means that its magnitude divided by $|h|$ tends to zero. The magnitude of an ordered pair is defined by the Pythagorean theorem. The pair $(x',y')$ gives the tangent direction; when the parameter is time it is the velocity vector, whose magnitude $\sqrt{x'^2+y'^2}$ is the speed. A point where the two derivatives do not vanish simultaneously is regular.
+
+# The first derivative and its proof
+
+Suppose $x,y$ are continuously differentiable near $t_0$ and $x'(t_0)\ne0$. Then $x'$ has a constant sign in a sufficiently small neighborhood. By the mean value theorem, $x(t)$ is strictly monotone there and has an inverse. The curve can therefore be expressed locally as $y=Y(x)$. Taking a quotient of increments gives
+
+$$
+\begin{aligned}
+Y'(x(t_0))&=\lim_{h\to0}\frac{y(t_0+h)-y(t_0)}{x(t_0+h)-x(t_0)}\\
+&=\frac{y'(t_0)}{x'(t_0)}.
+\end{aligned}
+$$
+
+At a regular point with $x'=0$, $y'\ne0$, the tangent is vertical. If $y'=0$, $x'\ne0$, it is horizontal. If both vanish, neither criterion applies; examine a difference quotient or another parametrization.
+
+# The second derivative
+
+Where both components are twice continuously differentiable and $x'\ne0$, the chain rule gives $\frac{d}{dx}=\frac1{x'}\frac{d}{dt}$.
+
+$$
+\frac{d^2y}{dx^2}=\frac1{x'}\frac{d}{dt}\left(\frac{y'}{x'}\right)
+=\frac{x'y''-y'x''}{(x')^3}.
+$$
+
+The second derivative is not simply $y''/x''$. The two terms in the numerator show how both coordinate rates and their changes determine the bending of the graph.
+
+# Example: tangent and concavity of an ellipse
+
+Consider the ellipse $x=3\cos t$, $y=2\sin t$. At $t=\pi/4$, calculate the position and derivatives.
+
+$$
+\begin{aligned}
+P(\pi/4)&=(3/\sqrt2,\sqrt2),\\
+x'&=-3\sin t,\quad y'=2\cos t,\\
+\frac{dy}{dx}&=-\frac23\cot t,\\
+\frac{d^2y}{dx^2}&=-\frac2{9\sin^3t}.
+\end{aligned}
+$$
+
+$$
+y-\sqrt2=-\frac23\left(x-\frac3{\sqrt2}\right).
+$$
+
+The tangent slope is $-2/3$, and the second derivative is $-4\sqrt2/9$. The upper branch is therefore concave down near this point. The tangents at $t=0,\pi$ are vertical, and those at $t=\pi/2,3\pi/2$ are horizontal. The second derivative formula is unavailable at the vertical tangents.
+
+<img src="/images/calculus/10_Parametric_and_Polar/ellipse-tangent.svg" alt="Ellipse with the specified tangent and horizontal and vertical tangents" width={800} height={480} />
+
+# Singular points and self-intersections
+
+Both of the following curves have zero coordinate rates at $t=0$, yet their geometric behavior differs.
+
+$$
+P_1(t)=(t^3,t^6),\qquad P_2(t)=(t^2,t^3).
+$$
+
+The first trace is the smooth parabola $y=x^2$ with a horizontal tangent at the origin. The second is $y^2=x^3$, whose branches meet in a cusp. For $t\ne0$ its slope is $3t/2$, tending to zero, so the tangent is horizontal even though the direction of motion reverses at the cusp. Regularity is a condition on the parametrization; its failure does not always produce a geometric cusp.
+
+At a self-intersection, different parameter values can give different tangents. For example, $(\sin t,\sin 2t)$ passes through the origin at both $t=0,\pi$ with slopes $2,-2$, respectively. If only the coordinates of an intersection are given, investigate all corresponding parameter values.
+
+<img src="/images/calculus/10_Parametric_and_Polar/singular-and-crossing.svg" alt="Comparison of a stationary parabola, a cusp, and a self-intersection" width={800} height={480} />
+
+# Speed under reparametrization
+
+If $t=\phi(u)$ is differentiable, the new component derivatives are $x'(\phi(u))\phi'(u)$ and $y'(\phi(u))\phi'(u)$. Where $\phi'\ne0$, the common factor cancels in the slope quotient, but the speed is multiplied by $|\phi'|$. Tangency is geometric, whereas speed depends on parametrization.

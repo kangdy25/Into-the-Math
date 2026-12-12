@@ -1,0 +1,74 @@
+---
+title: "Multivariable Taylor Theorem"
+date: 2026-12-12
+category: '13. Multivariable_Optimization'
+order: 7
+---
+
+# Reduction to a single-variable function on a line
+
+In Chapter 09, Taylor’s theorem approximated function values with polynomials built from derivatives. In several variables, increments are vectors and both pure and mixed changes occur. Assume the entire segment joining $\mathbf a$ and $\mathbf a+\mathbf h$ lies in an open region $U\subseteq\mathbb R^n$. If $f$ is $C^{m+1}$ near this segment, the one-variable function
+
+$$
+\phi(t)=f(\mathbf a+t\mathbf h)\qquad(0\le t\le1)
+$$
+
+is eligible for the one-variable Taylor theorem. The chain rule gives $\phi\prime(t)=\nabla f(\mathbf a+t\mathbf h)^T\mathbf h$ and $\phi\prime\prime(t)=\mathbf h^T H_f(\mathbf a+t\mathbf h)\mathbf h$. The increment $\mathbf h$ stays fixed during differentiation, so there is no path-acceleration term. The second-order Taylor theorem with integral remainder is
+
+$$
+\begin{aligned}f(\mathbf a+\mathbf h)={}&f(\mathbf a)+\nabla f(\mathbf a)^T\mathbf h\\&+\tfrac12\mathbf h^TH_f(\mathbf a)\mathbf h+R_2,\\ R_2={}&\frac12\int_0^1(1-t)^2\phi^{(3)}(t)\,dt.\end{aligned}
+$$
+
+A quadratic approximation also holds under the weaker assumption $C^2$. Use the integral remainder of the first-order Taylor formula for $\phi$ and separate $H_f(\mathbf a)$ from the varying Hessian inside the integral.
+
+$$
+R_2=\int_0^1(1-t)\mathbf h^T[H_f(\mathbf a+t\mathbf h)-H_f(\mathbf a)]\mathbf h\,dt=o(\|\mathbf h\|^2).
+$$
+
+Continuity of the Hessian makes its difference uniformly small over all $t$ along the segment. Using the operator norm $\|A\|_{\mathrm{op}}=\sup_{\|\mathbf v\|=1}\|A\mathbf v\|$, the absolute quadratic form is bounded by $\|A\|_{\mathrm{op}}\|\mathbf h\|^2$. The integral weight has total mass $1/2$, justifying the displayed remainder. The little-o statement is a limit over the entire neighborhood, stronger than separate approximations for fixed directions.
+
+# Mixed coefficients and arbitrary order
+
+For two variables with $\mathbf h=(h,k)$, the quadratic term includes $f_{xy}hk$: the two mixed terms in the matrix product cancel the factor $1/2$. Commutativity of mixed partials gives the following third directional change.
+
+$$
+\phi^{(3)}(t)=f_{xxx}h^3+3f_{xxy}h^2k+3f_{xyy}hk^2+f_{yyy}k^3
+$$
+
+All partials in this formula are evaluated at $\mathbf a+t\mathbf h$. More generally, a multi-index $\alpha=(\alpha_1,\ldots,\alpha_n)$ has nonnegative integer entries; define $|\alpha|=\sum_i\alpha_i$, $\alpha!=\prod_i\alpha_i!$, $\mathbf h^\alpha=\prod_i h_i^{\alpha_i}$, and $\partial^\alpha f=\partial_1^{\alpha_1}\cdots\partial_n^{\alpha_n}f$. Repeated differentiation of $\phi$ with fixed increment produces a term for each ordered sequence of $j$ partial differentiations. There are $j!/\alpha!$ sequences with the same multi-index, and $C^j$ regularity permits their interchange. Thus
+
+$$
+\phi^{(j)}(t)=\sum_{|\alpha|=j}\frac{j!}{\alpha!}\partial^\alpha f(\mathbf a+t\mathbf h)\mathbf h^\alpha.
+$$
+
+Substituting into the one-variable Taylor theorem and combining the sums gives the degree-$m$ Taylor polynomial. Under $C^{m+1}$ regularity the absolute remainder is at most the maximum of $|\phi^{(m+1)}|$ along the segment divided by $(m+1)!$.
+
+$$
+T_m(\mathbf a+\mathbf h)=\sum_{|\alpha|\le m}\frac{\partial^\alpha f(\mathbf a)}{\alpha!}\mathbf h^\alpha,\qquad |R_m|\le\frac{\max_{0\le t\le1}|\phi^{(m+1)}(t)|}{(m+1)!}.
+$$
+
+If all order-$m+1$ partials are bounded in absolute value by $M$ on the segment, the multinomial formula gives $|\phi^{(m+1)}|\le M(\sum_i|h_i|)^{m+1}$. Since $\sum_i |h_i|\le\sqrt n\|\mathbf h\|$, bounded derivatives give a remainder of order $O(\|\mathbf h\|^{m+1})$. That is, the error is controlled by a fixed constant times a power of the increment. This does not by itself establish equality with an infinite Taylor series.
+
+# Example: approximating an exponential product
+
+Approximate $f(x,y)=e^x\cos y$ near the origin. We have $f(0,0)=1$, gradient $(1,0)$, and Hessian $\operatorname{diag}(1,-1)$. Among the distinct third partials at the origin, $f_{xxx}=1$ and $f_{xyy}=-1$, with the others zero.
+
+$$
+T_2=1+x+\frac{x^2-y^2}{2},\qquad T_3=T_2+\frac{x^3-3xy^2}{6}.
+$$
+
+At $(x,y)=(0.1,0.2)$, $T_2=1.085$ and $T_3=1.0831666\ldots$. The actual value is approximately $1.0831411$. Every third partial along the segment has absolute value at most $e^{0.1}$, so the following bound guarantees the absolute error of the quadratic approximation.
+
+$$
+|R_2|\le\frac{e^{0.1}(0.1+0.2)^3}{6}<0.005.
+$$
+
+The bound need not equal the actual error. The figure compares the original function and its linear, quadratic, and cubic polynomials along $y=2x$. Matching more derivative orders at the expansion point raises the order of the error sufficiently close to that point.
+
+<img src="/images/calculus/13_Multivariable_Optimization/taylor-trace.svg" alt="Linear, quadratic and cubic approximations to the exponential cosine function along y=2x" width={800} height={480} />
+
+# Optimization and higher-order terms
+
+At a stationary point the linear term vanishes. A positive definite quadratic term controls all directions uniformly and ensures a strict minimum. If the quadratic term degenerates, higher-order terms become important. A first nonzero homogeneous term of odd degree has opposite signs at $\mathbf h$ and $-\mathbf h$, precluding an extremum. An even-degree homogeneous term positive in every nonzero direction proves a strict minimum using its positive minimum on the unit sphere. These arguments require all lower-degree terms to vanish and the remainder to be of smaller order than the leading term.
+
+These approximations also guide iterative optimization. The linear term provides a descent direction, while the quadratic term lets the step account for directional curvature. Taylor models are local; a large step need not behave as predicted by the approximating polynomial.

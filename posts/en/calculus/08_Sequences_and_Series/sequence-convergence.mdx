@@ -1,0 +1,66 @@
+---
+title: "Convergence and Divergence of Sequences"
+date: 2026-12-12
+category: '08. Sequences_and_Series'
+order: 2
+---
+
+# Existence of a finite limit
+
+A sequence converges if it has a real limit $L$; otherwise it diverges. Divergence includes not only unbounded growth but also perpetual oscillation within a fixed interval. Since $+\infty$ and $-\infty$ are not real numbers, sequences with these infinite limits are divergent in the finite-limit sense.
+
+Divergence to positive infinity means that for every $M>0$, all terms after some threshold exceed $M$. Divergence to negative infinity means that eventually $a_n<-M$ for every $M>0$. Being unbounded above alone is insufficient: $a_n=(-1)^n n$ is unbounded both above and below, but has neither infinite limit.
+
+<img src="/images/calculus/08_Sequences_and_Series/divergence-types.svg" alt="Convergence of 1/n, oscillation of (-1)^n, and divergence of n to positive infinity" width={800} height={480} />
+
+# Fundamental properties of convergent sequences
+
+## Uniqueness of the limit
+
+Suppose $a_n$ converges to distinct real numbers $L,K$. Taking $\varepsilon=|L-K|/3$, choose an index large enough to satisfy both limit conditions. The triangle inequality gives
+
+$$
+|L-K|\le |L-a_n|+|a_n-K|<\frac23|L-K|.
+$$
+
+This contradiction proves uniqueness.
+
+## Limit laws and boundedness
+
+If $a_n\to A$ and $b_n\to B$, limits commute with addition, subtraction, scalar multiplication, and multiplication. If $B\ne0$, then $b_n\ne0$ eventually and the quotient also converges. For the product, eventual boundedness $|a_n|\le |A|+1$ yields
+
+$$
+|a_nb_n-AB|\le (|A|+1)|b_n-B|+|B||a_n-A|.
+$$
+
+Both errors can be made arbitrarily small, proving convergence to $AB$. For quotients, use $|b_n|\ge |B|/2$ on a sufficiently late tail and subtract reciprocals over a common denominator. Every convergent sequence is bounded: its tolerance-1 tail is bounded by $|L|+1$, and its finitely many earlier terms have a largest absolute value. The converse is false, as $(-1)^n$ shows.
+
+# Subsequences and the squeeze theorem
+
+A subsequence $(a_{n_k})$ is obtained by selecting strictly increasing indices $n_1<n_2<\cdots$. If the original sequence tends to $L$, every subsequence tends to $L$ because $n_k\ge k$ eventually places the selected terms beyond any prescribed threshold. Thus two subsequences with different limits imply divergence of the original sequence.
+
+For example, the even and odd terms of $a_n=(-1)^n+1/n$ tend to 1 and -1 respectively, so the sequence diverges.
+
+The squeeze theorem states that if $b_n\le a_n\le c_n$ eventually and both outer sequences tend to $L$, then $a_n\to L$. Once both outer sequences lie inside $(L-\varepsilon,L+\varepsilon)$, the middle sequence does too.
+
+## Example: combining oscillation and decay
+
+$$
+-\frac1n\le\frac{\cos(n^2)}n\le\frac1n
+\quad\Longrightarrow\quad
+\lim_{n\to\infty}\frac{\cos(n^2)}n=0.
+$$
+
+There is no need to determine a limit for the numerator itself; its absolute bound of 1 suffices.
+
+# Cauchy sequences and completeness
+
+A Cauchy sequence has terms that become arbitrarily close to one another, even without knowing a candidate limit.
+
+$$
+\forall\varepsilon>0\ \exists N:\ m,n\ge N\Rightarrow |a_m-a_n|<\varepsilon.
+$$
+
+Every convergent sequence is Cauchy by the triangle inequality with tolerance $\varepsilon/2$. The converse holds in the real numbers. Use the Bolzano–Weierstrass theorem, a consequence of completeness asserting that every bounded real sequence has a convergent subsequence. A Cauchy sequence is bounded by its tolerance-1 condition, so some subsequence satisfies $a_{n_k}\to L$. For sufficiently large $n$ and $n_k$, we have $|a_n-a_{n_k}|<\varepsilon/2$ and $|a_{n_k}-L|<\varepsilon/2$. Hence the whole sequence converges to $L$.
+
+The equivalence depends on real completeness. If only rational numbers are allowed, decimal truncations of $\sqrt2$ form a Cauchy sequence without a rational limit. The next section proves Bolzano–Weierstrass using nested intervals. The Cauchy condition will allow us to compare distant partial sums of a series.

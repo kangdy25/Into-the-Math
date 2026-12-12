@@ -1,0 +1,76 @@
+---
+title: "Concavity and Inflection Points"
+date: 2026-12-12
+category: '04. Applications_of_Derivatives'
+order: 7
+---
+
+# Bending and secant lines
+
+Whether a function increases is distinct from how its graph bends. An increasing function can rise at a decreasing rate, and a decreasing function can fall at a decreasing rate. The position of a graph relative to the chord joining any two of its points defines bending without differentiation.
+
+<Callout title="Convex and concave functions" type="default">
+
+A function $f$ on an interval $I$ is convex if, for every $a,b\in I$ and $0\le t\le1$,
+
+$$
+f((1-t)a+tb)\le(1-t)f(a)+tf(b).
+$$
+
+It is concave if the inequality is reversed. Strict inequalities for distinct $a,b$ and $0<t<1$ define strict convexity and strict concavity, respectively.
+
+</Callout>
+
+A convex function is also called concave up in calculus terminology, while a concave function is concave down. Terminology varies across languages and texts, so the inequality and bending direction are decisive. An affine function satisfies both inequalities with equality.
+
+# Derivatives and convexity
+
+Suppose $f$ is continuous on an interval, differentiable in its interior, and $f'$ is nondecreasing. For $a<x<b$, applying the mean value theorem twice gives $u\in(a,x)$ and $v\in(x,b)$ such that
+
+$$
+\frac{f(x)-f(a)}{x-a}=f'(u)\le f'(v)=\frac{f(b)-f(x)}{b-x}.
+$$
+
+Multiplying by the positive denominators and rearranging yields
+
+$$
+f(x)\le\frac{b-x}{b-a}f(a)+\frac{x-a}{b-a}f(b).
+$$
+
+This is the convexity inequality with $t=(x-a)/(b-a)$. A nonincreasing derivative gives the reverse inequality. A strictly increasing derivative makes the intermediate inequality strict and gives strict convexity.
+
+In particular, when the function is twice differentiable in the interior, $f''\ge0$ implies $f'$ is nondecreasing by the mean value theorem, hence convexity. Similarly, $f''\le0$ gives concavity. Strict signs guarantee strict bending but are not necessary. For example, $x^4$ has $f''(0)=0$, yet $f'(x)=4x^3$ is strictly increasing, so it is strictly convex.
+
+# Inflection points
+
+An inflection point is a point on a continuous graph where the bending genuinely changes direction. Here we identify it by neighborhoods on the two sides, one strictly convex and the other strictly concave. Opposite second-derivative signs on the two sides establish this change. The equation $f''(c)=0$ or the absence of $f''(c)$ merely identifies a candidate, not a sufficient condition.
+
+## Example: extrema versus inflection points
+
+For $f(x)=x^3-3x$,
+
+$$
+f'(x)=3x^2-3,\qquad f''(x)=6x.
+$$
+
+The graph is concave for $x<0$ because $f''<0$, and convex for $x>0$ because $f''>0$. Thus $(0,0)$ is an inflection point. Its slope is negative three, not zero. The extrema occur at $x=-1,1$, distinct from the inflection point.
+
+<img src="/images/calculus/04_Applications_of_Derivatives/concavity.svg" alt="The concave left and convex right portions of x cubed minus three x, with its inflection point and tangent at the origin" width={800} height={480} />
+
+For a counterexample, $x^4$ has second derivative zero at zero but no change in bending. Conversely, the real cube root $f(x)=\sqrt[3]{x}$ is not differentiable at zero, but for $x\ne0$,
+
+$$
+f''(x)=-\frac{2}{9x^{5/3}}.
+$$
+
+It is positive on the left and negative on the right. The continuous graph changes bending at the origin, an inflection point under our definition. Other conventions may exclude vertical tangents, so the definition matters.
+
+# Tangents and the direction of error
+
+For a differentiable convex function and interior point $a$, the tangent lies below the graph. The convexity inequality for $0<t<1$ gives
+
+$$
+\frac{f(a+t(x-a))-f(a)}{t}\le f(x)-f(a).
+$$
+
+Taking $t\to0^+$ gives $f'(a)(x-a)\le f(x)-f(a)$. Thus $f(x)\ge f(a)+f'(a)(x-a)$. For a concave function the inequality reverses. This determines the direction of linear approximation error and later plays a central role in convex optimization.

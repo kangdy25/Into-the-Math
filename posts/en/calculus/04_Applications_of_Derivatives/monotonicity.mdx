@@ -1,0 +1,65 @@
+---
+title: "Increasing and Decreasing Functions"
+date: 2026-12-12
+category: '04. Applications_of_Derivatives'
+order: 1
+---
+
+# The order of inputs and outputs
+
+Reading a graph from left to right, we first ask whether its height rises or falls. A derivative at a point describes a local rate, whereas increase and decrease describe the ordering of every pair of points in an interval. We will establish the converse connection from derivatives to ordering after proving the mean value theorem.
+
+<Callout title="Definitions of monotonicity" type="default">
+
+Let $f$ be defined on a real interval $I$. For every $x_1,x_2\in I$ with $x_1<x_2$:
+
+- If $f(x_1)<f(x_2)$, the function is strictly increasing.
+- If $f(x_1)>f(x_2)$, it is strictly decreasing.
+- If $f(x_1)\le f(x_2)$, it is nondecreasing.
+- If $f(x_1)\ge f(x_2)$, it is nonincreasing.
+
+Each condition must hold for every ordered pair in the interval. In the weak sense, a monotone function is nondecreasing or nonincreasing.
+
+</Callout>
+
+Terminology varies: some textbooks use increasing to include nondecreasing. Here we distinguish strict inequalities from those allowing equality. A constant function is both nondecreasing and nonincreasing, but neither strictly increasing nor strictly decreasing on an interval of positive length.
+
+# Direct comparison of differences
+
+For $f(x)=x^2$ and $x_1<x_2$, subtract the outputs:
+
+$$
+f(x_2)-f(x_1)=(x_2-x_1)(x_2+x_1).
+$$
+
+The first factor is positive. If $0\le x_1<x_2$, the second is positive as well, so the function is strictly increasing on $[0,\infty)$. If $x_1<x_2\le0$, the second factor is negative, giving strict decrease on $(-\infty,0]$. Neither property holds on the whole real line: $f(-1)=f(1)$, and $f(0)$ is smaller than both values.
+
+<img src="/images/calculus/04_Applications_of_Derivatives/monotonicity.svg" alt="A parabola decreases on its left branch and increases on its right, with two points at the same height" width={800} height={480} />
+
+This illustrates why a claim of monotonicity should specify an interval, including whether its endpoints belong to it.
+
+## A function with a flat portion
+
+The function $f(x)=\max(0,x)$ maps every negative input to zero and returns positive inputs unchanged. Two inputs at or below zero have equal outputs; two positive inputs have strictly ordered outputs. A pair on opposite sides of zero also cannot produce a decrease. Thus the function is nondecreasing on the entire real line but not strictly increasing.
+
+# Derivatives and order
+
+Suppose $f$ is nondecreasing on an interval and differentiable at an interior point $a$. For $h>0$, the numerator $f(a+h)-f(a)$ is nonnegative. For $h<0$, it is nonpositive. The difference quotient is nonnegative in either case. Passing to its limit gives
+
+$$
+f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}\ge0.
+$$
+
+The same reasoning yields $f'(a)\le0$ for a nonincreasing function. Even strict increase does not require a positive derivative everywhere. For $f(x)=x^3$,
+
+$$
+x_2^3-x_1^3=(x_2-x_1)(x_2^2+x_1x_2+x_1^2)>0
+$$
+
+because the second factor equals $(x_2+x_1/2)^2+3x_1^2/4$ and cannot vanish for distinct inputs. Nevertheless, $f'(0)=0$. A horizontal tangent at one point is compatible with strict increase.
+
+We have proved the implication from order to derivative sign. The reverse implication, from derivative signs throughout an interval to its ordering, requires the mean value theorem. A derivative at just one point does not determine monotonicity on a whole interval.
+
+# Monotonicity and inverses
+
+A strictly monotone function cannot take the same value at distinct inputs and is therefore injective. It has an inverse when its codomain is restricted to its range. For example, $x^2$ restricted to $[0,\infty)$ has inverse $\sqrt y$, whereas its restriction to $(-\infty,0]$ has inverse $-\sqrt y$. The different ordering of the two branches explains the two inverses. Monotonicity is sufficient for injectivity, but injectivity alone does not imply monotonicity for arbitrary functions. A continuous injective function on an interval does satisfy an additional monotonicity theorem; without continuity that conclusion does not generally hold.

@@ -1,0 +1,73 @@
+---
+title: 'Derivatives of Exponential and Logarithmic Functions'
+date: 2026-12-11
+category: '03. Derivatives'
+order: 9
+---
+
+# Why the natural base e is special
+
+The exponential $a^x$ ($a>0$) satisfies $a^{x+h}=a^xa^h$. Separating its difference quotient gives
+
+$$
+\frac{a^{x+h}-a^x}{h}=a^x\frac{a^h-1}{h}.
+$$
+
+In the limit on the right, the factor independent of $x$ determines the proportionality constant of differentiation. In particular, $e$ is the base for which this factor tends to 1. We can connect this property with the definition of the natural base in Chapter 01.
+
+# Obtaining the logarithmic difference quotient
+
+We use the continuity of standard real exponentials and logarithms, exponent laws, and the sequence limit $(1+1/n)^n\to e$ as preliminary results. Existence of the last limit relies on a completeness argument involving bounded monotone sequences, to be developed in Chapter 08, so we explicitly assume that result here.
+
+For positive real $t$ tending to zero, set $n=\lfloor1/t\rfloor$, giving $1/(n+1)<t\le1/n$. Consequently,
+
+$$
+(1+1/(n+1))^n\le(1+t)^{1/t}\le(1+1/n)^{n+1}.
+$$
+
+Both bounds converge to $e$. For negative $t$, substitute $v=-t/(1+t)>0$; since $(1+t)^{1/t}=(1+v)^{(1+v)/v}$, the same limit follows. Continuity of the logarithm gives
+
+$$
+\lim_{t\to0}\frac{\ln(1+t)}{t}=1.
+$$
+
+For $x>0$, put $t=h/x$ to obtain
+
+$$
+\begin{aligned}
+D(\ln x)&=\lim_{h\to0}\frac{\ln(x+h)-\ln x}{h}\\
+&=\frac1x\lim_{t\to0}\frac{\ln(1+t)}t=\frac1x.
+\end{aligned}
+$$
+
+# Derivative of an exponential
+
+Set $z=e^h-1$. Then $z\to0$ and $h=\ln(1+z)$. When $h\ne0$, also $z\ne0$, so
+
+$$
+\lim_{h\to0}\frac{e^h-1}{h}
+=\lim_{z\to0}\frac{z}{\ln(1+z)}=1.
+$$
+
+The opening difference quotient therefore gives $D(e^x)=e^x$. Changing the base and applying the chain rule gives the general formulas.
+
+<Callout title="Exponential and logarithmic derivatives" type="default">
+
+$$
+\begin{aligned}
+D(a^x)&=a^x\ln a &&(a>0),\\
+D(\log_a x)&=\frac1{x\ln a} &&(a>0,\ a\ne1,\ x>0).
+\end{aligned}
+$$
+
+</Callout>
+
+The exponential with $a=1$ is constant, but 1 cannot serve as a logarithmic base. For a general real $p$ and $x>0$, the identity $x^p=e^{p\ln x}$ gives $D(x^p)=px^{p-1}$. For particular integer or rational powers also defined at negative inputs or zero, check the domain and differentiability at those points separately.
+
+<img src="/images/calculus/03_Derivatives/exponential-log.svg" alt="Natural exponential and logarithm graphs with slope-one tangents at (0,1) and (1,0)" width={800} height={480} />
+
+# Example: growth rates and logarithmic domains
+
+In $P(t)=200e^{0.03t}$ with $t$ measured in years, the proportionality constant 0.03 has units of inverse years. Since $P'(t)=6e^{0.03t}=0.03P(t)$, the initial growth rate is 6 units per year. Unlike a discrete model with exactly 3 percent growth each year, this continuous model has annual factor $e^{0.03}$.
+
+The function $f(x)=\ln(x^2-4)$ is defined only for $|x|>2$. On that domain the chain rule gives $f'(x)=2x/(x^2-4)$. Also $\ln|x|$ is defined for $x\ne0$. It equals $\ln x$ on the positive interval and $\ln(-x)$ on the negative interval, so its derivative is $1/x$ on both.

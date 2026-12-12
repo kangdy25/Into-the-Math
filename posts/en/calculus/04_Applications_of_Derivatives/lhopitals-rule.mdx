@@ -1,0 +1,93 @@
+---
+title: "L'Hôpital's Rule"
+date: 2026-12-12
+category: '04. Applications_of_Derivatives'
+order: 9
+---
+
+# Indeterminate forms are not limit values
+
+If numerator and denominator both tend to zero, their quotient need not tend to zero or one. For example, $x/x$, $x^2/x$, and $x/x^2$ tend to one, zero, and positive infinity respectively as $x\to0^+$. The notation $0/0$ denotes an indeterminate form, not an arithmetic result. L'Hôpital's rule evaluates some such limits by comparing rates of change.
+
+<Callout title="Hypotheses of L'Hôpital's rule" type="default">
+
+Suppose $f,g$ are differentiable on an interval approaching $a$ from one side, with $g'(x)\ne0$. The endpoint $a$ may be finite or positive or negative infinity. Assume either:
+
+- $f(x)\to0$ and $g(x)\to0$; or
+- $f(x)$ and $g(x)$ each tend to positive or negative infinity.
+
+If the limit $L$ of $f'(x)/g'(x)$ exists as a finite real number or positive or negative infinity, then, for points sufficiently near the endpoint where the denominator is nonzero,
+
+$$
+\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)}=L.
+$$
+
+The limits have the specified direction. A two-sided limit requires agreement from both sides.
+
+</Callout>
+
+This is not the quotient rule for differentiation. It does not assert equality of the two quotients at each point.
+
+# Cauchy's mean value theorem and proof
+
+Suppose $f,g$ are continuous on $[u,v]$, differentiable on $(u,v)$, and $g'\ne0$. The mean value theorem ensures $g(v)-g(u)\ne0$. Set $A=f(v)-f(u)$, $B=g(v)-g(u)$, and define
+
+$$
+H(x)=B[f(x)-f(u)]-A[g(x)-g(u)].
+$$
+
+Since $H(u)=H(v)=0$, Rolle's theorem gives $c\in(u,v)$ with $H'(c)=0$. Thus
+
+$$
+\frac{f(v)-f(u)}{g(v)-g(u)}=\frac{f'(c)}{g'(c)}.
+$$
+
+This is Cauchy's mean value theorem. For the $0/0$ case at a finite $a$, extend continuously by setting $f(a)=g(a)=0$. Applying the theorem with endpoints $a$ and $x$ gives an intermediate $c_x$ with $f(x)/g(x)=f'(c_x)/g'(c_x)$. As $x\to a$, we have $c_x\to a$, and the assumed derivative-quotient limit gives the conclusion. Differentiability at the endpoint is unnecessary.
+
+## Infinite forms and infinite endpoints
+
+For an infinity-over-infinity form, first suppose the derivative quotient has finite limit $L$. Given $\varepsilon>0$, choose a sufficiently near-endpoint interval where every $s$ satisfies $|f'(s)/g'(s)-L|<\varepsilon$. Fix $b$ there and let $x$ approach the endpoint beyond $b$. Cauchy's theorem gives
+
+$$
+R_x=\frac{f(x)-f(b)}{g(x)-g(b)},\qquad |R_x-L|<\varepsilon.
+$$
+
+Since $|g(x)|\to\infty$ and
+
+$$
+\frac{f(x)}{g(x)}=R_x\left(1-\frac{g(b)}{g(x)}\right)+\frac{f(b)}{g(x)},
+$$
+
+the parenthesis tends to one and the final term to zero. The boundedness of $R_x$ gives an upper limit of the absolute difference from $L$ of at most $\varepsilon$. As $\varepsilon$ is arbitrary, the limit is $L$. If $L=+\infty$, for any positive $M$ choose $b$ such that $R_x>2M$; the parenthesis is eventually at least $1/2$ and the last term tends to zero, proving divergence to positive infinity. The case $L=-\infty$ follows by replacing $f$ with $-f$. This argument applies to both finite and infinite endpoints.
+
+For a $0/0$ form at an infinite endpoint, apply Cauchy's theorem to two nearby points $x,y$. If the derivative quotient lies between $L\pm\varepsilon$, the difference quotient does too. Fix $x$ and let $y$ approach the endpoint. Since $f(y),g(y)\to0$, the quotient $f(x)/g(x)$ lies in the closed interval $[L-\varepsilon,L+\varepsilon]$. The denominator cannot vanish: $g'\ne0$, Rolle's theorem, and the zero limit imply strict monotonicity on the approach interval and exclude a zero there. Infinite derivative-quotient limits follow by using arbitrary upper or lower bounds in the same argument.
+
+# Worked limits and repeated application
+
+$$
+\lim_{x\to0}\frac{e^x-1-x}{x^2}
+=\lim_{x\to0}\frac{e^x-1}{2x}
+=\lim_{x\to0}\frac{e^x}{2}=\frac12.
+$$
+
+Both the first and second quotients have form $0/0$. The denominator derivatives in the two applications are $2x$ and two, nonzero in the punctured neighborhood. Continuity evaluates the final limit. Repeated applications require checking the indeterminate form and hypotheses anew at each stage.
+
+For an infinity-over-infinity example, $\lim_{x\to\infty}\ln x/x$ equals the limit of the derivative quotient $1/x$, namely zero. Logarithmic growth is slower than linear growth.
+
+# Transforming other forms and avoiding misuse
+
+The $0\cdot\infty$ form of $x\ln x$ as $x\to0^+$ can be rewritten as $\ln x/(1/x)$. The functions tend to negative and positive infinity respectively, and
+
+$$
+\lim_{x\to0^+}\frac{1/x}{-1/x^2}=\lim_{x\to0^+}(-x)=0.
+$$
+
+For $\infty-\infty$, use a common denominator or rationalization. For example, $\sqrt{x^2+x}-x=x/(\sqrt{x^2+x}+x)$ tends to $1/2$ as $x\to\infty$ by dividing numerator and denominator by $x$. L'Hôpital's rule is not always needed.
+
+For forms $1^\infty$, $0^0$, and $\infty^0$, take logarithms where the base is positive. If $y=(1+x)^{1/x}$ as $x\to0$, then $\ln y=\ln(1+x)/x\to1$, so continuity of the exponential implies $y\to e$.
+
+<Callout title="The converse does not hold" type="warning">
+
+As $x\to0$, $(1+x)/(2+x)\to1/2$ is not an indeterminate form. The derivative quotient is one, so applying the rule gives an incorrect result. Also, $(x+\sin x)/x\to1$ as $x\to\infty$, but its derivative quotient $1+\cos x$ has no limit. Failure of the derivative quotient to converge does not imply failure of the original quotient to converge.
+
+</Callout>

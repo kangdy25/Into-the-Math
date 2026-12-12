@@ -1,0 +1,74 @@
+---
+title: "The Definite Integral"
+date: 2026-12-12
+category: '05. Integration'
+order: 6
+---
+
+# Defining a real number as a limit of sums
+
+A definite integral represents the common value approached by Riemann sums for arbitrary choices of tags. Here we study Riemann integration of bounded functions on finite closed intervals. Integrals over infinite intervals or of unbounded functions require separate limits, developed under improper integration.
+
+<Callout title="Riemann integrability" type="default">
+
+Let $a<b$ and let $f:[a,b]\to\mathbb R$ be bounded. Suppose there is a real number $I$ such that for every $\varepsilon>0$ there exists a suitable $\delta>0$ for which every partition with $\|P\|<\delta$ and every choice of tags satisfy
+
+$$
+\left|\sum_{i=1}^n f(\xi_i)\Delta x_i-I\right|<\varepsilon
+$$
+
+Then $f$ is Riemann integrable, and we write
+
+$$
+I=\int_a^b f(x)\,dx.
+$$
+
+</Callout>
+
+The number $\delta$ may depend on the error tolerance, the function, and the interval, but not on the tags. If two distinct candidates $I,J$ existed, choose a partition with mesh small enough for both conditions with $\varepsilon=|I-J|/3$. The triangle inequality would give $|I-J|<2|I-J|/3$, a contradiction. The integral is unique.
+
+# Upper and lower integrals
+
+Using the upper and lower sums of the preceding section, define
+
+$$
+\underline I=\sup_P L(f,P),\qquad \overline I=\inf_P U(f,P).
+$$
+
+Boundedness and completeness of the real numbers ensure that these values exist, and common refinement implies $\underline I\le\overline I$. Equality defines Darboux integrability, which is equivalent to Riemann integrability.
+
+First suppose the two values are equal. For every positive $\varepsilon$, a common refinement yields a fixed partition $Q$ with $U(f,Q)-L(f,Q)<\varepsilon/2$. Suppose $|f|\le B$ and $Q$ has $k$ interior division points. When an arbitrary partition $P$ is refined by $Q$, only those subintervals of $P$ containing an interior division point of $Q$ in their interiors are split. Their total length is at most $k\|P\|$. The Riemann sums before and after refinement differ by at most $2Bk\|P\|$, because the difference of any two function values is at most $2B$. The refined sum and the common integral value both lie between the lower and upper sums for $Q$. A sufficiently small $\|P\|$ therefore ensures the error condition in the definition.
+
+Conversely, if the Riemann integral exists, every tagged sum for a sufficiently fine partition lies within $\varepsilon$ of $I$. Since function values can be chosen arbitrarily close to the supremum or infimum on each subinterval, $U(f,P)\le I+\varepsilon$ and $L(f,P)\ge I-\varepsilon$. Making $\varepsilon$ arbitrarily small shows that both the upper and lower integrals equal $I$.
+
+## Integrability of continuous functions
+
+If $f$ is continuous on $[a,b]$, the Extreme Value Theorem makes it bounded, and uniform continuity, established in the preceding section, gives $U(f,P)-L(f,P)\le\eta(b-a)$ for any positive $\eta$ when the mesh is sufficiently small. Hence the gap between the upper and lower integrals can be made arbitrarily small, so they are equal. This guarantees the existence of the definite integral of a continuous function.
+
+# Two examples of discontinuous functions
+
+Consider the Dirichlet function on $[0,1]$, equal to 1 on rational numbers and 0 on irrational numbers. Every subinterval of positive length contains both rational and irrational numbers. For any partition the lower sum is 0 and the upper sum is 1. Choosing all rational tags gives a Riemann sum of 1, and choosing irrational tags gives 0. Uniform right-endpoint sums converge to 1, yet the definite integral does not exist. This illustrates why convergence of a single type of Riemann sum does not establish integrability.
+
+By contrast, the step function equal to 0 for $0\le x<1/2$ and 2 for $1/2\le x\le1$ is integrable. In a partition containing $1/2$, let $h$ be the width of the subinterval immediately to its left. The gap between upper and lower sums is $2h$. This gap can be made arbitrarily small, and the lower sum is always 1 for such partitions. Therefore
+
+$$
+\int_0^1 f(x)\,dx=1.
+$$
+
+<img src="/images/calculus/05_Integration/step-integrability.svg" alt="Step from 0 to 2 at 1/2 and upper-minus-lower contribution from the strip of width h to its left" width={800} height={480} />
+
+Discontinuity does not necessarily imply nonintegrability. What matters is whether its effect on the entire Riemann sum can be made arbitrarily small.
+
+# Example: Evaluating from the definition
+
+Consider $f(x)=3x+1$ on $[0,2]$. Continuity establishes integrability, so we may evaluate the integral using the convenient choice of uniform right endpoints.
+
+$$
+\begin{aligned}
+\int_0^2(3x+1)\,dx
+&=\lim_{n\to\infty}\sum_{i=1}^n\left(\frac{6i}{n}+1\right)\frac2n\\
+&=\lim_{n\to\infty}\left(8+\frac6n\right)=8.
+\end{aligned}
+$$
+
+The result agrees with the area of a trapezoid of heights 1 and 7 and width 2. The Fundamental Theorem will provide more efficient computations, but the validity of those computations rests on this limit definition.

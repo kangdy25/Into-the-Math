@@ -1,0 +1,64 @@
+---
+title: "Power Series"
+date: 2026-12-12
+category: '09. Power_and_Taylor_Series'
+order: 1
+---
+
+# From Polynomials to Infinite Function Representations
+
+Polynomials are easy to add, multiply, differentiate, and integrate, but no finite polynomial represents the exponential or sine function exactly. Allowing a limit of polynomials of increasing degree opens the possibility of representing these functions. The convergence theory of the preceding chapter must now be applied to a series whose terms depend on a variable rather than to a single numerical series.
+
+# Centers and Coefficients
+
+<Callout title="Definition of a power series" type="default">
+
+Given a real number $a$ and a sequence of real coefficients $(c_n)_{n\ge0}$, a power series centered at $a$ is a series of the form
+
+$$
+\sum_{n=0}^{\infty}c_n(x-a)^n.
+$$
+
+</Callout>
+
+The constant term is defined as $c_0$ for every $x$. At the center all other terms vanish, so convergence there is automatic. The partial sum $S_N$ is a polynomial of degree at most $N$; the sum of the series is defined only at points where the partial sums have a finite limit.
+
+$$
+S_N(x)=\sum_{n=0}^N c_n(x-a)^n,\qquad S(x)=\lim_{N\to\infty}S_N(x).
+$$
+
+For instance, with center 2 and coefficients $c_n=3^{-n}$, the terms are $(x-2)^n/3^n$. At $x=2$ the sum is 1; at $x=3$ it is the geometric sum $3/2$ with ratio $1/3$. At $x=5$ every term equals 1, and the series diverges. Convergence must therefore be understood as a property depending on the argument.
+
+# Example: A Function Built from a Geometric Series
+
+For center zero and all coefficients equal to one, the finite geometric-sum identity gives
+
+$$
+S_N(x)=1+x+\cdots+x^N=\frac{1-x^{N+1}}{1-x}\quad(x\ne1).
+$$
+
+If $|x|<1$, the power $x^{N+1}$ tends to zero, yielding the identity
+
+$$
+\sum_{n=0}^{\infty}x^n=\frac1{1-x},\qquad |x|<1.
+$$
+
+At $x=1/2$, $S_3=15/8$ while the exact sum is 2. The remainder equals $1/8$. More generally, subtracting the finite sum gives the exact truncation error:
+
+$$
+S(x)-S_N(x)=\frac{x^{N+1}}{1-x}.
+$$
+
+<img src="/images/calculus/09_Power_and_Taylor_Series/geometric-polynomials.svg" alt="Geometric partial sums compared with 1/(1-x)" width={800} height={480} />
+
+Each partial sum is defined on the entire real line, but the limit function of this series is defined only on $(-1,1)$. The rational function $1/(1-x)$ itself has a larger domain, excluding only $x=1$. A function and a particular series representation of it can have different domains.
+
+# Pointwise Convergence and Uniform Error
+
+Convergence of the partial sums at each fixed $x$ is pointwise convergence. Whether a single degree can make the error small simultaneously at every point of an interval is a separate question. For any $0<r<1$ and $|x|\le r$,
+
+$$
+|S(x)-S_N(x)|\le\frac{r^{N+1}}{1-r}.
+$$
+
+The right-hand side is independent of $x$ and tends to zero. This property is called uniform convergence. On the entire open interval $(-1,1)$, however, the error becomes arbitrarily large as $x\to1^-$ for every fixed $N$. Pointwise convergence alone does not justify moving differentiation or integration inside a sum. Subsequent sections establish uniform bounds on closed subintervals strictly inside the convergence radius.

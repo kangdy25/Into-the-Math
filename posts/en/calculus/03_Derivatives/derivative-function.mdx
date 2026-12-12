@@ -1,0 +1,55 @@
+---
+title: 'The Derivative Function'
+date: 2026-12-11
+category: '03. Derivatives'
+order: 3
+---
+
+# From a slope at a point to a new function
+
+The derivative $f'(a)$ is the result of fixing the input $a$. Varying the input and repeating the calculation at every differentiable point produces a new function, the derivative function. Its domain consists of the points at which $f$ has a finite derivative. Hence the two domains need not coincide.
+
+$$
+f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}.
+$$
+
+Here $x$ is held fixed while only $h$ approaches zero. The result as a function of $x$ is the derivative. It describes the slope at an input rather than the height of the original graph.
+
+# Calculations from the definition
+
+## A polynomial
+
+Differentiate $f(x)=x^2-3x+1$.
+
+$$
+\begin{aligned}
+f'(x)&=\lim_{h\to0}\frac{2xh+h^2-3h}{h}\\
+&=\lim_{h\to0}(2x+h-3)=2x-3.
+\end{aligned}
+$$
+
+The derivative is defined on all real numbers, with $f'(0)=-3$ and $f'(3)=3$. At $x=3/2$ the slope is zero, so the tangent is horizontal. In this example completing the square, $f(x)=(x-3/2)^2-5/4$, confirms that this is a minimum. General tests for extrema will be proved in the next chapter.
+
+<img src="/images/calculus/03_Derivatives/derivative-function.svg" alt="The parabola x squared minus 3x plus 1 and its derivative line 2x-3" width={800} height={480} />
+
+## A radical function
+
+The domain of $f(x)=\sqrt{x}$ is $[0,\infty)$. Fixing $x>0$ and rationalizing gives
+
+$$
+\begin{aligned}
+f'(x)&=\lim_{h\to0}\frac{\sqrt{x+h}-\sqrt{x}}{h}\\
+&=\lim_{h\to0}\frac{1}{\sqrt{x+h}+\sqrt{x}}\\
+&=\frac1{2\sqrt{x}}.
+\end{aligned}
+$$
+
+At $x=0$, the right-hand difference quotient $1/\sqrt{h}$ diverges, so even a finite right derivative does not exist there. The derivative has domain $(0,\infty)$. A formula obtained by rationalization must not be applied mechanically at every point of the original function.
+
+# Reading derivative notation
+
+When $y=f(x)$, the notations $f'(x)$, $y'$, $\frac{dy}{dx}$, and $\frac{d}{dx}f(x)$ express the derivative. The Leibniz notation $\frac{dy}{dx}$ identifies the independent variable with respect to which the rate is taken. Under our current definition it is a single symbol for a limit, not an ordinary quotient of two real numbers. We may also use the differentiation operator $D$, writing $Df=f'$.
+
+# A derivative may be discontinuous
+
+The derivative of a differentiable function need not be continuous. For example, define $f(0)=0$ and $f(x)=x^2\sin(1/x)$ for $x\ne0$. Then $f'(0)=\lim_{h\to0}h\sin(1/h)=0$. Applying the product and chain rules developed later gives $f'(x)=2x\sin(1/x)-\cos(1/x)$ for $x\ne0$. The final term oscillates near zero, so $f'$ is not continuous there. Differentiability and continuity of the derivative are distinct conditions.

@@ -1,0 +1,90 @@
+---
+title: "Integration by Parts"
+date: 2026-12-12
+category: '06. Integration_Techniques'
+order: 2
+---
+
+# Reversing the product rule
+
+Substitution exploits compositions but does not directly handle products such as $xe^x$ of unrelated functions. Integration by parts rearranges the product rule to replace a problem by differentiating one factor and integrating the other.
+
+# Deriving the formula
+
+If $u,v$ are continuously differentiable on an interval $I$, the product rule gives
+
+$$
+(uv)'=u' v+uv'.
+$$
+
+Integrating and rearranging yields the following theorem.
+
+<Callout title="Integration by parts" type="default">
+
+Writing $du=u'(x)\,dx$ and $dv=v'(x)\,dx$, we have
+
+$$
+\int u\,dv=uv-\int v\,du.
+$$
+
+If both functions are continuously differentiable on $[a,b]$, the fundamental theorem also gives the definite form.
+
+$$
+\int_a^b u(x)v'(x)\,dx=[uv]_a^b-\int_a^b v(x)u'(x)\,dx.
+$$
+
+</Callout>
+
+For indefinite integrals, equality is understood up to an additive constant. It suffices to choose one antiderivative $v$ of the expression in $dv$. Adding a constant to $v$ cancels between the two terms.
+
+## Choosing the factors
+
+A useful starting point is to choose as $u$ a function that becomes simpler upon differentiation, and as $dv$ a part with an accessible antiderivative. Logarithms, inverse trigonometric functions, and polynomials are common candidates for $u$, but this is a heuristic rather than a theorem. The remaining integral must actually become easier.
+
+# Example: a polynomial times an exponential
+
+For $\int x^2 e^x\,dx$, choose $u=x^2$ and $dv=e^x\,dx$, giving $du=2x\,dx$ and $v=e^x$. The first application still leaves a polynomial times an exponential, so apply the rule once more.
+
+$$
+\begin{aligned}\int x^2e^x\,dx&=x^2e^x-2\int xe^x\,dx\\&=x^2e^x-2(xe^x-e^x)+C\\&=e^x(x^2-2x+2)+C.\end{aligned}
+$$
+
+The degree of the polynomial decreases at each application. Differentiating the answer gives $e^x[(x^2-2x+2)+(2x-2)]=x^2e^x$. More generally, for a nonnegative integer $n$, $I_n=\int x^n e^x\,dx$ satisfies $I_n=x^ne^x-nI_{n-1}$ up to constants, terminating at $I_0=e^x+C$.
+
+## Example: a logarithm without an apparent product
+
+For $x>0$, regard $\ln x$ as $\ln x\cdot1$. Choose $u=\ln x$ and $dv=dx$, giving $du=dx/x$ and $v=x$.
+
+$$
+\int\ln x\,dx=x\ln x-\int1\,dx=x\ln x-x+C.
+$$
+
+For a definite integral, $\int_1^e\ln x\,dx=[x\ln x-x]_1^e=1$. This positive result is consistent with the nonnegativity of the logarithm on $1\le x\le e$.
+
+# When the original integral reappears
+
+A repeated application may return the original integral without representing a failure. Treat $I=\int e^x\cos x\,dx$ and $J=\int e^x\sin x\,dx$ as relations up to constants. Choosing the trigonometric factor to differentiate in each gives
+
+$$
+\begin{aligned}I&=e^x\cos x+J,\\J&=e^x\sin x-I.\end{aligned}
+$$
+
+Substitute the second relation into the first and solve for $I$.
+
+$$
+\int e^x\cos x\,dx=\frac{e^x}{2}(\cos x+\sin x)+C.
+$$
+
+Differentiating the right-hand side cancels the sine terms arising from the exponential and trigonometric derivatives. Distinguish a return that yields a mere identity from a cyclic relation with coefficients that permit an algebraic solution.
+
+# A geometric interpretation of the definite formula
+
+Take $u=x$ and $v=x^2$ on $[0,1]$. Then $[uv]_0^1=1$ and $\int_0^1 v\,du=\int_0^1 x^2\,dx=1/3$. The remaining $\int_0^1 u\,dv=2/3$ is the region above $v=u^2$ inside the unit square. A horizontal strip has length $u=\sqrt v$, so
+
+$$
+\int_0^1\sqrt v\,dv=\frac23,\qquad \frac13+\frac23=1.
+$$
+
+<img src="/images/calculus/06_Integration_Techniques/parts-area.svg" alt="The curve v=u² divides the unit square into areas 1/3 and 2/3" width={800} height={480} />
+
+This picture gives intuition for the special case in which both variables increase. General integration by parts does not require monotonicity or positivity and is interpreted through signed integrals. For an infinite endpoint, first apply the formula on a finite interval and check the necessary limits. Subtracting two infinite quantities formally is not valid.

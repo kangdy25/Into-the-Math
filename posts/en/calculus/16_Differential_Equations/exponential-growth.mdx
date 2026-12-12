@@ -1,0 +1,78 @@
+---
+title: "Exponential Growth and Decay"
+date: 2026-12-12
+category: '16. Differential_Equations'
+order: 6
+---
+
+# Assuming that the rate is proportional to the current amount
+
+For a positive population, mass, or concentration $N(t)$, the relative rate of change may be approximately constant even when the absolute increment is not. Let $k$ denote the proportional rate per unit time. The idealized model is
+
+
+$$
+N^{\prime}=kN,\qquad N(t_0)=N_0.
+$$
+
+
+The units of $k$ are inverse time. Positive $k$ gives growth, negative $k$ gives decay, and zero $k$ gives a constant amount. Separation must account for the zero solution separately. A positive initial value preserves its sign, so we may integrate the derivative of $\ln N$.
+
+
+$$
+\ln\frac{N(t)}{N_0}=k(t-t_0),\qquad N(t)=N_0e^{k(t-t_0)}.
+$$
+
+
+The integrating factor argument $(e^{-kt}N)'=0$ also derives the same formula for negative or zero initial data. Negative populations or masses have no physical interpretation, although negative solutions can be meaningful for signed signals or deviations.
+
+# Doubling time and half-life
+
+For growth, the time $T_d$ needed to double the initial amount is determined by $e^{kT_d}=2$. For decay, the time $T_{1/2}$ needed to halve the initial amount satisfies $e^{kT_{1/2}}=1/2$.
+
+
+$$
+T_d=\frac{\ln2}{k}\ (k>0),\qquad T_{1/2}=\frac{\ln2}{|k|}\ (k<0).
+$$
+
+
+<img src="/images/calculus/16_Differential_Equations/growth-and-decay.svg" alt="Growth and decay from the same initial amount with doubling and halving times" width={800} height={480} />
+
+Doubling time and half-life are independent of the initial amount. For example, if 80 mg of a substance has a half-life of 8 hours, after 24 hours its amount is $80(1/2)^3=10$ mg. The decay constant is $k=-(\ln2)/8$, and the amount after 4 hours is $80/\sqrt2$ mg. A half-life describes a fixed proportional decrease per 8 hours, not a fixed decrease in mass.
+
+# Estimating the proportionality constant from data
+
+Given two observations $N(t_1)=N_1>0$ and $N(t_2)=N_2>0$ with $t_1\ne t_2$, the exponential model determines its constant by
+
+
+$$
+k=\frac{\ln(N_2/N_1)}{t_2-t_1}.
+$$
+
+
+Suppose a cell culture grows from 200 cells to 300 in 3 hours. Assuming a constant relative growth rate, $k=\ln(3/2)/3$ and the 6-hour prediction is $200(3/2)^2=450$ cells. A simple linear-growth prediction would instead be 400. Although cell counts are integers, the model approximates many individuals by a continuous quantity. Two observations cannot prove that the actual growth law is exponential. Checking whether logarithms of observations at several times lie near a straight line helps assess the model.
+
+# Application: difference from ambient temperature
+
+For constant ambient temperature $T_a$, Newton's law of cooling assumes that the rate of temperature change is proportional to the difference from the surroundings. With positive heat-exchange constant $\lambda$,
+
+
+$$
+T^{\prime}=-\lambda(T-T_a),\qquad T(t)=T_a+(T_0-T_a)e^{-\lambda t}.
+$$
+
+
+This is a decay model for the temperature difference $U=T-T_a$, not the temperature itself. If an object initially at 80 degrees in a room at 20 degrees reaches 50 degrees after 10 minutes, its difference drops from 60 to 30 degrees, giving $\lambda=\ln2/10$. After 20 minutes the temperature is 35 degrees. If the initial temperature is below ambient, the same equation instead describes warming.
+
+<img src="/images/calculus/16_Differential_Equations/newton-cooling.svg" alt="Cooling and warming curves approaching an ambient temperature of 20 degrees" width={800} height={480} />
+
+# Time-dependent rates and model limitations
+
+If the proportionality constant is replaced by a continuous time-dependent function $k(t)$, the integrating factor generalizes the model to
+
+
+$$
+N^{\prime}=k(t)N,\qquad N(t)=N_0\exp\left(\int_{t_0}^t k(s)\,ds\right).
+$$
+
+
+The accumulated relative rate therefore determines the logarithmic ratio. When increasing population exhausts food, space, or other resources, however, the relative rate may also depend on population. Exponential growth with constant $k$ can then become inaccurate in the long run. The next section introduces carrying capacity through the logistic model.

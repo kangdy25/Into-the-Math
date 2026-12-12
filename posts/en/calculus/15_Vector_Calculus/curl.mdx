@@ -1,0 +1,78 @@
+---
+title: "Curl"
+date: 2026-12-12
+category: '15. Vector_Calculus'
+order: 7
+---
+
+# Direction and magnitude of local circulation
+
+Divergence measures net outflow from a small region. Curl measures circulation around a small closed path. A tiny paddle wheel in a fluid provides an analogy, although actual rotational motion also depends on deformation and particle motion. Mathematically, curl is a vector characterized by limiting circulation per unit area.
+
+For a $C^1$ vector field $\mathbf F=(P,Q,R)$ on an open spatial region, use right-handed Cartesian coordinates and define
+
+
+$$
+\nabla\times\mathbf F=(R_y-Q_z,\ P_z-R_x,\ Q_x-P_y).
+$$
+
+
+The notation $\nabla\times\mathbf F$ resembles a cross product, but $\nabla$ is a differential operator. Differentiate components in the correct order. Extending a planar field $(P,Q)$ to $(P,Q,0)$ independent of $z$ gives curl $(0,0,Q_x-P_y)$. The scalar commonly called planar curl is this vector's $z$ component.
+
+# Deriving circulation density
+
+Place a small square $D_h$ centered at $\mathbf p$ parallel to the $xy$ plane. Its boundary is counterclockwise when viewed from the positive $z$ side. Green's theorem and continuity give
+
+
+$$
+\lim_{h\to0^+}\frac{1}{A(D_h)}\oint_{\partial D_h}\mathbf F\cdot d\mathbf r=Q_x(\mathbf p)-P_y(\mathbf p).
+$$
+
+
+Using the $yz$ and $zx$ planes with boundary orientations induced by the positive $x$ and $y$ normals gives the other two components in the same way. For an arbitrary unit normal $\mathbf n$, choose orthogonal unit vectors $\mathbf u,\mathbf v$ with $\mathbf u\times\mathbf v=\mathbf n$. Express tangential components as $A=\mathbf F\cdot\mathbf u$ and $B=\mathbf F\cdot\mathbf v$. The chain rule gives
+
+
+$$
+\partial_u B-\partial_v A=\mathbf v\cdot D\mathbf F\,\mathbf u-\mathbf u\cdot D\mathbf F\,\mathbf v=(\nabla\times\mathbf F)\cdot\mathbf n.
+$$
+
+
+The final identity follows by component expansion. Thus circulation per unit area of a shrinking planar region converges to the normal component of curl. By Cauchy–Schwarz, the largest positive circulation density occurs when the normal points along the curl, and equals the magnitude of curl.
+
+<img src="/images/calculus/15_Vector_Calculus/curl-circulation.svg" alt="Positive circulation and upward normal in a rotational field" width={800} height={480} />
+
+# Rigid rotation versus shear
+
+The steady velocity field for rigid rotation about the $z$ axis with angular speed $\omega$ is $\mathbf v=(-\omega y,\omega x,0)$. Its divergence is zero and curl is $(0,0,2\omega)$. For rigid rotation, curl is twice the angular velocity vector. General flows are not purely rigid rotations, however. The shear field $(ky,0,0)$ has curl $(0,0,-k)$ but particles follow horizontal lines. Nonzero curl does not imply that particle paths are circles.
+
+# Differential identities
+
+For a $C^2$ scalar field $\phi$ and a $C^2$ vector field $\mathbf F$, equality of mixed partials yields the identities
+
+
+$$
+\nabla\times\nabla\phi=\mathbf 0,\qquad\nabla\cdot(\nabla\times\mathbf F)=0.
+$$
+
+
+The first component of the first identity is $\phi_{zy}-\phi_{yz}=0$. For the second identity, terms cancel in pairs in the expansion
+
+
+$$
+\partial_x(R_y-Q_z)+\partial_y(P_z-R_x)+\partial_z(Q_x-P_y)=0.
+$$
+
+
+A field with zero curl is called irrotational. Every conservative $C^1$ field is irrotational; on an open star-shaped or simply connected domain, an irrotational $C^1$ field is conservative. But domain topology matters, as in the punctured-plane counterexample. In space the same field extended independently of $z$ on the complement of the $z$ axis gives a counterexample.
+
+# Example: a nonuniform rotational field
+
+Compute curl and divergence of $\mathbf F=(yz,2xz,3xy)$.
+
+
+$$
+\begin{aligned}\nabla\times\mathbf F&=(3x-2x,\ y-3y,\ 2z-z)=(x,-2y,z),\\\nabla\cdot\mathbf F&=0.\end{aligned}
+$$
+
+
+At $(1,1,0)$, a small plane with normal $(1,0,0)$ has limiting circulation density 1, whereas normal $(0,1,0)$ gives $-2$. The largest density is $\sqrt5$. The divergence of the curl is $1-2+1=0$, consistent with the identity. After defining oriented surfaces in the next section, we can integrate curl over an entire surface.

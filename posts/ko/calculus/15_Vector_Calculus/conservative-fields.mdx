@@ -1,0 +1,76 @@
+---
+title: "보존 벡터장과 퍼텐셜 함수"
+date: 2026-12-12
+category: '15. Vector_Calculus'
+order: 3
+---
+
+# 장에서 스칼라 함수를 복원하는 문제
+
+어떤 힘장은 경로에 따라 일이 달라지지만, 어떤 힘장은 시작점과 끝점만으로 일이 결정됩니다. 후자의 구조는 스칼라 함수의 그래디언트에서 비롯됩니다. 열린 연결 영역 $U\subseteq\mathbb R^n$의 벡터장 $\mathbf F$가 미분 가능한 스칼라 함수 $\phi$에 대해 다음 관계를 만족하면 보존장(conservative field)이라 하고 $\phi$를 퍼텐셜 함수(potential function)라 합니다.
+
+
+$$
+\mathbf F=\nabla\phi.
+$$
+
+
+물리학에서 퍼텐셜 에너지 $V$는 관례상 힘이 $\mathbf F=-\nabla V$인 부호를 사용합니다. 수학의 퍼텐셜 함수와 부호가 반대일 수 있으므로 정의를 확인해야 합니다. 연결 영역에서 두 퍼텐셜의 그래디언트가 같으면 그 차이는 상수입니다. 실제로 열린 연결 영역의 두 점은 조각별 직선 경로로 연결할 수 있으며, 경로를 따라 차이를 미분하면 항상 0입니다. 연결되지 않은 영역에서는 연결 성분마다 상수가 다를 수 있습니다.
+
+# 성분의 교차 미분 조건
+
+평면의 $C^1$ 장 $\mathbf F=(P,Q)$가 보존장이라면 $\phi_x=P$, $\phi_y=Q$입니다. 따라서 $\phi$는 $C^2$이고 혼합편도함수의 교환에 의해 다음 필요조건이 성립합니다.
+
+
+$$
+P_y=Q_x.
+$$
+
+
+공간에서는 같은 이유로 $P_y=Q_x$, $P_z=R_x$, $Q_z=R_y$가 필요합니다. 평면의 $\mathbf F=(-y,x)$는 $P_y=-1$, $Q_x=1$이므로 어느 열린 영역에서도 보존장이 될 수 없습니다.
+
+# 충분조건: 별모양 영역에서의 구성적 증명
+
+별모양 영역(star-shaped domain)은 한 점 $\mathbf a$가 존재하여 영역의 모든 점과 $\mathbf a$를 잇는 선분이 영역에 포함되는 열린 집합입니다. 볼록 영역은 특별한 경우입니다. $C^1$ 장의 모든 교차 미분이 일치한다면 별모양 영역에서 퍼텐셜을 직접 구성할 수 있습니다.
+
+
+$$
+\phi(\mathbf x)=\int_0^1\mathbf F(\mathbf a+t(\mathbf x-\mathbf a))\cdot(\mathbf x-\mathbf a)\,dt.
+$$
+
+
+$\mathbf h=\mathbf x-\mathbf a$라 둡니다. 연속인 편도함수 때문에 고정된 선분과 그 근방에서 적분 기호 아래 미분이 정당화됩니다(차분몫의 균등수렴과 적분 교환). $\partial_j F_i=\partial_i F_j$를 이용하면
+
+
+$$
+\begin{aligned}\partial_j\phi&=\int_0^1\left[F_j(\mathbf a+t\mathbf h)+t\sum_i h_i\partial_jF_i(\mathbf a+t\mathbf h)\right]dt\\&=\int_0^1\frac{d}{dt}[tF_j(\mathbf a+t\mathbf h)]dt\\&=F_j(\mathbf x).\end{aligned}
+$$
+
+
+따라서 $\nabla\phi=\mathbf F$입니다. 더 일반적으로 열린 단순연결 영역에서도 교차 미분 조건은 충분합니다. 단순연결성(simply connected)은 경로연결이며 모든 닫힌 경로를 영역 안에서 한 점으로 연속적으로 수축시킬 수 있다는 조건입니다. 일반 증명에는 경로의 호모토피와 국소 퍼텐셜의 접합 또는 스토크스 정리의 일반화가 필요하므로 여기서는 별모양 영역의 증명을 사용합니다.
+
+# 반례: 원점이 빠진 평면
+
+다음 장은 $U=\mathbb R^2\setminus\{(0,0)\}$에서 $C^1$입니다.
+
+
+$$
+\mathbf F(x,y)=\left(\frac{-y}{x^2+y^2},\frac{x}{x^2+y^2}\right),\qquad P_y=Q_x=\frac{y^2-x^2}{(x^2+y^2)^2}.
+$$
+
+
+<img src="/images/calculus/15_Vector_Calculus/punctured-field.svg" alt="원점이 제외된 회전장과 반시계 단위원 경로" width={800} height={480} />
+
+단위원 $\mathbf r(t)=(\cos t,\sin t)$에서 $\mathbf F(\mathbf r(t))=\mathbf r\,\!\prime(t)$이므로 닫힌 경로의 적분은 $2\pi$입니다. 만약 전역 퍼텐셜이 존재하면 연쇄법칙과 일변수 기본정리에 의해 닫힌 경로의 적분이 0이어야 합니다. 따라서 전역 퍼텐셜이 없습니다. 원점을 제외한 작은 영역에서는 각도 함수가 국소 퍼텐셜이 되지만 한 바퀴 돌 때 각도가 $2\pi$ 증가하기 때문에 전역 단일값 함수가 되지 않습니다.
+
+# 예제: 성분 적분으로 퍼텐셜 찾기
+
+$\mathbf F=(2xy+e^x,x^2+3y^2)$에서 $P_y=2x=Q_x$이며 정의역은 전체 평면입니다. 첫 성분을 $x$에 대해 적분하면
+
+
+$$
+\begin{aligned}\phi(x,y)&=x^2y+e^x+g(y),\\\phi_y&=x^2+g\,\!\prime(y)=x^2+3y^2,\\\phi(x,y)&=x^2y+e^x+y^3+C.\end{aligned}
+$$
+
+
+$x$에 대한 적분의 상수는 $y$의 함수가 될 수 있다는 점이 핵심입니다. 최종적으로 두 성분을 모두 미분하여 원래 장을 복원하는지 확인합니다. 공간에서도 같은 방법으로 미정 함수가 두 변수에 의존하도록 놓고 나머지 성분으로 결정합니다. 보존장이 확인되면 다음 단원의 기본정리를 통해 모든 경로에서 일을 간단하게 계산할 수 있습니다.

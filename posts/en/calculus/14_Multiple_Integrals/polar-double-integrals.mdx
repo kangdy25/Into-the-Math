@@ -1,0 +1,67 @@
+---
+title: "Double Integrals in Polar Coordinates"
+date: 2026-12-12
+category: '14. Multiple_Integrals'
+order: 4
+---
+
+
+# Partitioning into sectors rather than rectangles
+
+Use the polar coordinates $x=r\cos\theta$, $y=r\sin\theta$ of Chapter 10, with $r\ge0$ and angles in radians. Changing coordinates does not allow us simply to replace $dx\,dy$ by $dr\,d\theta$: the same angular width spans a longer arc farther from the origin. An annular sector between radii $r$ and $r+\Delta r$ and angles $\theta$ and $\theta+\Delta\theta$ has exact area
+
+
+
+$$
+\Delta A=\frac{(r+\Delta r)^2-r^2}{2}\Delta\theta=\left(r+\frac{\Delta r}{2}\right)\Delta r\Delta\theta.
+$$
+
+<img src="/images/calculus/14_Multiple_Integrals/polar-cell.svg" alt="Radial and angular widths of an annular sector" width={800} height={480} />
+
+With midpoint radius $r_* = r+\Delta r/2$, this is $\Delta A=r_*\Delta r\Delta\theta$. The physical diameter of each polar cell in a bounded polar rectangle is at most $\Delta r+R\Delta\theta$, where $R$ is the maximum radius. Uniform continuity ensures that replacing the actual cell average by its sample value causes a total error tending to zero. Thus sums over polar cells converge to the same integral as the Cartesian definition. For angular ranges without overlap in the interior, the formula is
+
+
+
+$$
+\iint_D f(x,y)\,dA=\int_\alpha^\beta\int_{a(\theta)}^{b(\theta)}f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta.
+$$
+
+To extend to continuous bounds with $0\le a(\theta)\le b(\theta)$, use that the area of boundary-crossing cells tends to zero. With $\beta-\alpha\le2\pi$, duplication at the origin and endpoint rays has zero area and does not affect the integral. Integrating angles over $4\pi$ would cover the disk twice. Unlike polar curve descriptions allowing negative radii, area integration must avoid multiple coverage.
+
+# Example: volume beneath a paraboloid
+
+Find the volume beneath $z=1-x^2-y^2$ over the unit disk $D$. Cartesian coordinates require square-root boundaries, whereas the radial interval in polar coordinates is constant.
+
+
+
+$$
+\begin{aligned}V&=\int_0^{2\pi}\int_0^1(1-r^2)r\,dr\,d\theta\\&=2\pi\left[\frac{r^2}2-\frac{r^4}4\right]_0^1=\frac\pi2.\end{aligned}
+$$
+
+The base area is $\pi$, so the mean height is $1/2$. Omitting the radial factor incorrectly gives $4\pi/3$. The radial factor is not a density correction; it represents the actual area of each coordinate cell.
+
+# Example: a circle passing through the origin
+
+The domain $(x-1)^2+y^2\le1$ becomes $r^2\le2r\cos\theta$. Dividing for $r>0$ gives $r\le2\cos\theta$; since radii cannot be negative, choose $-\pi/2\le\theta\le\pi/2$. The origin belongs to the boundary.
+
+<img src="/images/calculus/14_Multiple_Integrals/offset-disk.svg" alt="Angular and radial bounds of a disk passing through the origin" width={800} height={480} />
+
+
+
+$$
+\begin{aligned}A&=\int_{-\pi/2}^{\pi/2}\int_0^{2\cos\theta}r\,dr\,d\theta=\pi,\\\iint_D x\,dA&=\int_{-\pi/2}^{\pi/2}\frac83\cos^4\theta\,d\theta=\pi.\end{aligned}
+$$
+
+The second expression follows by substituting $x=r\cos\theta$ and integrating $r^2\cos\theta$. Use $\cos^4\theta=(3+4\cos2\theta+\cos4\theta)/8$. Thus the uniform disk has mean $x$-coordinate 1, agreeing with its center.
+
+# Singularities and convergence
+
+For an improper integral of $f=r^{-p}$ over the unit disk, remove a disk of radius $\epsilon$ about the singular origin and take a limit. Here $p$ is real.
+
+
+
+$$
+\int_0^{2\pi}\int_\epsilon^1 r^{1-p}\,dr\,d\theta=\begin{cases}2\pi\dfrac{1-\epsilon^{2-p}}{2-p},&p\ne2,\\2\pi\ln(1/\epsilon),&p=2.\end{cases}
+$$
+
+The integral is finite exactly when $p<2$, and then equals $2\pi/(2-p)$. Compare with the one-dimensional integral of $x^{-p}$ near zero in Chapter 06, which converges for $p<1$. Dimension changes convergence because of the radial factor in the area element.

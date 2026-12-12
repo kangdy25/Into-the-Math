@@ -1,0 +1,71 @@
+---
+title: "Local Maxima and Minima"
+date: 2026-12-12
+category: '04. Applications_of_Derivatives'
+order: 2
+---
+
+# Greatest nearby values and greatest overall values
+
+A point can be at least as high as every nearby point, like the summit of a hill, while another summit farther away is higher. This motivates the distinction between a local extremum and an absolute extremum.
+
+<Callout title="Local extrema" type="default">
+
+Let $f:D\to\mathbb R$ and $c\in D$. If some $\delta>0$ exists such that every $x\in D$ with $|x-c|<\delta$ satisfies
+
+$$
+f(x)\le f(c),
+$$
+
+then $f(c)$ is a local maximum. If instead $f(x)\ge f(c)$, it is a local minimum. The extremum is strict if the inequality is strict for all such $x\ne c$.
+
+</Callout>
+
+An absolute extremum satisfies the corresponding inequality throughout $D$, not merely in a neighborhood. The extremum is an output value; $c$ is a point where it is attained. We use neighborhoods relative to the domain, allowing endpoints to be local extrema. Derivative tests will distinguish interior points from endpoints.
+
+# Fermat's theorem
+
+A smooth function attaining an extremum at an interior point must have a horizontal tangent there. Fermat's theorem makes this precise.
+
+<Callout title="A necessary condition for an interior extremum" type="default">
+
+If $c$ is an interior point of the domain, $f$ is differentiable at $c$, and $f$ has a local extremum at $c$, then
+
+$$
+f'(c)=0.
+$$
+
+</Callout>
+
+For a local maximum, sufficiently small $h>0$ gives $f(c+h)-f(c)\le0$, so the difference quotient is nonpositive. For sufficiently small $h<0$, the same numerator is nonpositive but the denominator is negative, so the quotient is nonnegative. If both one-sided limits equal the finite derivative $f'(c)$, that value must be zero. For a local minimum the inequalities reverse, giving the same conclusion.
+
+# Critical numbers and counterexamples
+
+We call an interior domain point $c$ a critical number if $f'(c)=0$ or if $f'(c)$ does not exist. Some textbooks include endpoints in the definition; in this chapter they are treated as separate candidates.
+
+<img src="/images/calculus/04_Applications_of_Derivatives/local-extrema.svg" alt="A smooth minimum of x squared, a sharp minimum of absolute value, and a horizontal tangent of x cubed with no extremum" width={800} height={480} />
+
+- For $f(x)=x^2$, zero is a strict absolute minimum point with derivative zero.
+- For $f(x)=|x|$, zero is a strict absolute minimum point, but the left and right derivatives are $-1$ and $1$, so the derivative does not exist.
+- For $f(x)=x^3$, $f'(0)=0$, but nearby values on the left are negative and those on the right positive. Zero is not an extremum.
+
+Fermat's theorem is thus necessary, not sufficient. Moreover, $f(x)=x$ restricted to $[0,1]$ attains absolute extrema at both endpoints although its interior derivative is always one. The interior-point hypothesis cannot be discarded.
+
+# Example: absolute extrema on a closed interval
+
+Consider $f(x)=x^3-3x$ on $[-2,3]$. The polynomial is continuous, so the extreme value theorem guarantees absolute extrema. Only interior critical numbers and endpoints can be candidates.
+
+$$
+f'(x)=3x^2-3=0\quad\Longleftrightarrow\quad x=\pm1.
+$$
+
+| Input | Function value |
+|---|---:|
+| $-2$ | $-2$ |
+| $-1$ | $2$ |
+| $1$ | $-2$ |
+| $3$ | $18$ |
+
+The absolute maximum is $18$, attained at $x=3$. The absolute minimum is $-2$, attained at both $x=-2$ and $x=1$. This method works because existence is guaranteed and the necessary condition restricts all interior extrema. For open intervals or discontinuous functions, existence cannot be guaranteed in the same way.
+
+For example, $f(x)=x$ on $(0,1)$ has supremum one and infimum zero, neither attained as a function value. Establishing existence and computing an extremum are distinct tasks.

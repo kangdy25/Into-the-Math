@@ -1,0 +1,67 @@
+---
+title: 'The Intuitive Meaning of a Limit'
+date: 2026-12-11
+category: '02. Limits_and_Continuity'
+order: 1
+---
+
+# Investigating the neighborhood of a point
+
+The single value $f(a)$ is not enough to describe how a function $f(x)$ behaves near $x=a$. For instance,
+
+$$
+f(x)=\frac{x^2-4}{x-2},\qquad x\ne2
+$$
+
+is undefined at 2 but can be evaluated nearby. Factoring the numerator under the condition $x\ne2$ gives $f(x)=x+2$. As the input approaches 2, the output approaches 4. We write
+
+$$
+\lim_{x\to2}f(x)=4
+$$
+
+The symbol $\lim$ denotes a limit, and the arrow describes the input's approach. The input need not actually reach 2. Limits consider inputs within the domain that approach the specified point.
+
+## Numerical approach
+
+Evaluating the function at inputs slightly less and slightly greater than 2 gives the following table.
+
+| $x$ | $f(x)$ |
+|---:|---:|
+| 1.9 | 3.9 |
+| 1.99 | 3.99 |
+| 1.999 | 3.999 |
+| 2.001 | 4.001 |
+| 2.01 | 4.01 |
+| 2.1 | 4.1 |
+
+The table suggests 4 as a candidate limit. But finitely many samples cannot prove a limit: the function might behave differently at unsampled inputs. Here, the identity $|f(x)-4|=|x-2|$ holds for every $x\ne2$, so the output error can be made as small as the input error. This relation is stronger evidence than the table.
+
+# Independence of the limit and the function value
+
+Define a function $g$ by
+
+$$
+g(x)=\begin{cases}x+2&x\ne2,\\7&x=2.\end{cases}
+$$
+
+Although $g(2)=7$, we have $\lim_{x\to2}g(x)=4$ because $g(x)=f(x)$ whenever $x\ne2$. No choice of the function value at 2 changes the limit as long as the neighboring behavior is unchanged. Conversely, if nearby values fail to approach a single number, assigning a value at the point cannot create a limit.
+
+<img src="/images/calculus/02_Limits_and_Continuity/limit-versus-value.svg" alt="The line x+2 with an open point at (2,4) and a filled point at (2,7)" width={800} height={480} />
+
+The open circle marks the point approached by neighboring values, while the filled circle represents the actual function value. The limit 4 exists even though the corresponding point is absent from the graph.
+
+## An example without a finite limit
+
+Consider $h(x)=\sin(1/x)$ for $x\ne0$. For positive integers $n$, set
+
+$$
+x_n=\frac1{\pi/2+2n\pi},\qquad y_n=\frac1{3\pi/2+2n\pi}.
+$$
+
+Both input sequences approach zero, but $h(x_n)=1$ and $h(y_n)=-1$. Since the function values along two sequences approaching the same point remain at different numbers, a single limit cannot exist. This example shows that bounded function values alone do not guarantee existence of a limit. The precise justification of this sequence-based argument follows from the epsilon-delta definition.
+
+# Approach and error
+
+Intuitively, a finite limit $L$ exists when restricting inputs sufficiently close to $a$ makes outputs as close to $L$ as desired. The inputs need not move monotonically, and the outputs need not approach from a single direction. For example, $f(x)=|x|$ is positive on both sides of zero but has limit zero there. The function $f(x)=x$ approaches zero with different signs on the two sides and also has limit zero.
+
+A limit is not simply a rule for substituting a number into a formula. Substitution requires justification through continuity or the limit laws. The next section distinguishes directions of approach, and subsequent sections quantify errors to turn this intuition into a precise definition.

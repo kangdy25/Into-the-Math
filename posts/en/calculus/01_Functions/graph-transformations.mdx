@@ -1,0 +1,66 @@
+---
+title: 'Graphs and Transformations of Functions'
+date: 2026-12-11
+category: '01. Functions'
+order: 5
+---
+
+# Understanding a graph as a set of coordinates
+
+The graph of a real-valued function $f:D\to\mathbb R$ consists of all points $(x,f(x))$ for $x\in D$. An $x$-intercept corresponds to an input satisfying $f(x)=0$. A $y$-intercept exists only when $0\in D$, in which case it is $(0,f(0))$. Different horizontal and vertical scales can distort the visual appearance of slopes and shapes, so axis markings must be considered.
+
+We need not compute every graph from scratch. Knowing how points on a familiar graph transform allows us to construct many other graphs. In particular, transformations of inputs must be distinguished from transformations of outputs.
+
+# Translations, reflections, stretches, and compressions
+
+A general transformation can be written as follows, where $a,b,h,k$ are real constants and $a,b\ne0$:
+
+$$
+g(x)=a f(b(x-h))+k.
+$$
+
+Let $(u,v)$ be a point on the original graph, so $v=f(u)$. Solving $b(x-h)=u$ and substituting into the output expression gives the new point
+
+$$
+(x,y)=\left(h+\frac{u}{b},\ av+k\right).
+$$
+
+This formula explains all the basic transformations. Positive $h$ translates the graph to the right, and positive $k$ translates it upward. The vertical scale factor is $|a|$, with reflection across a horizontal axis included if $a<0$. The horizontal scale factor is $1/|b|$, with reflection across a vertical axis included if $b<0$. Multiplying the input by 2 in $f(2x)$ compresses the graph horizontally by a factor of two rather than stretching it.
+
+The domain and range follow directly from the point transformation. If the original domain is $D$ and range is $R$, then
+
+$$
+\begin{aligned}
+D_g&=\{h+u/b:u\in D\},\\
+R_g&=\{av+k:v\in R\}.
+\end{aligned}
+$$
+
+This point-to-point transformation is not applicable when $a$ or $b$ is zero. For instance, if $b=0$, the expression defines a constant function on all reals only when $0\in D$.
+
+## Example: combined transformations
+
+Starting with $f(x)=x^2$, form $g(x)=-2f(x-1)+3=-2(x-1)^2+3$. The original vertex $(0,0)$ moves to $(1,3)$, and $(1,1)$ moves to $(2,1)$. Reflection across the horizontal axis and a vertical stretch by a factor of two produce a downward-opening parabola.
+
+$$
+\begin{aligned}
+g(x)=0&\iff (x-1)^2=3/2\\
+&\iff x=1\pm\sqrt{3/2}.
+\end{aligned}
+$$
+
+These are the two $x$-intercepts. Since $g(0)=1$, the $y$-intercept is $(0,1)$. The domain is $\mathbb R$, and the range is $(-\infty,3]$.
+
+<img src="/images/calculus/01_Functions/graph-transformations.svg" alt="Comparison of the basic parabola with a translated, reflected, and stretched parabola" width={800} height={480} />
+
+# Symmetry and periodicity
+
+A domain $D$ is symmetric about zero if $x\in D$ implies $-x\in D$. On such a domain, a function is even if $f(-x)=f(x)$ for all $x\in D$, and odd if $f(-x)=-f(x)$ for all $x\in D$. The graph of an even function is symmetric about the vertical axis; that of an odd function is symmetric about the origin. This follows by transforming $(x,f(x))$ to $(-x,f(x))$ or $(-x,-f(x))$, respectively. The zero function satisfies both conditions, but many functions satisfy neither.
+
+A periodic function has a number $T>0$ such that its domain is invariant under translation by $T$ and $f(x+T)=f(x)$ for all inputs. If a least positive period exists, it is called the fundamental period. A constant function has every positive number as a period and hence no least positive period. For example, the fundamental period of $\sin x$ is $2\pi$, whereas that of $\sin(3x)$ is $2\pi/3$. One full repetition occurs because $3(x+2\pi/3)=3x+2\pi$.
+
+# Transformations involving absolute value
+
+The graph of $|f(x)|$ reflects only the negative-output portion of the original graph above the horizontal axis. The expression $f(|x|)$ uses the portion for $x\ge0$ and reflects it to the left to form an even function; it does not simply retain the original negative-input portion. For example, if $f(x)=x-2$, then $|f(x)|=|x-2|$ is V-shaped with vertex $(2,0)$, while $f(|x|)=|x|-2$ is V-shaped with vertex $(0,-2)$.
+
+Graph transformations help predict limits and continuity and later help specify regions of integration. A picture alone, however, cannot prove differentiability or existence of limits. Corners and omitted points in particular must be examined using definitions.

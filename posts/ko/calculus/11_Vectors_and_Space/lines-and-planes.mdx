@@ -1,0 +1,84 @@
+---
+title: "공간에서의 직선과 평면"
+date: 2026-12-12
+category: '11. Vectors_and_Space'
+order: 5
+---
+
+# 공간 직선의 여러 표현
+
+평면의 직선은 흔히 기울기 하나로 표현하지만 공간에서는 방향벡터가 필요합니다. 점 $P$의 위치벡터를 $\mathbf p$, 영벡터가 아닌 방향벡터를 $\mathbf v=\langle a,b,c\rangle$라 하면 직선 위의 점은 $P$에서 $\mathbf v$의 실수배만큼 이동한 점입니다.
+
+$$
+\begin{aligned}
+\mathbf r(t)&=\mathbf p+t\mathbf v,\quad t\in\mathbb R,\\
+x&=p_1+at,\quad y=p_2+bt,\quad z=p_3+ct.
+\end{aligned}
+$$
+
+$a,b,c$가 모두 0이 아니면 $t$를 소거하여 대칭형 방정식을 얻습니다. 성분 중 0이 있으면 해당 좌표는 상수라는 식으로 따로 쓰며 0으로 나누지 않습니다. 서로 다른 두 점으로부터 방향을 구할 때는 두 위치벡터의 차를 이용합니다.
+
+$$
+\frac{x-p_1}{a}=\frac{y-p_2}{b}=\frac{z-p_3}{c}\qquad (abc\ne0).
+$$
+
+두 직선의 방향벡터가 평행하면 동일 직선이거나 평행한 서로 다른 직선입니다. 평행하지 않다면 매개변수 두 개에 대한 세 성분 방정식의 동시해를 찾습니다. 해가 있으면 교차하고 없으면 꼬인 위치(skew)입니다. 예를 들어 $(t,0,0)$과 $(0,s,1)$은 방향이 평행하지 않지만 $z$ 좌표가 다르므로 교차하지 않습니다.
+
+# 평면의 방정식
+
+점 $P$를 지나고 법선벡터 $\mathbf n=\langle A,B,C\rangle\ne\mathbf0$를 갖는 평면은 모든 변위 $\mathbf r-\mathbf p$가 법선과 직교하는 점들의 집합입니다. 내적 정의에 의해 다음 식들이 동치입니다.
+
+$$
+\begin{aligned}
+\mathbf n\cdot(\mathbf r-\mathbf p)&=0,\\
+A(x-p_1)+B(y-p_2)+C(z-p_3)&=0,\\
+Ax+By+Cz&=D,\quad D=\mathbf n\cdot\mathbf p.
+\end{aligned}
+$$
+
+또한 독립인 두 평면 방향벡터 $\mathbf u,\mathbf v$로 평면을 $\mathbf r=\mathbf p+s\mathbf u+t\mathbf v$라고 매개화할 수 있습니다. 외적 $\mathbf u\times\mathbf v$는 법선을 제공합니다. 반대로 법선이 0이 아니면 하나의 선형 방정식에서 적어도 한 좌표를 나머지 두 좌표로 나타낼 수 있으므로 두 자유변수가 존재합니다. 세 점이 한 직선에 있으면 두 변의 외적이 0이 되어 이 세 점을 지나는 평면이 유일하지 않습니다.
+
+# 예제: 세 점으로 평면 결정
+
+$P=(1,0,0)$, $Q=(0,2,0)$, $R=(0,0,3)$에서 두 방향의 외적을 계산합니다.
+
+$$
+\begin{aligned}
+\overrightarrow{PQ}&=\langle-1,2,0\rangle,\\
+\overrightarrow{PR}&=\langle-1,0,3\rangle,\\
+\mathbf n&=\langle6,3,2\rangle,\\
+6x+3y+2z&=6.
+\end{aligned}
+$$
+
+세 점을 대입하면 모두 우변 6을 얻습니다. 직선 $\mathbf r(t)=(0,0,0)+t\langle1,1,1\rangle$과의 교점은 $11t=6$에서 $t=6/11$이므로 $(6/11,6/11,6/11)$입니다. 일반적인 직선과 평면의 교점은 $t(\mathbf n\cdot\mathbf v)=D-\mathbf n\cdot\mathbf p$를 풀어 얻습니다. 계수가 0이면 우변이 0일 때 직선 전체가 평면에 포함되며, 그렇지 않으면 교점이 없습니다.
+
+<img src="/images/calculus/11_Vectors_and_Space/line-plane.svg" alt="세 절편을 갖는 평면과 직선 (t,t,t)의 교점" width={800} height={480} />
+
+# 점에서 직선과 평면까지의 거리
+
+점 $Q$의 위치벡터를 $\mathbf q$, 직선 위의 점을 $P$라고 합니다. 직선에 평행한 변위 성분을 제거하면 수직 잔차가 남습니다. 정사영 단원에서 보인 피타고라스 부등식에 의해 잔차의 길이가 최단거리입니다. 외적 넓이 공식을 사용하면 같은 길이를 간단히 계산할 수 있습니다.
+
+$$
+d(Q,L)=\frac{\| (\mathbf q-\mathbf p)\times\mathbf v\|}{\|\mathbf v\|}.
+$$
+
+평면의 경우에는 법선 방향 성분을 남깁니다. 수선의 발 $H$는 $\mathbf q-\lambda\mathbf n$이며 이를 평면식에 대입하여 $\lambda=(\mathbf n\cdot\mathbf q-D)/\|\mathbf n\|^2$를 얻습니다. 따라서 다음과 같습니다.
+
+$$
+d(Q,\Pi)=\frac{|Aq_1+Bq_2+Cq_3-D|}{\sqrt{A^2+B^2+C^2}}.
+$$
+
+앞의 평면과 원점 사이 거리는 $6/7$이며 수선의 발은 $(36/49,18/49,12/49)$입니다. 분모 7은 법선의 크기입니다. 절댓값을 생략하면 법선 방향에 따라 음수가 될 수 있는 부호 있는 거리가 됩니다.
+
+# 두 평면과 꼬인 직선
+
+두 평면의 법선이 평행하지 않으면 외적이 교선의 방향입니다. 선형 방정식 두 개가 독립이므로 적절한 두 좌표를 풀어 공통점을 찾을 수 있습니다. 두 평면의 작은 이면각은 법선 사이 각의 예각 또는 직각에 해당하므로 $\cos\theta=|\mathbf n_1\cdot\mathbf n_2|/(\|\mathbf n_1\|\|\mathbf n_2\|)$입니다.
+
+평행하지 않은 두 직선 $\mathbf p+t\mathbf u$, $\mathbf q+s\mathbf v$에 대해 $\mathbf n=\mathbf u\times\mathbf v\ne\mathbf0$라 놓습니다. 두 직선의 점을 잇는 벡터는 $\mathbf q-\mathbf p+s\mathbf v-t\mathbf u$이고 법선 방향 성분은 매개변수와 무관합니다. $\mathbf u,\mathbf v$가 생성하는 평면 안의 성분은 적절한 $s,t$로 제거할 수 있으므로 최단거리는 다음과 같습니다.
+
+$$
+d(L_1,L_2)=\frac{|(\mathbf q-\mathbf p)\cdot(\mathbf u\times\mathbf v)|}{\|\mathbf u\times\mathbf v\|}.
+$$
+
+이 공식은 앞의 꼬인 두 직선에서 1을 줍니다. 평행한 경우 분모가 0이므로 점에서 직선까지의 거리 공식을 사용해야 합니다. 이러한 평면과 직선의 계산은 이후 접평면, 법선 및 공간 곡선의 접선에 그대로 이어집니다.

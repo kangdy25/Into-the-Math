@@ -1,0 +1,74 @@
+---
+title: 'The Epsilon–Delta Definition of a Limit'
+date: 2026-12-11
+category: '02. Limits_and_Continuity'
+order: 4
+---
+
+# Quantifying closeness
+
+Intuitively, a limit exists when sufficiently restricting inputs makes output errors as small as desired. We must give exact meanings to “sufficiently” and “as small as desired.” For instance, reducing a measurement tolerance from 0.01 to 0.0001 must still allow us to find a corresponding input interval. Satisfying a single error requirement does not establish a limit.
+
+<Callout title="The epsilon–delta definition" type="default">
+
+Let $a$ be an accumulation point of the domain $D$ of $f:D\to\mathbb R$. We define $\lim_{x\to a}f(x)=L$ if, for every $\varepsilon>0$, there exists $\delta>0$ such that, for every $x\in D$,
+
+$$
+0<|x-a|<\delta\implies |f(x)-L|<\varepsilon
+$$
+
+holds.
+
+</Callout>
+
+An accumulation point has domain elements in every arbitrarily small deleted neighborhood. Without this requirement, there might be no inputs in a deleted neighborhood and the implication could be vacuously true for every $L$. For a two-sided limit we require accumulation from both sides; for one-sided limits we use $0<a-x<\delta$ or $0<x-a<\delta$, respectively.
+
+The logical order of the definition is to choose an appropriate $\delta$ for every $\varepsilon$, then check every input within the restriction. The number $\delta$ may depend on $\varepsilon$, $a$, and the function, but must not vary with individual inputs $x$. Also, since $x=a$ is excluded, the function value $f(a)$ plays no role in the condition.
+
+<img src="/images/calculus/02_Limits_and_Continuity/epsilon-delta.svg" alt="Input and output tolerance bands for x squared with a=2, L=4, epsilon=1, and delta=0.2" width={800} height={480} />
+
+The figure shows one case for $f(x)=x^2$, with $a=2$, $L=4$, $\varepsilon=1$, and $\delta=0.2$. Inputs within $(1.8,2.2)$ have outputs within $(3,5)$. The figure illustrates one tolerance; a proof for all positive tolerances proceeds as follows.
+
+# Constructing epsilon–delta proofs
+
+## Example: a linear function
+
+Prove $\lim_{x\to2}(3x-1)=5$. Factoring the target error gives
+
+$$
+|(3x-1)-5|=3|x-2|.
+$$
+
+For arbitrary $\varepsilon>0$, choose $\delta=\varepsilon/3$. Whenever $0<|x-2|<\delta$, we have $|(3x-1)-5|<3\delta=\varepsilon$, as required. The chosen distance is positive no matter how small $\varepsilon$ is.
+
+## Example: a local bound for a quadratic
+
+Prove $\lim_{x\to2}x^2=4$. In $|x^2-4|=|x-2||x+2|$, the second factor depends on $x$. First restrict $|x-2|<1$. Then $1<x<3$, so $|x+2|<5$.
+
+For arbitrary $\varepsilon>0$, choose
+
+$$
+\delta=\min\{1,\varepsilon/5\}.
+$$
+
+For every $x$ satisfying $0<|x-2|<\delta$,
+
+$$
+|x^2-4|<5|x-2|<5\delta\le\varepsilon.
+$$
+
+Thus the limit equals 4. This technique of first bounding one factor locally and then making another sufficiently small also appears in the proof of the product law. The number $\delta$ need not be the largest permissible distance; any sufficiently small positive number works.
+
+# Uniqueness and nonexistence
+
+Suppose two distinct finite limits $L_1,L_2$ exist. Choose $\varepsilon=|L_1-L_2|/3>0$ and take the smaller of the distance restrictions supplied by the two limits. The accumulation point condition ensures that some input $x$ lies in this deleted neighborhood. By the triangle inequality,
+
+$$
+|L_1-L_2|\le |L_1-f(x)|+|f(x)-L_2|<2\varepsilon.
+$$
+
+But $2\varepsilon=2|L_1-L_2|/3$, a contradiction. A limit, if it exists, is therefore unique.
+
+Negating the definition gives a condition for disproving a proposed limit $L$. There must be some $\varepsilon_0>0$ such that, for every $\delta>0$, we can find $x\in D$ satisfying $0<|x-a|<\delta$ but $|f(x)-L|\ge\varepsilon_0$. Consider $f(x)=|x|/x$ at zero. For any $L$, at least one of $|1-L|$ and $|-1-L|$ is at least 1. Choosing $x$ sufficiently small on the corresponding side produces that output. Hence $\varepsilon_0=1$ rules out every candidate.
+
+Furthermore, if $x_n\in D\setminus\{a\}$ and $x_n\to a$, then $\lim_{x\to a}f(x)=L$ implies $f(x_n)\to L$. Once the $\delta$ for a given $\varepsilon$ is chosen, sufficiently large $n$ satisfy $|x_n-a|<\delta$. Thus finding two sequences with distinct output limits disproves existence of the function limit.

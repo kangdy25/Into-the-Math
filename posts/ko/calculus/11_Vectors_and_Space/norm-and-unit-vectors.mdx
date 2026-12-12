@@ -1,0 +1,91 @@
+---
+title: "벡터의 크기와 단위벡터"
+date: 2026-12-12
+category: '11. Vectors_and_Space'
+order: 2
+---
+
+# 유클리드 길이의 정의
+
+벡터는 방향과 크기를 함께 나타내므로 크기를 하나의 실수로 측정할 필요가 있습니다. 직교 좌표계에서 피타고라스 정리를 반복 적용하면 유클리드 노름(Euclidean norm)을 얻습니다. $\mathbf u\in\mathbb R^n$에 대해 다음과 같이 정의합니다.
+
+$$
+\|\mathbf u\|=\sqrt{\sum_{i=1}^n u_i^2}.
+$$
+
+공간에서 먼저 $xy$평면에 투영한 길이는 $\sqrt{u_1^2+u_2^2}$이고, 이에 수직인 높이 $u_3$를 더하면 위 공식이 나옵니다. 점 사이의 거리는 변위의 크기입니다.
+
+$$
+d(P,Q)=\|\overrightarrow{PQ}\|=\sqrt{\sum_{i=1}^n(q_i-p_i)^2}.
+$$
+
+# 노름의 기본 성질
+
+노름은 음이 아니며, 영벡터에서만 0입니다. 실수배를 취하면 제곱합에서 $c^2$가 공통인수로 나오므로 $\|c\mathbf u\|=|c|\|\mathbf u\|$입니다. 나머지 핵심 성질은 삼각부등식(triangle inequality)입니다. 이를 증명하기 위해 우선 실수 성분에 관한 보조 부등식을 얻습니다.
+
+$\mathbf v\ne\mathbf0$일 때 모든 실수 $t$에 대해 $\sum_i(u_i-tv_i)^2\ge0$입니다. $t=(\sum_i u_iv_i)/(\sum_i v_i^2)$를 대입하면 다음 결과를 얻습니다. $\mathbf v=\mathbf0$에서도 양변이 0이므로 성립합니다. 이것은 코시–슈바르츠 부등식(Cauchy–Schwarz inequality)이며 다음 단원 내적의 핵심 도구입니다.
+
+$$
+\left|\sum_{i=1}^n u_iv_i\right|\le\|\mathbf u\|\,\|\mathbf v\|.
+$$
+
+이 부등식으로 합의 노름 제곱을 평가합니다.
+
+$$
+\begin{aligned}
+\|\mathbf u+\mathbf v\|^2
+&=\|\mathbf u\|^2+2\sum_i u_iv_i+\|\mathbf v\|^2\\
+&\le(\|\mathbf u\|+\|\mathbf v\|)^2.
+\end{aligned}
+$$
+
+양변의 제곱근을 취하면 삼각부등식이 성립합니다. $\mathbf u=(\mathbf u-\mathbf v)+\mathbf v$와 그 반대의 관계에 이를 적용하면 역삼각부등식(reverse triangle inequality)도 얻습니다.
+
+$$
+\begin{aligned}
+\|\mathbf u+\mathbf v\|&\le\|\mathbf u\|+\|\mathbf v\|,\\
+|\|\mathbf u\|-\|\mathbf v\||&\le\|\mathbf u-\mathbf v\|.
+\end{aligned}
+$$
+
+삼각부등식의 등호는 두 벡터 중 하나가 영벡터이거나 두 벡터가 같은 방향일 때 성립합니다. 보조 부등식의 등호 조건이 두 벡터의 선형 종속이며, 합의 길이에서 상계를 얻으려면 성분 곱의 합도 음이 아니어야 하기 때문입니다. 두 부등식은 이후 벡터 극한과 곡선 길이의 증명에도 사용됩니다.
+
+# 정규화와 방향코사인
+
+길이가 1인 벡터를 단위벡터(unit vector)라고 합니다. 영벡터가 아닌 벡터의 방향을 유지하면서 크기를 제거하는 연산을 정규화(normalization)라고 합니다.
+
+$$
+\widehat{\mathbf u}=\frac{\mathbf u}{\|\mathbf u\|},\qquad \|\widehat{\mathbf u}\|=1.
+$$
+
+영벡터는 0으로 나눌 수 없고 고유한 방향도 없으므로 정규화할 수 없습니다. 공간의 단위벡터 성분은 각각 양의 좌표축과 이루는 각의 코사인입니다. 피타고라스 정리로 얻은 직각삼각형에서 각 축 방향의 부호 있는 성분을 전체 길이로 나누면 됩니다. 따라서 방향각 $\alpha,\beta,\gamma\in[0,\pi]$에 대해 다음이 성립합니다.
+
+$$
+\widehat{\mathbf u}=\langle\cos\alpha,\cos\beta,\cos\gamma\rangle,\qquad \cos^2\alpha+\cos^2\beta+\cos^2\gamma=1.
+$$
+
+# 예제: 공간 변위의 거리와 방향
+
+$P=(1,-1,2)$, $Q=(3,2,8)$ 사이의 거리와 $P$에서 $Q$로 향하는 단위벡터를 구합니다.
+
+$$
+\begin{aligned}
+\mathbf d&=\langle2,3,6\rangle,\\
+\|\mathbf d\|&=\sqrt{4+9+36}=7,\\
+\widehat{\mathbf d}&=\langle2/7,3/7,6/7\rangle.
+\end{aligned}
+$$
+
+<img src="/images/calculus/11_Vectors_and_Space/spatial-norm.svg" alt="공간 변위 (2,3,6), xy평면 투영과 길이 7" width={800} height={480} />
+
+거리 7은 좌표와 같은 길이 단위를 갖지만, 단위벡터의 성분은 길이를 길이로 나눈 무차원량입니다. 이 방향으로 길이 14만큼 이동한다면 변위는 $14\widehat{\mathbf d}=\langle4,6,12\rangle$입니다.
+
+# 다른 노름과 차원
+
+유클리드 노름만이 벡터의 크기를 정의하는 유일한 방식은 아닙니다. 예를 들어 $\|\mathbf u\|_1=\sum_i|u_i|$는 격자에서 축 방향으로만 움직일 때의 최단 거리를 나타냅니다. $\|\mathbf u\|_\infty=\max_i|u_i|$는 최대 성분 오차를 측정합니다. 같은 벡터라도 노름에 따라 단위벡터가 달라질 수 있습니다. 아래 부등식은 유한차원에서 각 성분의 오차가 작으면 전체 유클리드 오차도 작다는 사실을 보장합니다.
+
+$$
+\|\mathbf u\|_\infty\le\|\mathbf u\|\le\sqrt n\,\|\mathbf u\|_\infty.
+$$
+
+첫 부등식은 제곱합이 가장 큰 제곱을 포함한다는 사실에서, 두 번째는 모든 제곱을 최대 성분의 제곱으로 대체하여 얻습니다. 이후 별도의 아래첨자가 없는 노름은 유클리드 노름을 뜻합니다.
