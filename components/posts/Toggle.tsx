@@ -4,13 +4,15 @@ const levelMap = {
   3: 'text-xl font-medium',
 };
 
+type ToggleLevel = keyof typeof levelMap;
+
 const Toggle = ({
   title,
   level,
   children,
 }: {
   title: string;
-  level: 1 | 2 | 3;
+  level: ToggleLevel | `${ToggleLevel}`;
   children: React.ReactNode;
 }) => {
   const titleClass = levelMap[level];
@@ -22,7 +24,7 @@ const Toggle = ({
       >
         <span
           className={`${
-            level === 1 ? 'text-xl' : 'text-sm'
+            level === 1 || level === '1' ? 'text-xl' : 'text-sm'
           } transition-transform duration-200 group-open:rotate-90`}
         >
           ▶

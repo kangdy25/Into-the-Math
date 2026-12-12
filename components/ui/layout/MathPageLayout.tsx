@@ -7,6 +7,7 @@ import rehypeKatex from 'rehype-katex';
 import Header from '@/components/ui/header/Header';
 import SidebarWrapper from '@/components/ui/sidebar/SidebarWrapper';
 import { useMDXComponents } from '@/mdx-components';
+import remarkPreserveNumericMdxAttributes from '@/lib/remarkPreserveNumericMdxAttributes';
 import Comments from '@/components/posts/Comments';
 import ClientLayout from './ClientLayout';
 import TOC from '../toc/TOC';
@@ -51,11 +52,13 @@ export default function MathPageLayout({
           <MDXRemote
             source={pageData.content}
             options={{
+              blockJS: true,
               mdxOptions: {
                 remarkPlugins: [
                   remarkMdxFrontmatter,
                   [remarkGfm, { singleTilde: false }],
                   remarkMath,
+                  remarkPreserveNumericMdxAttributes,
                 ],
                 rehypePlugins: [
                   rehypeKatex,
